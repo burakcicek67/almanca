@@ -1,0 +1,17 @@
+{
+  "name": "Almanca — A0'dan C1'e",
+  "short_name": "Almanca",
+  "description": "Türkçe anlatımlı Almanca: gramer, kalıp cümleler, resimli kelimeler ve sınavlar.",
+  "lang": "tr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f5f3ee",
+  "theme_color": "#191c22",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
