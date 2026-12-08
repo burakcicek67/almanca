@@ -44,6 +44,12 @@
       if (window.caches) caches.keys().then(function (ks) { ks.forEach(function (k) { caches.delete(k); }); }).catch(function () { /* yok say */ });
     } else {
       window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () { /* çevrimdışı destek yok */ }); });
+      /* İlk ziyarette tüm dersleri önbelleğe al: uygulama ikinci açılışı beklemeden çevrimdışı çalışsın. */
+      if (window.caches) navigator.serviceWorker.ready.then(function () { return caches.open("almanca-v1"); }).then(function (cache) {
+        files.concat(["icons/icon-180.png", "icons/icon-maskable-512.png"]).forEach(function (src) {
+          cache.match(src).then(function (hit) { if (!hit) cache.add(src).catch(function () { /* sonra tekrar denenir */ }); });
+        });
+      }).catch(function () { /* yok say */ });
     }
   }
 })();
