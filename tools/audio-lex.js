@@ -99,6 +99,12 @@
       return (prev || "") + ord(+n, end) + " ";
     }],
     [/\b(1[1-9])(\d{2})\b(?!\s*(Euro|€|Gramm|Stück|Meter|Kilo|Quadratmeter|PS|Mitarbeiter|Jahre|Minuten|Seiten))/g, function (m, h, y) { return two(+h) + "hundert" + (+y ? two(+y) : ""); }],
+    /* harf harf kodlama ("B-U-R-A-K"): harf adlarıyla ve aralarında durakla okunur; tireli hâli hızlı ve anlaşılmaz çıkıyor */
+    [/(^|[^A-Za-zÄÖÜäöüß-])([A-ZÄÖÜ](?:-[A-ZÄÖÜ]){2,})(?![A-Za-zÄÖÜäöüß-])/g, function (m, pre, w) {
+      var N = { A: "A", B: "Be", C: "Tse", D: "De", E: "E", F: "Eff", G: "Ge", H: "Ha", I: "I", J: "Jott", K: "Ka", L: "Ell", M: "Emm", N: "Enn", O: "O", P: "Pe", Q: "Ku",
+        R: "Err", S: "Ess", T: "Te", U: "U", V: "Vau", W: "We", X: "Iks", Y: "Ypsilon", Z: "Zett", "Ä": "Ä", "Ö": "Ö", "Ü": "Ü" };
+      return pre + w.split("-").map(function (c) { return N[c] || c; }).join(", ");
+    }],
     /* harf harf ya da açılımıyla okunan kısaltmalar */
     [/\bICE\b/g, "I C E"], [/\bIC\b/g, "I C"], [/\bAG\b/g, "A G"], [/\bADAC\b/g, "A D A C"], [/\bARD\b/g, "A R D"], [/\bAU\b/g, "A U"], [/\bEU\b/g, "E U"],
     [/\bGEZ\b/g, "G E Z"], [/\bRE\b/g, "R E"], [/\bEC\b/g, "E C"], [/\beAT\b/g, "E A T"], [/\bAOK\b/g, "A O K"], [/\bÖPNV\b/g, "Ö P N V"],
