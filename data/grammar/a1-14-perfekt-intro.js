@@ -113,7 +113,7 @@ DE.addLesson({
     { t: "tf", q: "„gehen“, „fahren“ ve „kommen“ fiilleri Perfekt'i „haben“ ile kurar.", a: false, e: "Hareket fiilleri Perfekt'i sein ile kurar: Ich bin gegangen." },
     { t: "tf", q: "„Ich habe einen Kaffee getrunken“ cümlesi doğrudur.", a: true, e: "trinken → haben + getrunken, Partizip sonda." },
     { t: "order", a: "Ich habe gestern Deutsch gelernt.", tr: "Dün Almanca öğrendim.", alt: ["Gestern habe ich Deutsch gelernt."], e: "haben 2. sırada, Partizip (gelernt) sonda." },
-    { t: "order", a: "Wir sind mit dem Bus nach Hause gefahren.", tr: "Otobüsle eve gittik.", e: "fahren → sein; Partizip (gefahren) sonda." },
+    { t: "order", a: "Wir sind mit dem Bus nach Hause gefahren.", tr: "Otobüsle eve gittik.", alt: ["Mit dem Bus sind wir nach Hause gefahren."], e: "fahren → sein; Partizip (gefahren) sonda." },
     { t: "match", p: [["machen", "gemacht"], ["essen", "gegessen"], ["gehen", "gegangen"], ["trinken", "getrunken"]], e: "Düzenliler -t, düzensizler çoğunlukla -en ile biter." }
   ]
 });

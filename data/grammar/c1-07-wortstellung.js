@@ -100,13 +100,13 @@ DE.addLesson({
     { t: "mc", q: "Hangi cümlede karşılaştırma fiil çerçevesinin dışına (Nachfeld) alınmıştır?", o: ["Wir haben mehr als im Vorjahr verkauft.", "Mehr als im Vorjahr haben wir verkauft.", "Wir haben mehr verkauft als im Vorjahr.", "Wir verkauften im Vorjahr mehr."], a: 2, e: "„als im Vorjahr“ burada Partizip'ten (verkauft) sonra, yani Nachfeld'de duruyor." },
     { t: "mc", q: "Hangi cümle nesneyi vurgulamak için Vorfeld'e alır?", o: ["Wir dürfen diesen Fehler nicht wiederholen.", "Diesen Fehler dürfen wir nicht wiederholen.", "Wir dürfen nicht diesen Fehler wiederholen.", "Dürfen wir diesen Fehler wiederholen?"], a: 1, e: "Nesne (diesen Fehler) başta, fiil yine ikinci sırada." },
     { t: "fill", q: "Ich habe ___ dem Kunden schon geschickt. (das Angebot → zamir)", a: ["es"], e: "das Angebot → es; zamir isimden (dem Kunden) önce gelir." },
-    { t: "fill", q: "Schade, dass sie gestern nicht ___ kommen können. (haben, Perfekt)", a: ["hat"], e: "Çift mastarda haben iki mastarın önünde durur: nicht hat kommen können." },
+    { t: "fill", q: "Schade, dass er gestern nicht ___ kommen können. (haben, Perfekt)", a: ["hat"], e: "Çift mastarda haben iki mastarın önünde durur: nicht hat kommen können." },
     { t: "fill", q: "Das Meeting hat länger gedauert ___ geplant. (karşılaştırma sözcüğü)", a: ["als"], e: "Komparativ + als; karşılaştırma Nachfeld'de durur." },
     { t: "fill", q: "Gestern ___ ich den ganzen Tag im Büro gearbeitet. (haben)", a: ["habe"], e: "Vorfeld'de „Gestern“ var; çekimli fiil hemen ikinci sırada gelir." },
     { t: "tf", q: "Ana cümlede Vorfeld'de, yani çekimli fiilin önünde yalnızca tek bir öğe durabilir.", a: true, e: "Bu yüzden „Gestern ich habe …“ yanlıştır." },
     { t: "tf", q: "„Ich habe dem Kunden es geschickt.“ cümlesi doğrudur.", a: false, e: "Zamir isimden önce gelir: Ich habe es dem Kunden geschickt." },
     { t: "tf", q: "„als“ ve „wie“ ile kurulan karşılaştırmalar çoğunlukla fiil çerçevesinden sonra, Nachfeld'de durur.", a: true, e: "Örnek: Er hat mehr gearbeitet als ich." },
-    { t: "order", a: "Ich habe es ihm gestern geschickt.", tr: "Onu ona dün gönderdim.", e: "Zamirler fiilden hemen sonra: önce Akkusativ (es), sonra Dativ (ihm)." },
+    { t: "order", a: "Ich habe es ihm gestern geschickt.", tr: "Onu ona dün gönderdim.", alt: ["Gestern habe ich es ihm geschickt."], e: "Zamirler fiilden hemen sonra: önce Akkusativ (es), sonra Dativ (ihm)." },
     { t: "order", a: "Schade, dass er nicht hat kommen können.", tr: "Gelememesi yazık.", e: "Çift mastarda sıra: nicht + hat + kommen + können." },
     { t: "match", p: [["Vorfeld", "çekimli fiilin önündeki tek yer"], ["Mittelfeld", "iki fiil parçası arasındaki alan"], ["Nachfeld", "fiil çerçevesinden sonraki alan"], ["te-ka-mo-lo", "zaman – sebep – tarz – yer"]], e: "Cümlenin alanları ve zarfların sırası." }
   ]

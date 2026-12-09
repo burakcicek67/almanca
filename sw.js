@@ -1,7 +1,7 @@
 /* Çevrimdışı destek: önce önbellekten göster, arka planda güncelle (stale-while-revalidate). */
 var CACHE = "almanca-v1";
 var SHELL = ["./", "index.html", "css/app.css", "manifest.webmanifest", "data/_init.js",
-  "js/core.js", "js/quiz.js", "js/ui-grammar.js", "js/ui-phrases.js", "js/ui-vocab.js", "js/ui-app.js", "js/boot.js",
+  "js/core.js", "js/quiz.js", "js/ui-grammar.js", "js/ui-phrases.js", "js/ui-vocab.js", "js/ui-app.js", "js/sync.js", "js/boot.js",
   "icons/icon-192.png", "icons/icon-512.png"];
 
 self.addEventListener("install", function (e) {

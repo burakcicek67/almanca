@@ -8,7 +8,7 @@ DE.addPhrases({
     "Argoyu önce anlamayı öğren, sonra kullan. Arkadaşlar ve samimi iş arkadaşlarıyla sorun olmaz; müşteri, şef ve resmi daire karşısında nötr dilde kal.",
     "Konuşmada sesler yutulur: fiil sonundaki -e düşer (ich hab, ich komm, ich geh), „nicht“ → „nich“, „ist“ → „is“, „etwas“ → „was“, „ein/eine“ → „'n/'ne“. Yazarken tam hâlini kullan.",
     "„geil“, „krass“ ve „Alter“ çok yaygındır ama ortam seçer. İş yerinde aynı duyguyu „super“, „toll“ ya da „Wahnsinn“ ile anlatabilirsin.",
-    "Günlük Almanca İngilizce kelimelerle doludur: chillen, nice, cool, sorry, okay, Meeting, Handy (cep telefonu). Almanca çekimlenir: „gechillt“, „gecheckt“."
+    "Günlük Almanca İngilizce kelimelerle doludur: chillen, nice, cool, sorry, okay, Meeting. Fiiller Almanca çekimlenir: „gechillt“, „gecheckt“. „Handy“ (cep telefonu) İngilizce görünür ama bu anlamda sadece Almancada kullanılır."
   ],
   items: [
     { de: "Alles gut.", tr: "Sorun yok. / Her şey yolunda.", n: "Özre ya da „iyi misin?“ sorusuna cevap; günde on kez duyarsın.", r: "i" },
@@ -20,9 +20,9 @@ DE.addPhrases({
     { de: "Ich muss los.", tr: "Kaçmam lazım.", n: "„Ich muss gehen“in doğal hâli; vedadan hemen önce söylenir.", r: "i" },
     { de: "Ich mach jetzt Feierabend.", tr: "Ben paydos ediyorum.", n: "Feierabend = mesainin bitişi ve sonrasındaki serbest akşam.", r: "i" },
     { de: "Ich bin fix und fertig.", tr: "Bittim. / Pestilim çıktı.", n: "Çok yorgunum demek. Aynı anlamda: „Ich bin total platt.“", r: "i" },
-    { de: "Nee.", tr: "Yok. / Hayır.", n: "„Nein“in konuşma dilindeki hâli; kuzeyde „nö“ de sık duyulur.", r: "i" },
+    { de: "Nee.", tr: "Yok. / Hayır.", n: "„Nein“in konuşma dilindeki hâli; umursamaz bir tonla „nö“ de sık duyulur.", r: "i" },
     { de: "Ich hab nix gemacht.", tr: "Hiçbir şey yapmadım.", n: "„hab“ = habe, „nix“ = nichts. Konuşmada normal, yazıda tam hâli kullanılır.", r: "i" },
-    { de: "Hast du mal 'n Stift?", tr: "Bir kalemin var mı?", n: "„'n“ = einen/ein, „'ne“ = eine. Buradaki „mal“ ricayı yumuşatır.", r: "i" },
+    { de: "Hast du mal 'n Stift?", tr: "Bir kalemin var mı?", n: "„'n“ = ein (konuşmada einen yerine de), „'nen“ = einen, „'ne“ = eine. Buradaki „mal“ ricayı yumuşatır.", r: "i" },
     { de: "Kommste mit?", tr: "Geliyor musun?", n: "„Kommst du“ konuşmada kaynaşır: kommste, haste (hast du), biste (bist du).", r: "s" },
     { de: "Guck mal!", tr: "Baksana!", n: "„gucken“ = bakmak; „kucken“ diye okunur. Güneyde daha çok „Schau mal!“.", r: "i" },
     { de: "Lass mal was essen gehen.", tr: "Hadi bir şeyler yemeye gidelim.", n: "„Lass mal“ + fiil = rahat, gündelik teklif kalıbı.", r: "i" },
@@ -32,7 +32,7 @@ DE.addPhrases({
     { de: "Das ist ein Kumpel von mir.", tr: "O benim bir arkadaşım.", n: "Kumpel = samimi arkadaş. „Mein Freund / meine Freundin“ çoğu zaman sevgili anlaşılır.", r: "i" },
     { de: "Das war mega!", tr: "Efsaneydi! / Süperdi!", n: "„mega“ her şeyi pekiştirir: „mega lecker“, „mega teuer“, „mega nett“.", r: "s" },
     { de: "Geil!", tr: "Süper! / Harika!", n: "Dikkat: çok yaygın ama asıl anlamı cinseldir. Resmi ortamda ve büyüklerin yanında kullanma.", r: "s" },
-    { de: "Das ist mir wurst.", tr: "Bana göre hava hoş. / Umurumda değil.", n: "Kelimesi kelimesine „benim için sosis“; „Das ist mir egal“in renkli hâli.", r: "s" },
+    { de: "Das ist mir wurst.", tr: "Bana göre hava hoş. / Umurumda değil.", n: "Kelimesi kelimesine „benim için sosis“; „Das ist mir egal“in renkli hâli.", r: "i" },
     { de: "Das ist nicht so meins.", tr: "Pek bana göre değil.", n: "Bir şeyi sevmediğini kibarca ve rahat bir dille söyler.", r: "i" },
     { de: "Das nervt.", tr: "Bu sinir bozucu.", n: "„nerven“ = sinir etmek. „Du nervst!“ = sinirimi bozuyorsun.", r: "i" },
     { de: "Mach dir keinen Stress.", tr: "Acele etme. / Kendini yorma.", n: "Geciken ya da özür dileyen birine rahatlatıcı cevap.", r: "i" },

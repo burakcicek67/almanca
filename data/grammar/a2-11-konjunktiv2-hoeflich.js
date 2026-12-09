@@ -27,7 +27,7 @@ DE.addLesson({
     { k: "h", t: "Sipariş ve istek: hätte gern, würde gern" },
     { k: "p", t: "Bir **şey** istiyorsan [[Ich hätte gern]] + Akkusativ: [[Ich hätte gern einen Tee.]] · [[Wir hätten gern die Rechnung.]] Bir şey **yapmak** istiyorsan [[Ich würde gern]] + mastar (sonda): [[Ich würde gern einen Termin machen.]] · [[Ich würde gern bar zahlen.]] [[gern]] yerine [[gerne]] de diyebilirsin; ikisi aynıdır." },
     { k: "h", t: "Daha da nazik: Wäre es möglich …? Dürfte ich …?" },
-    { k: "p", t: "Şefinle ya da bir kurumla konuşurken çok işe yarar: [[Dürfte ich Sie kurz stören?]] (Sizi kısaca rahatsız edebilir miyim?) · [[Ich brauche einen Termin am Freitag. Wäre das möglich?]] (Mümkün olur mu?) · [[Wäre es möglich, dass ich morgen später komme?]] (Yarın daha geç gelmem mümkün olur mu?)" },
+    { k: "p", t: "Şefinle ya da bir kurumla konuşurken çok işe yarar: [[Dürfte ich Sie kurz stören?]] (Sizi bir dakika rahatsız edebilir miyim?) · [[Ich brauche einen Termin am Freitag. Wäre das möglich?]] (Mümkün olur mu?) · [[Wäre es möglich, dass ich morgen später komme?]] (Yarın daha geç gelmem mümkün olur mu?)" },
     { k: "h", t: "Tavsiye: Du solltest … / An deiner Stelle …" },
     { k: "p", t: "Birine akıl verirken emir kipi sert kaçar. Yumuşak yolu: [[Du solltest zum Arzt gehen.]] (Doktora gitsen iyi olur.) · [[Sie sollten früher kommen.]] Almanların çok sevdiği bir kalıp daha var: [[An deiner Stelle würde ich mit dem Chef sprechen.]] (Senin yerinde olsam şefle konuşurdum.) Resmi hali: [[An Ihrer Stelle würde ich noch warten.]]" },
     { k: "tip", t: "Türkçe karşılıklarını aklında tut: **-ebilir misiniz?** = [[Könnten Sie]] · **-er misiniz?** = [[Würden Sie]] · **… rica ediyorum** = [[Ich hätte gern]] · **… isterdim** = [[Ich würde gern]]. Yanına bir de [[bitte]] koyarsan tam Alman usulü nazik olursun. [[Ich möchte]] de naziktir; [[Ich will]] ise isteği sert söyler, dükkânda ve ofiste kullanma." },
@@ -42,7 +42,7 @@ DE.addLesson({
       ["Dürfte ich Ihren Stift benutzen?", "Kaleminizi kullanabilir miyim acaba?"]
     ] },
     { k: "dialog", lines: [
-      ["Burak", "Entschuldigung, Frau Schmidt, dürfte ich Sie kurz stören?", "Affedersiniz Bayan Schmidt, sizi kısaca rahatsız edebilir miyim?"],
+      ["Burak", "Entschuldigung, Frau Schmidt, dürfte ich Sie kurz stören?", "Affedersiniz Bayan Schmidt, sizi bir dakika rahatsız edebilir miyim?"],
       ["Frau Schmidt", "Natürlich, Herr Kaya. Was gibt es?", "Tabii Bay Kaya. Ne oldu?"],
       ["Burak", "Könnte ich am Freitag früher gehen? Ich habe einen Termin beim Bürgeramt.", "Cuma günü daha erken çıkabilir miyim? Bürgeramt'ta randevum var."],
       ["Frau Schmidt", "Kein Problem. Könnten Sie mir bitte vorher den Bericht schicken?", "Sorun değil. Öncesinde bana raporu gönderebilir misiniz lütfen?"],

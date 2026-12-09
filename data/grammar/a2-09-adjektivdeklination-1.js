@@ -31,7 +31,7 @@ DE.addLesson({
       ["nötr", "[[in dem neuen Büro]]", "[[in einem neuen Büro]]"],
       ["çoğul", "[[mit den neuen Kollegen]]", "[[mit meinen neuen Kollegen]]"]
     ] },
-    { k: "rule", t: "Kısa yol: **Dativ → hep -en. Çoğul → hep -en. Eril Akkusativ → -en.** Geriye yalnızca tekil kalır: der / die / das'tan sonra **-e**; ein'dan sonra eril **-er**, nötr **-es**; eine'den sonra **-e**." },
+    { k: "rule", t: "Kısa yol (sıfatın önünde der / ein / mein / kein gibi bir kelime varken): **Dativ → hep -en. Çoğul → hep -en. Eril Akkusativ → -en.** Geriye yalnızca tekil kalır: der / die / das'tan sonra **-e**; ein'dan sonra eril **-er**, nötr **-es**; eine'den sonra **-e**." },
     { k: "warn", t: "En sık hata: yüklem olan sıfata ek takmak. „Das Büro ist großes“ ✘ → [[Das Büro ist groß.]] ✔. İkinci hata: Türkçedeki gibi eki hiç koymamak: „ein neu Auto“ ✘ → [[ein neues Auto]] ✔. Ek yalnızca sıfat ismin önündeyken gelir." },
     { k: "tip", t: "[[mein]], [[dein]], [[kein]] tekilde tıpkı [[ein]] gibi davranır: [[mein neuer Chef]], [[kein gutes Restaurant]]. Çoğulda ise hep -en: [[meine neuen Kollegen]], [[keine guten Nachrichten]]." },
     { k: "ex", items: [
@@ -87,7 +87,7 @@ DE.addLesson({
       ["Yeni bir bilgisayarım var.", "Ich habe einen neuen Computer."],
       ["Bu iyi bir fikir.", "Das ist eine gute Idee."],
       ["Yeni şef (erkek) nazik.", "Der neue Chef ist nett.", "Der neue Chef ist freundlich."],
-      ["Küçük bir dairede oturuyoruz.", "Wir wohnen in einer kleinen Wohnung."]
+      ["Küçük bir dairede oturuyoruz.", "Wir wohnen in einer kleinen Wohnung.", "Wir leben in einer kleinen Wohnung."]
     ],
     task: { prompt: "Yeni iş yerini 3–4 cümleyle anlat. Sıfatları hem ismin önünde (ekli) hem de „sein“ ile (eksiz) kullan.", sample: "Ich habe einen neuen Job in einer großen Firma. Mein neuer Chef ist freundlich. Ich arbeite mit einer netten Kollegin zusammen. Das Büro ist modern.", keys: ["neue", "eine", "ist"] }
   },
@@ -106,7 +106,7 @@ DE.addLesson({
     { t: "tf", q: "„Die Wohnung ist schöne“ cümlesi doğrudur.", a: false, e: "sein'dan sonra sıfat ek almaz: Die Wohnung ist schön." },
     { t: "tf", q: "Akkusativ'de dişil ve nötr sıfat ekleri Nominativ ile aynıdır.", a: true, e: "Akkusativ'de yalnızca eril değişir (-en)." },
     { t: "order", a: "Wir suchen eine kleine Wohnung mit einem großen Balkon.", tr: "Büyük balkonlu küçük bir daire arıyoruz.", e: "eine kleine (dişil Akkusativ), mit einem großen (Dativ → -en)." },
-    { t: "order", a: "Der neue Kollege arbeitet in einem kleinen Büro.", tr: "Yeni iş arkadaşı küçük bir ofiste çalışıyor.", e: "der neue (Nominativ), in einem kleinen (Dativ → -en)." },
+    { t: "order", a: "Der neue Kollege arbeitet in einem kleinen Büro.", alt: ["In einem kleinen Büro arbeitet der neue Kollege."], tr: "Yeni iş arkadaşı küçük bir ofiste çalışıyor.", e: "der neue (Nominativ), in einem kleinen (Dativ → -en)." },
     { t: "match", p: [["der neue Chef", "ein neuer Chef"], ["das neue Büro", "ein neues Büro"], ["die neue Wohnung", "eine neue Wohnung"], ["den neuen Chef", "einen neuen Chef"]], e: "ein cinsiyeti göstermiyorsa işaret (-r, -s) sıfata geçer." }
   ]
 });

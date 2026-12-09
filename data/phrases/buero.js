@@ -20,7 +20,7 @@ DE.addPhrases({
     { de: "Ich gebe dir Bescheid.", tr: "Sana haber veririm.", n: "Bescheid geben / sagen = haber vermek. Sie ile: „Ich gebe Ihnen Bescheid.“", r: "i" },
     { de: "Alles klar, mach ich.", tr: "Tamamdır, hallederim.", n: "Bir ricayı kabul etmenin en doğal yolu. „mach ich“ = „das mache ich“.", r: "i" },
     { de: "Das schaffe ich heute leider nicht mehr.", tr: "Maalesef bunu bugün yetiştiremem.", n: "Net sınır koymak normal karşılanır; ardından ne zaman yapacağını söyle.", r: "" },
-    { de: "Ich bin heute im Homeoffice.", tr: "Bugün evden çalışıyorum.", n: "Almancada „Homeoffice“ evden çalışma demektir; resmi adı „mobiles Arbeiten“.", r: "" },
+    { de: "Ich bin heute im Homeoffice.", tr: "Bugün evden çalışıyorum.", n: "Almancada „Homeoffice“ evden çalışma demektir; şirket yönetmeliklerinde çoğu zaman „mobiles Arbeiten“ diye geçer.", r: "" },
     { de: "Ich melde mich für heute krank.", tr: "Bugün için hastalık bildiriyorum.", n: "Sabah mesai başlamadan şefine. Devamı: „Ich gehe zum Arzt und gebe dann Bescheid.“", r: "" },
     { de: "Ich würde gern vom 3. bis 14. August Urlaub nehmen.", tr: "3–14 Ağustos arasında izin almak istiyorum.", n: "Resmi işlem: Urlaub beantragen (izin talebi). Şef onaylar: genehmigen.", r: "" },
     { de: "Kannst du mich nächste Woche vertreten?", tr: "Gelecek hafta yerime bakar mısın?", n: "Vertretung = sen yokken işine bakan kişi; izne çıkmadan önce belirlenir.", r: "i" },
@@ -52,7 +52,7 @@ DE.addPhrases({
     ] },
     { title: "Sabah telefonla hastalık bildirme (A: sen, B: şef)", lines: [
       ["A", "Guten Morgen, Stefan, hier ist Deniz. Ich muss mich für heute leider krankmelden.", "Günaydın Stefan, ben Deniz. Maalesef bugün için hastalık bildirmem gerekiyor."],
-      ["B", "Oh je. Was meinst du, wie lange fällst du aus?", "Hay aksi. Sence kaç gün yoksun?"],
+      ["B", "Oh je. Was meinst du, wie lange du ausfällst?", "Hay aksi. Sence kaç gün yoksun?"],
       ["A", "Ich gehe gleich zum Arzt und gebe dir dann Bescheid.", "Birazdan doktora gidiyorum, sonra sana haber veririm."],
       ["B", "Alles klar. Steht heute etwas Dringendes an?", "Tamam. Bugün acil bir iş var mı?"],
       ["A", "Nur der Termin mit dem Kunden um zwei. Kann Jana mich vertreten?", "Yalnızca saat ikideki müşteri görüşmesi. Jana yerime girebilir mi?"],

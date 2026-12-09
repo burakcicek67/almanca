@@ -95,7 +95,7 @@ DE.addLesson({
   writing: {
     translate: [
       ["Hiçbir şey bilmiyormuş gibi davranıyor. (er; als ob)", "Er tut so, als ob er nichts wüsste.", "Er tut so, als ob er nichts wissen würde.", "Er tut, als ob er nichts wüsste."],
-      ["Uyumamış gibi görünüyorsun. (als + fiil)", "Du siehst aus, als hättest du nicht geschlafen."],
+      ["Uyumamış gibi görünüyorsun. (als + fiil)", "Du siehst aus, als hättest du nicht geschlafen.", "Du siehst so aus, als hättest du nicht geschlafen."],
       ["Bu yeter herhalde. (dürfte)", "Das dürfte reichen.", "Das dürfte genügen."],
       ["Sözcü, şirketin hata yapmadığını söyledi. (Konjunktiv I)", "Der Sprecher sagte, die Firma habe keinen Fehler gemacht.", "Der Sprecher sagte, die Firma habe keine Fehler gemacht.", "Der Sprecher sagte, das Unternehmen habe keinen Fehler gemacht.", "Der Sprecher sagte, dass die Firma keinen Fehler gemacht habe."]
     ],
@@ -116,7 +116,7 @@ DE.addLesson({
     { t: "tf", q: "„Das dürfte reichen.“ cümlesi kesin bir yasak bildirir.", a: false, e: "„dürfte“ burada temkinli bir tahmindir: Bu yeter herhalde." },
     { t: "tf", q: "„Man nehme drei Eier.“ cümlesi tariflerde görülen kalıplaşmış bir Konjunktiv I biçimidir.", a: true, e: "„man nehme“ eski tarz tarif ve talimat dilidir." },
     { t: "order", a: "Er tut so, als wäre nichts passiert.", tr: "Hiçbir şey olmamış gibi davranıyor.", e: "„als“tan hemen sonra Konjunktiv II fiili gelir." },
-    { t: "order", a: "Ich würde sagen, wir fangen jetzt an.", tr: "Bence artık başlayalım.", e: "„Ich würde sagen“ öneriyi yumuşatır; ardından normal ana cümle gelir." },
+    { t: "order", a: "Ich würde sagen, wir fangen jetzt an.", tr: "Bence artık başlayalım.", alt: ["Ich würde sagen, jetzt fangen wir an."], e: "„Ich würde sagen“ öneriyi yumuşatır; ardından normal ana cümle gelir." },
     { t: "match", p: [["Es lebe das Team!", "Yaşasın ekip!"], ["Wie dem auch sei", "Her neyse"], ["Gott sei Dank!", "Çok şükür!"], ["Das wäre geschafft.", "Bu da tamam."]], e: "Kalıplaşmış Konjunktiv ifadeleri ve Türkçe karşılıkları." }
   ]
 });

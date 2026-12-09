@@ -110,7 +110,7 @@ DE.addLesson({
     task: { prompt: "Adını yaz ve harf harf kodla. Sonra bu dersten, içinde „sch“ ve „ei“ geçen birer kelime ekle.", sample: "Ich heiße Burak Kaya: B-U-R-A-K, K-A-Y-A. Schule, nein.", keys: ["heiße", "sch", "ei"] }
   },
   questions: [
-    { t: "mc", q: "„ie“ harf birleşimi nasıl okunur? (örnek: sieben)", o: ["uzun „i“", "„ay“", "„ye“", "„oy“"], a: 0, e: "„ie“ her zaman uzun „i“ diye okunur: sieben = ziibın." },
+    { t: "mc", q: "„ie“ harf birleşimi nasıl okunur? (örnek: sieben)", o: ["uzun „i“", "„ay“", "„ye“", "„oy“"], a: 0, e: "„ie“ uzun „i“ diye okunur: sieben = ziibın." },
     { t: "mc", q: "„ei“ harf birleşimi nasıl okunur? (örnek: nein)", o: ["„ey“", "„ay“", "uzun „i“", "„oy“"], a: 1, e: "„ei“ „ay“ diye okunur: nein = nayn." },
     { t: "mc", q: "„Zeit“ kelimesindeki „z“ nasıl okunur?", o: ["Türkçedeki „z“ gibi", "„s“ gibi", "„ts“ gibi", "„ç“ gibi"], a: 2, e: "Almanca „z“ her zaman „ts“ sesidir: Zeit = tsayt." },
     { t: "mc", q: "„Wasser“ kelimesi hangi sesle başlar?", o: ["İngilizcedeki „w“ gibi", "„f“", "„u“", "Türkçedeki „v“"], a: 3, e: "Almanca „w“ Türkçedeki „v“ gibi okunur." },

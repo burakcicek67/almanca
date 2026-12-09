@@ -105,7 +105,7 @@ DE.addLesson({
     { t: "fill", q: "20 + 1 = ___ (yazıyla)", a: ["einundzwanzig"], e: "Birler önce gelir ve „eins“ burada „ein“ olur: einundzwanzig." },
     { t: "fill", q: "Ich bin dreißig ___ alt. (yıl)", a: ["Jahre"], e: "Yaş kalıbı: Ich bin + sayı + Jahre alt." },
     { t: "fill", q: "30 = ___ (yazıyla)", a: ["dreißig", "dreissig"], e: "30 tek istisnadır: „-zig“ değil, „-ßig“ ile yazılır." },
-    { t: "fill", q: "Was ___ das? — Zwei Euro. (fiyat sorarken kullanılan fiil)", a: ["kostet"], e: "Fiyat sorusu: Was kostet das?" },
+    { t: "fill", q: "Was ___ das? — Zwei Euro. (fiyat sorarken kullanılan fiil)", a: ["kostet", "macht"], e: "Fiyat sorusu: Was kostet das? (Kasada toplamı sorarken „Was macht das?“ da denir.)" },
     { t: "tf", q: "Almancada 21–99 arası sayılarda önce birler, sonra onlar basamağı söylenir.", a: true, e: "Kalıp: birler + und + onlar, örneğin einundzwanzig." },
     { t: "tf", q: "30 sayısı „dreizig“ diye yazılır.", a: false, e: "Doğrusu „dreißig“; 30 onluklar içinde tek „-ßig“ ile bitendir." },
     { t: "tf", q: "„fünfundachtzig“ sayısı 58'dir.", a: false, e: "fünf (5) birler, achtzig (80) onlardır: 85." },

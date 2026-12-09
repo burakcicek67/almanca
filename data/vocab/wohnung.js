@@ -11,7 +11,7 @@ DE.addVocab({
     ["🪟", "das", "Fenster", "Fenster", "pencere", "Ich mache das Fenster auf.", "Pencereyi açıyorum."],
     ["🔑", "der", "Schlüssel", "Schlüssel", "anahtar", "Wo ist mein Schlüssel?", "Anahtarım nerede?"],
     ["💶", "die", "Miete", "Mieten", "kira", "Ich zahle 800 Euro Miete im Monat.", "Ayda 800 avro kira ödüyorum."],
-    ["👨‍🍳", "die", "Küche", "Küchen", "mutfak", "Die Küche ist neu und modern.", "Mutfak yeni ve modern."],
+    ["🍳", "die", "Küche", "Küchen", "mutfak", "Die Küche ist neu und modern.", "Mutfak yeni ve modern."],
     ["🛁", "das", "Bad", "Bäder", "banyo", "Das Bad hat kein Fenster.", "Banyonun penceresi yok."],
     ["🚽", "die", "Toilette", "Toiletten", "tuvalet", "Entschuldigung, wo ist die Toilette?", "Affedersiniz, tuvalet nerede?"],
     ["🛋️", "das", "Wohnzimmer", "Wohnzimmer", "oturma odası", "Wir sitzen abends im Wohnzimmer.", "Akşamları oturma odasında oturuyoruz."],

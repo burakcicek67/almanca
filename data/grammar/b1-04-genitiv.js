@@ -85,9 +85,9 @@ DE.addLesson({
       ["Bu, şefin arabası. (Genitiv)", "Das ist das Auto des Chefs.", "Das ist der Wagen des Chefs."],
       ["Firmanın adresi nedir? (Genitiv)", "Wie ist die Adresse der Firma?", "Was ist die Adresse der Firma?", "Wie lautet die Adresse der Firma?"],
       ["Yağmur yüzünden evde kalıyoruz. (wegen)", "Wegen des Regens bleiben wir zu Hause.", "Wir bleiben wegen des Regens zu Hause."],
-      ["Burak'ın dairesi küçük.", "Buraks Wohnung ist klein."]
+      ["Burak'ın dairesi küçük.", "Buraks Wohnung ist klein.", "Die Wohnung von Burak ist klein."]
     ],
-    task: { prompt: "Şefin Frau Schmidt'e kısa bir e-posta yaz: Grev yüzünden toplantıya geç kalacaksın; kadın müşterinin belgelerini hafta sonuna kadar göndereceksin. Genitiv kullan.", sample: "Sehr geehrte Frau Schmidt, wegen des Streiks komme ich heute leider später zur Besprechung. Die Unterlagen der Kundin schicke ich Ihnen bis zum Ende der Woche. Trotz der Verspätung können wir alle Punkte des Projekts besprechen. Mit freundlichen Grüßen, Burak Kaya", keys: ["wegen des", "der kundin", "der woche"] }
+    task: { prompt: "Şefin Frau Schmidt'e kısa bir e-posta yaz: Grev yüzünden toplantıya geç kalacaksın; kadın müşterinin belgelerini haftanın sonuna kadar göndereceksin. Genitiv kullan.", sample: "Sehr geehrte Frau Schmidt, wegen des Streiks komme ich heute leider später zur Besprechung. Die Unterlagen der Kundin schicke ich Ihnen bis zum Ende der Woche. Trotz der Verspätung können wir alle Punkte des Projekts besprechen. Mit freundlichen Grüßen, Burak Kaya", keys: ["wegen des", "der kundin", "der woche"] }
   },
   questions: [
     { t: "mc", q: "Das ist das Büro ___ Chefs.", o: ["der", "dem", "des", "den"], a: 2, e: "der Chef eril → Genitiv: des Chefs." },
@@ -104,7 +104,7 @@ DE.addLesson({
     { t: "tf", q: "Dişil isimler de Genitiv'de -s eki alır: „der Firmas“.", a: false, e: "Dişil ve çoğul isimlere ek gelmez: der Firma." },
     { t: "tf", q: "„Wegen des Regens bleiben wir zu Hause.“ cümlesi doğrudur.", a: true, e: "wegen + Genitiv: des Regens; fiil 2. pozisyonda." },
     { t: "order", a: "Das ist die Wohnung meiner Schwester.", tr: "Bu, kız kardeşimin dairesi.", e: "Sahip olunan + sahip (Genitiv): die Wohnung meiner Schwester." },
-    { t: "order", a: "Trotz des Regens gehen wir heute spazieren.", alt: ["Wir gehen heute trotz des Regens spazieren.", "Heute gehen wir trotz des Regens spazieren."], tr: "Yağmura rağmen bugün yürüyüşe çıkıyoruz.", e: "trotz + Genitiv; fiil 2. pozisyonda." },
+    { t: "order", a: "Trotz des Regens gehen wir heute spazieren.", alt: ["Wir gehen heute trotz des Regens spazieren.", "Heute gehen wir trotz des Regens spazieren.", "Wir gehen trotz des Regens heute spazieren."], tr: "Yağmura rağmen bugün yürüyüşe çıkıyoruz.", e: "trotz + Genitiv; fiil 2. pozisyonda." },
     { t: "match", p: [["wegen", "yüzünden"], ["trotz", "-e rağmen"], ["statt", "yerine"], ["innerhalb", "içinde"]], e: "Genitiv isteyen edatlar ve anlamları." }
   ]
 });

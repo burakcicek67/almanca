@@ -87,7 +87,7 @@ DE.addLesson({
   },
   questions: [
     { t: "mc", q: "„Wohnung“ kelimesinin artikeli nedir?", o: ["der", "die", "das", "ein"], a: 1, e: "-ung ile biten isimler „die“ alır." },
-    { t: "mc", q: "„Mädchen“ kelimesinin artikeli nedir?", o: ["der", "die", "das", "eine"], a: 2, e: "-chen ile biten isimler her zaman „das“ alır." },
+    { t: "mc", q: "„Mädchen“ kelimesinin artikeli nedir?", o: ["der", "die", "das", "eine"], a: 2, e: "Küçültme eki -chen ile biten isimler her zaman „das“ alır." },
     { t: "mc", q: "„Montag“ kelimesinin artikeli nedir?", o: ["der", "die", "das", "eine"], a: 0, e: "Günler, aylar ve mevsimler „der“ alır." },
     { t: "mc", q: "Das ist ___ Lampe. (die Lampe)", o: ["ein", "der", "das", "eine"], a: 3, e: "die isimlerde „bir“ = eine." },
     { t: "mc", q: "Hangi yazım doğru?", o: ["der Tisch", "der tisch", "Der tisch", "dertisch"], a: 0, e: "İsim büyük harfle yazılır, artikel ayrı ve küçük harfle." },
@@ -97,7 +97,7 @@ DE.addLesson({
     { t: "fill", q: "___ Zeitung ist neu. (der / die / das)", a: ["Die"], e: "-ung ile biten isimler „die“ alır: die Zeitung." },
     { t: "fill", q: "___ Brötchen ist gut. (der / die / das)", a: ["Das"], e: "-chen ile biten isimler „das“ alır: das Brötchen." },
     { t: "tf", q: "Almancada bir ismin artikeli, Türkçe anlamına bakarak mantıkla bulunabilir.", a: false, e: "Artikel çoğu zaman mantıkla bulunmaz; kelimeyle birlikte ezberlenir." },
-    { t: "tf", q: "-chen ile biten isimler „das“ alır.", a: true, e: "Küçültme ekleri -chen ve -lein ismi nötr yapar." },
+    { t: "tf", q: "Küçültme eki -chen ile biten isimler „das“ alır.", a: true, e: "Küçültme ekleri -chen ve -lein ismi nötr yapar." },
     { t: "tf", q: "„Das ist eine Tisch.“ cümlesi doğrudur.", a: false, e: "Tisch erildir (der Tisch), bu yüzden „ein Tisch“ olmalı." },
     { t: "order", a: "Das ist eine Lampe.", tr: "Bu bir lamba.", e: "Kalıp: Das ist + ein / eine + isim." },
     { t: "order", a: "Die Wohnung ist sehr schön.", tr: "Daire çok güzel.", e: "-ung ile biten „Wohnung“ die alır ve cümle artikelle başlar." },

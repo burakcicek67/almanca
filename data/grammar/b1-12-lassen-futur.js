@@ -34,7 +34,7 @@ DE.addLesson({
     { k: "ex", items: [
       ["Ich muss meinen Pass verlängern lassen.", "Pasaportumu uzattırmam gerekiyor."],
       ["Wir lassen die Wohnung vor dem Umzug streichen.", "Taşınmadan önce evi boyatıyoruz."],
-      ["Lassen Sie mich bitte kurz überlegen.", "İzin verin, kısaca düşüneyim lütfen."],
+      ["Lassen Sie mich bitte kurz überlegen.", "İzin verin, biraz düşüneyim lütfen."],
       ["Meine Chefin lässt mich freitags zu Hause arbeiten.", "Şefim cuma günleri evden çalışmama izin veriyor."],
       ["Lass das Fenster bitte offen.", "Pencereyi açık bırak lütfen."],
       ["Ich habe die Unterlagen übersetzen lassen.", "Belgeleri tercüme ettirdim."],
@@ -50,7 +50,7 @@ DE.addLesson({
     ] },
     { k: "dialog", lines: [
       ["Lena", "Wo ist denn Herr Kaya? Das Meeting fängt gleich an.", "Bay Kaya nerede ki? Toplantı birazdan başlıyor."],
-      ["Burak", "Er wird wohl noch im Stau stehen.", "Herhalde hâlâ trafikte takılmıştır."],
+      ["Burak", "Er wird wohl noch im Stau stehen.", "Herhalde hâlâ trafiktedir."],
       ["Lena", "Und dein Laptop? Funktioniert er wieder?", "Ya senin dizüstü bilgisayarın? Yine çalışıyor mu?"],
       ["Burak", "Nein, ich lasse ihn gerade von der IT reparieren.", "Hayır, şu an BT'ye tamir ettiriyorum."],
       ["Lena", "Dann lass mich die Präsentation zeigen. Ich habe sie auf meinem Rechner.", "O zaman bırak sunumu ben göstereyim. Bilgisayarımda var."],
@@ -60,7 +60,7 @@ DE.addLesson({
   listening: {
     dictation: [
       ["Ich lasse mein Auto reparieren.", "Arabamı tamir ettiriyorum."],
-      ["Lass mich bitte kurz nachdenken.", "Bırak, kısaca düşüneyim lütfen."],
+      ["Lass mich bitte kurz nachdenken.", "Bırak, biraz düşüneyim lütfen."],
       ["Er wird wohl im Büro sein.", "Herhalde ofistedir."],
       ["Ich habe den Schlüssel zu Hause gelassen.", "Anahtarı evde bıraktım."]
     ],
@@ -70,7 +70,7 @@ DE.addLesson({
         ["B", "Ja, das Übersetzungsbüro hat ihn gestern bekommen.", "Evet, tercüme bürosu onu dün teslim aldı."],
         ["A", "Und wann ist er fertig?", "Peki ne zaman hazır olur?"],
         ["B", "Er wird wohl am Donnerstag fertig sein.", "Herhalde perşembe günü hazır olur."],
-        ["A", "Gut. Lassen Sie mich bitte wissen, wenn er da ist.", "Güzel. Geldiğinde lütfen bana haber verin."],
+        ["A", "Gut. Lassen Sie es mich bitte wissen, wenn er da ist.", "Güzel. Geldiğinde lütfen bana haber verin."],
         ["B", "Natürlich. Ich werde Ihnen sofort schreiben.", "Tabii. Size hemen yazacağım."]
       ],
       qs: [
@@ -111,8 +111,8 @@ DE.addLesson({
     { t: "tf", q: "„Ich repariere mein Auto“ ile „Ich lasse mein Auto reparieren“ aynı anlama gelir.", a: false, e: "İlkinde kendin tamir edersin, ikincisinde başkasına yaptırırsın." },
     { t: "tf", q: "lassen başka bir mastarla kullanıldığında Perfekt'te „gelassen“ yerine „lassen“ gelir.", a: true, e: "Örnek: Ich habe es reparieren lassen." },
     { t: "tf", q: "„Ich werde dich morgen anrufen“ cümlesi bir söz verme olarak kullanılabilir.", a: true, e: "ich werde + mastar güçlü bir niyet ya da söz bildirir." },
-    { t: "order", a: "Ich lasse meinen Pass nächste Woche verlängern.", tr: "Pasaportumu gelecek hafta uzattırıyorum.", alt: ["Ich lasse nächste Woche meinen Pass verlängern."], e: "lassen ikinci sırada, mastar en sonda." },
-    { t: "order", a: "Sie wird wohl noch im Stau stehen.", tr: "Herhalde hâlâ trafikte takılmıştır.", e: "Tahmin: werden + wohl + … + mastar." },
+    { t: "order", a: "Ich lasse meinen Pass nächste Woche verlängern.", tr: "Pasaportumu gelecek hafta uzattırıyorum.", alt: ["Ich lasse nächste Woche meinen Pass verlängern.", "Nächste Woche lasse ich meinen Pass verlängern."], e: "lassen ikinci sırada, mastar en sonda." },
+    { t: "order", a: "Sie wird wohl noch im Stau stehen.", tr: "Herhalde hâlâ trafiktedir.", e: "Tahmin: werden + wohl + … + mastar." },
     { t: "match", p: [["Ich lasse das Auto reparieren.", "yaptırmak"], ["Lass mich mal sehen.", "izin vermek"], ["Ich lasse die Tasche hier.", "bırakmak"], ["Er wird wohl krank sein.", "tahmin"]], e: "lassen'in üç anlamı ve Futur I ile tahmin." }
   ]
 });

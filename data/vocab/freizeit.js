@@ -6,9 +6,9 @@ DE.addVocab({
   kind: "noun",
   words: [
     ["🌴", "die", "Freizeit", "–", "boş zaman", "In meiner Freizeit lese ich viel.", "Boş zamanımda çok kitap okurum."],
-    ["🧩", "das", "Hobby", "Hobbys", "hobi", "Mein Hobby ist Kochen und Backen.", "Hobim yemek ve hamur işi yapmak."],
+    ["🧩", "das", "Hobby", "Hobbys", "hobi", "Meine Hobbys sind Kochen und Backen.", "Hobilerim yemek ve hamur işi yapmak."],
     ["🏅", "der", "Sport", "–", "spor", "Ich mache dreimal pro Woche Sport.", "Haftada üç kez spor yapıyorum."],
-    ["⚽", "der", "Fußball", "Fußbälle", "futbol", "Am Samstag spielen wir Fußball.", "Cumartesi günü futbol oynuyoruz."],
+    ["⚽", "der", "Fußball", "Fußbälle", "futbol, futbol topu", "Am Samstag spielen wir Fußball.", "Cumartesi günü futbol oynuyoruz."],
     ["🎵", "die", "Musik", "–", "müzik", "Ich höre gern türkische Musik.", "Türk müziği dinlemeyi severim."],
     ["🎬", "der", "Film", "Filme", "film", "Der Film beginnt um acht Uhr.", "Film saat sekizde başlıyor."],
     ["📖", "das", "Buch", "Bücher", "kitap", "Ich lese ein Buch auf Deutsch.", "Almanca bir kitap okuyorum."],

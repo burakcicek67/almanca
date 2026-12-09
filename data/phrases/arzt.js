@@ -32,7 +32,7 @@ DE.addPhrases({
     { de: "Ich schreibe Sie bis Freitag krank.", tr: "Size cumaya kadar rapor yazıyorum.", n: "Duyacağın: krankschreiben = rapor vermek. Hâlâ hastaysan uzatma: Folgebescheinigung.", r: "f" },
     { de: "Ich brauche eine Überweisung zum Orthopäden.", tr: "Ortopedi uzmanına sevk istiyorum.", n: "Überweisung = sevk. Hautarzt (cildiye), HNO-Arzt (KBB), Augenarzt (göz).", r: "" },
     { de: "Können Sie mir etwas dagegen verschreiben?", tr: "Bunun için bir şey yazabilir misiniz?", n: "verschreiben = reçete yazmak. Rezept = reçete.", r: "f" },
-    { de: "Ich möchte dieses Rezept einlösen.", tr: "Bu reçeteyi almak istiyorum.", n: "Artık çoğu reçete E-Rezept: eczanede Versichertenkarte'ni okutman yeter.", r: "" },
+    { de: "Ich möchte dieses Rezept einlösen.", tr: "Bu reçetedeki ilacı almak istiyorum.", n: "einlösen = reçeteyi eczaneye verip ilacı almak. Artık çoğu reçete E-Rezept: eczanede Versichertenkarte'ni okutman yeter.", r: "" },
     { de: "Ich brauche etwas gegen Halsschmerzen.", tr: "Boğaz ağrısı için bir şey istiyorum.", n: "Eczane kalıbı „etwas gegen …“: Kopfschmerzen, Husten, Durchfall, Heuschnupfen (saman nezlesi).", r: "" },
     { de: "Brauche ich dafür ein Rezept?", tr: "Bunun için reçete gerekli mi?", n: "rezeptfrei = reçetesiz, rezeptpflichtig = reçeteli (örneğin antibiyotik).", r: "" },
     { de: "Wie oft soll ich das einnehmen?", tr: "Bunu ne sıklıkta almalıyım?", n: "Tipik cevap: „Dreimal täglich nach dem Essen.“ (Günde üç kez, yemekten sonra.)", r: "" },

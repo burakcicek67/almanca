@@ -67,7 +67,8 @@
     return d;
   }
   var S = load();
-  function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* depolama dolu/kapalı */ } }
+  function saveQuiet() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* depolama dolu/kapalı */ } }
+  function save() { saveQuiet(); if (DE.onSave) DE.onSave(); }   /* onSave: js/sync.js buluta eşitler */
   function addXP(n, quiet) {
     if (!n) return;
     var t = dayStr();
@@ -137,9 +138,34 @@
 
   /* ---------- sesli okuma (TTS) ---------- */
   var TTS = {
-    ok: "speechSynthesis" in window, voices: [], gen: 0,
+    /* Varsayılan ses: kayıtlı erkek ses (audio/de/ altındaki dosyalar; Piper · Pavoque). Dosyası olmayan metinler ve
+       ayarlardan cihaz sesi seçilirse tarayıcının kendi Almanca sesi (speechSynthesis) kullanılır. */
+    synth: "speechSynthesis" in window, ok: true, voices: [], gen: 0, miss: {}, el: null, url: "", fin: null,
+    recOn: function () { return !S.settings.voice; },
+    /* Kayıtlı sesi çalar; çalabildiyse true, dosya yoksa/çalınamadıysa false döner. */
+    rec: function (text, o) {
+      var k = TTS.key(text), g = TTS.gen;
+      if (TTS.miss[k] || !window.fetch || !window.Audio) return Promise.resolve(false);
+      return fetch("audio/de/" + k.slice(0, 2) + "/" + k + ".mp3").then(function (r) {
+        if (!r.ok) { if (r.status === 404) TTS.miss[k] = 1; throw new Error("ses yok"); }
+        return r.blob();
+      }).then(function (blob) {
+        if (g !== TTS.gen) return true;
+        return new Promise(function (res) {
+          var a = TTS.el || (TTS.el = new Audio()), done = false;
+          var fin = function (ok) { if (done) return; done = true; if (TTS.fin === stopFin) TTS.fin = null; res(ok); };
+          var stopFin = function () { fin(true); };
+          if (TTS.url) URL.revokeObjectURL(TTS.url);
+          TTS.url = URL.createObjectURL(blob); a.src = TTS.url;
+          a.playbackRate = Math.max(0.5, Math.min(1.5, ((o && o.rate) || S.settings.rate) / 0.95));
+          a.onended = function () { fin(true); }; a.onerror = function () { fin(false); };
+          TTS.fin = stopFin;
+          var p = a.play(); if (p && p.catch) p.catch(function () { fin(false); });
+        });
+      }).catch(function () { return false; });
+    },
     init: function () {
-      if (!TTS.ok) return;
+      if (!TTS.synth) return;
       var ld = function () { TTS.voices = speechSynthesis.getVoices().filter(function (v) { return /^de([-_]|$)/i.test(v.lang); }); };
       ld(); if (speechSynthesis.addEventListener) speechSynthesis.addEventListener("voiceschanged", ld);
     },
@@ -148,16 +174,30 @@
       var vs = TTS.voices.slice().sort(function (a, b) { return TTS.rank(b) - TTS.rank(a); });
       if (!vs.length) return null;
       var main = null;
-      if (S.settings.voice) main = vs.filter(function (v) { return v.name === S.settings.voice; })[0];
+      if (S.settings.voice && S.settings.voice !== "@device") main = vs.filter(function (v) { return v.name === S.settings.voice; })[0];
       main = main || vs[0];
       if (!alt) return main;
       return vs.filter(function (v) { return v !== main; })[0] || main;
     },
+    /* Metnin kayıtlı ses dosyası anahtarı (tools/audio-collect.js aynı işlevi kullanır) */
+    key: function (t) {
+      t = String(t).replace(/\s+/g, " ").trim();
+      var h1 = 0xdeadbeef, h2 = 0x41c6ce57;
+      for (var i = 0, c; i < t.length; i++) { c = t.charCodeAt(i); h1 = Math.imul(h1 ^ c, 2654435761); h2 = Math.imul(h2 ^ c, 1597334677); }
+      h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+      h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+      return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(36);
+    },
     clean: function (t) { return String(t).replace(/\s*\/\s*/g, ", ").replace(/[„“”"]/g, "").replace(/…|\.\.\./g, ", ").replace(/\s·\s/g, ", ").replace(/[()]/g, ""); },
     utter: function (text, o) {
       o = o || {};
+      if (!TTS.recOn()) return TTS.device(text, o);
+      var g = TTS.gen;
+      return TTS.rec(text, o).then(function (played) { if (!played && g === TTS.gen) return TTS.device(text, o); });
+    },
+    device: function (text, o) {
       return new Promise(function (res) {
-        if (!TTS.ok) return res();
+        if (!TTS.synth) return res();
         var u = new SpeechSynthesisUtterance(TTS.clean(text));
         u.lang = "de-DE"; var v = TTS.pick(o.alt), main = TTS.pick(false);
         if (v) { u.voice = v; u.lang = v.lang; }
@@ -167,11 +207,17 @@
         speechSynthesis.speak(u);
       });
     },
-    speak: function (text, o) { if (!TTS.ok) return Promise.resolve(); TTS.gen++; speechSynthesis.cancel(); return TTS.utter(text, o); },
+    halt: function () {
+      TTS.gen++;
+      if (TTS.synth) speechSynthesis.cancel();
+      if (TTS.el) { try { TTS.el.pause(); } catch (e) { /* yok say */ } }
+      if (TTS.fin) TTS.fin();
+    },
+    speak: function (text, o) { TTS.halt(); return TTS.utter(text, o); },
     /* Diyalog: satırları sırayla, iki farklı sesle okur. lines: [konuşan, de, tr]; onLine(i) vurgulama için */
     seq: function (lines, onLine, rate) {
-      if (!TTS.ok) return Promise.resolve();
-      var g = ++TTS.gen; speechSynthesis.cancel();
+      TTS.halt();
+      var g = TTS.gen;
       var first = lines.length ? lines[0][0] : "";
       var i = 0;
       function step() {
@@ -182,7 +228,7 @@
       }
       return step();
     },
-    stop: function () { if (TTS.ok) { TTS.gen++; speechSynthesis.cancel(); } }
+    stop: function () { TTS.halt(); }
   };
   function sayBtn(text, cls, o) {
     var b = el("button", { type: "button", class: "say " + (cls || ""), "aria-label": "Dinle", title: "Dinle", html: icon(o && o.rate ? "slow" : "play") });
@@ -299,7 +345,7 @@
       el("h1", { text: title }), sub ? el("p", { class: "muted", text: sub }) : null);
   }
 
-  DE.S = S; DE.save = save;
+  DE.S = S; DE.save = save; DE.saveQuiet = saveQuiet;
   DE.u = { el: el, esc: esc, fmt: fmt, fmtQ: fmtQ, shuffle: shuffle, sample: sample, dayStr: dayStr, icon: icon, norm: norm, sim: sim, same: same,
     toast: toast, celebrate: celebrate, sfx: sfx, sayBtn: sayBtn, head: head };
   DE.TTS = TTS; DE.Speech = Speech;
@@ -307,6 +353,6 @@
     lessonDone: lessonDone, stepsDone: stepsDone, setStep: setStep, nextLesson: nextLesson, levelProgress: levelProgress,
     lessonsOf: lessonsOf, unitOf: unitOf, levelOf: levelOf, allLessonIds: allLessonIds, lessonPairs: lessonPairs };
   DE.router = { route: route, go: go, render: render, onLeave: onLeave };
-  DE.replaceState = function (o) { for (var k in S) delete S[k]; var d = defaults(); for (k in d) S[k] = d[k]; for (k in o) S[k] = o[k]; save(); };
+  DE.replaceState = function (o) { for (var k in S) delete S[k]; var d = defaults(); for (k in d) S[k] = d[k]; for (k in o) S[k] = o[k]; saveQuiet(); if (DE.onReplace) DE.onReplace(); };
   DE.resetState = function () { DE.replaceState({}); };
 })();

@@ -38,7 +38,7 @@ DE.addLesson({
       ["[[bringen]]", "[[brachte]]", "[[Sie brachte mir einen Kaffee.]]", "Bana bir kahve getirdi."],
       ["[[kennen]]", "[[kannte]]", "[[Wir kannten den Weg nicht.]]", "Yolu bilmiyorduk."]
     ] },
-    { k: "warn", t: "Güçlü fiile -te ekleme: „er gehte“ ✘, „sie schreibte“ ✘ → [[er ging]], [[sie schrieb]]. Ve er/sie/es biçimine -t koyma: „er gingt“ ✘, „sie kamt“ ✘. Şimdiki zamandaki -t alışkanlığı burada insanı sık yanıltır. Präteritum'da üçüncü tekil kişi her zaman eksizdir: [[er kam]], [[sie fuhr]], [[es gab]]." },
+    { k: "warn", t: "Güçlü fiile -te ekleme: „er gehte“ ✘, „sie schreibte“ ✘ → [[er ging]], [[sie schrieb]]. Ve er/sie/es biçimine -t koyma: „er gingt“ ✘, „sie kamt“ ✘. Şimdiki zamandaki -t alışkanlığı burada insanı sık yanıltır. Präteritum'da üçüncü tekil kişi hiçbir zaman -t kişi eki almaz: [[er kam]], [[sie fuhr]], [[es gab]]." },
     { k: "h", t: "Ne zaman Präteritum?" },
     { k: "p", t: "Yazılı anlatımda: haber, rapor, roman, masal, özgeçmiş. [[Die Polizei fand das Auto am Bahnhof.]] · [[Die Besprechung begann um neun Uhr.]] Konuşurken ve arkadaşına mesaj yazarken çoğu fiilde Perfekt daha doğaldır. Ama [[war]], [[hatte]], [[wusste]], [[gab]] ve modal fiiller konuşmada da Präteritum ile söylenir: [[Ich wusste das nicht.]]" },
     { k: "tip", t: "Türkçede tek bir „-di“ var; Almancadaki iki biçim arasında anlam farkı aramana gerek yok. Kendine yalnızca şunu sor: sohbet mi, yazılı anlatı mı? Bir de ezber taktiği: güçlü fiilleri hep üçlü öğren, tekerleme gibi: [[gehen, ging, gegangen]] · [[schreiben, schrieb, geschrieben]] · [[nehmen, nahm, genommen]]." },
@@ -113,7 +113,7 @@ DE.addLesson({
     { t: "fill", q: "Er ___ mir gestern die Unterlagen. (bringen, Präteritum)", a: ["brachte"], e: "bringen karışık fiildir: brachte." },
     { t: "tf", q: "Präteritum'da „ich“ ve „er/sie/es“ biçimleri her zaman aynıdır.", a: true, e: "ich ging = er ging, ich machte = er machte." },
     { t: "tf", q: "Güçlü fiiller Präteritum'da -te eki alır: gehen → „gehte“.", a: false, e: "Güçlü fiillerde -te yoktur; kök ünlüsü değişir: ging." },
-    { t: "tf", q: "„Er kannte den neuen Kollegen schon.“ cümlesi doğrudur.", a: true, e: "kennen → kannte (karışık fiil), er biçimi eksiz." },
+    { t: "tf", q: "„Er kannte den neuen Kollegen schon.“ cümlesi doğrudur.", a: true, e: "kennen → kannte (karışık fiil); er biçimine ayrıca kişi eki gelmez." },
     { t: "order", a: "Am Montag fuhr ich mit dem Zug nach Köln.", alt: ["Ich fuhr am Montag mit dem Zug nach Köln."], tr: "Pazartesi günü trenle Köln'e gittim.", e: "Fiil (fuhr) 2. pozisyonda; fahren → fuhr." },
     { t: "order", a: "Der Chef gab mir gestern die Schlüssel.", alt: ["Gestern gab mir der Chef die Schlüssel.", "Gestern gab der Chef mir die Schlüssel."], tr: "Şef dün bana anahtarları verdi.", e: "geben → gab; fiil 2. pozisyonda." },
     { t: "match", p: [["gehen", "ging"], ["sehen", "sah"], ["finden", "fand"], ["denken", "dachte"]], e: "Mastar ve Präteritum biçimleri." }

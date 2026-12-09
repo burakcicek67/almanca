@@ -48,7 +48,7 @@ DE.addPhrases({
       ["B", "Ja, hier bitte.", "Evet, buyurun."],
       ["A", "Danke. Prüfen Sie bitte Ihre Daten und unterschreiben Sie hier unten.", "Teşekkürler. Lütfen bilgilerinizi kontrol edin ve şuraya, aşağıya imza atın."],
       ["B", "Alles richtig. Bekomme ich die Meldebestätigung gleich mit?", "Hepsi doğru. İkamet onayını hemen alabiliyor muyum?"],
-      ["A", "Ja, hier ist sie. Ihre Steuer-ID kommt in ein paar Wochen per Post.", "Evet, buyurun. Vergi numaranız birkaç hafta içinde postayla gelir."]
+      ["A", "Ja, hier ist sie. Ihre Steuer-ID kommt in ein paar Wochen per Post.", "Evet, buyurun. Vergi kimlik numaranız birkaç hafta içinde postayla gelir."]
     ] },
     { title: "Ausländerbehörde'de Mavi Kart (A: sen, B: memur)", lines: [
       ["A", "Guten Morgen. Ich habe um neun Uhr einen Termin wegen der Blauen Karte.", "Günaydın. Saat dokuzda Mavi Kart için randevum var."],

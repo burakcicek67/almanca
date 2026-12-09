@@ -104,7 +104,7 @@ DE.addLesson({
     { t: "tf", q: "Futur II, „werden + Partizip II + haben / sein“ ile kurulur.", a: true, e: "Örnek: Er wird den Zug verpasst haben." },
     { t: "tf", q: "„Wahrscheinlich er kommt später.“ cümlesi doğrudur.", a: false, e: "Zarf başta olunca fiil ikinci sırada durur: Wahrscheinlich kommt er später." },
     { t: "order", a: "Er wird wohl im Stau stehen.", tr: "Herhalde trafiktedir.", e: "werden ikinci sırada, mastar sonda; „wohl“ ortada." },
-    { t: "order", a: "Sie wird den Termin vergessen haben.", tr: "Randevuyu unutmuş olmalı.", e: "Futur II: Partizip II + haben cümlenin sonunda." },
+    { t: "order", a: "Sie wird den Termin vergessen haben.", tr: "Randevuyu unutmuş olmalı.", alt: ["Den Termin wird sie vergessen haben."], e: "Futur II: Partizip II + haben cümlenin sonunda." },
     { t: "match", p: [["bestimmt", "kesin, mutlaka"], ["wahrscheinlich", "büyük ihtimalle"], ["vielleicht", "belki"], ["Das kann nicht sein.", "Bu olamaz."]], e: "Kesinlik derecesi yukarıdan aşağıya azalır; „kann nicht“ imkânsızlık bildirir." }
   ]
 });

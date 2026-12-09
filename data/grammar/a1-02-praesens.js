@@ -67,7 +67,7 @@ DE.addLesson({
       lines: [
         ["A", "Guten Tag, Herr Kaya. Wo arbeiten Sie?", "İyi günler, Bay Kaya. Nerede çalışıyorsunuz?"],
         ["B", "Ich arbeite in Frankfurt. Ich bin Ingenieur.", "Frankfurt'ta çalışıyorum. Mühendisim."],
-        ["A", "Und wohnen Sie auch in Frankfurt?", "Peki Frankfurt'ta mı oturuyorsunuz?"],
+        ["A", "Und wohnen Sie auch in Frankfurt?", "Peki Frankfurt'ta da mı oturuyorsunuz?"],
         ["B", "Nein, ich wohne in Mainz.", "Hayır, Mainz'ta oturuyorum."],
         ["A", "Haben Sie ein Auto?", "Arabanız var mı?"],
         ["B", "Nein, ich habe ein Fahrrad.", "Hayır, bisikletim var."]

@@ -25,7 +25,7 @@ DE.addLesson({
       ["[[warm]]", "[[wärmer]]", "[[am wärmsten]]", "sıcak"],
       ["[[kalt]]", "[[kälter]]", "[[am kältesten]]", "soğuk"]
     ] },
-    { k: "tip", t: "Kısa, tek heceli sıfatların çoğunda **a, o, u** harfleri **ä, ö, ü** olur. Sıfat -t, -d, -s, -z ile bitiyorsa söylemesi kolay olsun diye Superlativ **-esten** alır: [[am ältesten]], [[am kältesten]], [[am kürzesten]]. Dikkat: [[groß]] → [[am größten]]. Bir de -er ve -el ile bitenlerde bir e düşer: [[teuer]] → [[teurer]], [[dunkel]] → [[dunkler]]." },
+    { k: "tip", t: "Kısa, tek heceli sıfatların birçoğunda **a, o, u** harfleri **ä, ö, ü** olur. Sıfat -t, -d, -s, -z ile bitiyorsa söylemesi kolay olsun diye Superlativ **-esten** alır: [[am ältesten]], [[am kältesten]], [[am kürzesten]]. Dikkat: [[groß]] → [[am größten]]. Bir de -er ve -el ile bitenlerde bir e düşer: [[teuer]] → [[teurer]], [[dunkel]] → [[dunkler]]." },
     { k: "h", t: "Düzensizler: ezberlemeye değer beş kelime" },
     { k: "table", h: ["Yalın", "Komparativ", "Superlativ", "Türkçe"], r: [
       ["[[gut]]", "[[besser]]", "[[am besten]]", "iyi → daha iyi → en iyi"],
@@ -37,7 +37,7 @@ DE.addLesson({
     { k: "h", t: "als mı, wie mi?" },
     { k: "rule", t: "Fark varsa: **Komparativ + als** → [[Berlin ist größer als Köln.]] · Eşitse: **(genau)so + yalın sıfat + wie** → [[Köln ist genauso schön wie Berlin.]] · Eşit değilse: [[Köln ist nicht so groß wie Berlin.]]" },
     { k: "warn", t: "Türkçedeki „daha“yı [[mehr]] ile çevirme: „mehr schnell“ ✘ → [[schneller]] ✔. Ve Komparativ'den sonra her zaman [[als]] gelir: „größer wie“ ✘ → [[größer als]] ✔. [[wie]] yalnızca eşitlik bildiren [[so]] ile birlikte kullanılır." },
-    { k: "tip", t: "Türkçede „-den daha“ deriz: „Burak, Lena'dan daha uzun.“ Almancada bu „-den“ ekinin işini [[als]] yapar; başka bir ek gerekmez: [[Burak ist größer als Lena.]] · [[Er ist älter als ich.]] „Lena kadar“ demek için de [[so … wie]] yerine tam kalıbı düşün: [[Burak ist so groß wie Lena.]]" },
+    { k: "tip", t: "Türkçede „-den daha“ deriz: „Burak, Lena'dan daha uzun.“ Almancada bu „-den“ ekinin işini [[als]] yapar; başka bir ek gerekmez: [[Burak ist größer als Lena.]] · [[Er ist älter als ich.]] „Lena kadar“ demek için de [[so]] + sıfat + [[wie]] kalıbını kullan: [[Burak ist so groß wie Lena.]]" },
     { k: "ex", items: [
       ["Der Zug ist schneller als der Bus.", "Tren otobüsten daha hızlı."],
       ["Meine Wohnung ist kleiner als deine.", "Benim dairem seninkinden daha küçük."],
@@ -45,7 +45,7 @@ DE.addLesson({
       ["Lena spricht genauso gut Englisch wie Deutsch.", "Lena İngilizceyi Almanca kadar iyi konuşuyor."],
       ["Ich fahre lieber mit dem Fahrrad.", "Bisikletle gitmeyi tercih ederim."],
       ["Welcher Supermarkt ist am billigsten?", "Hangi süpermarket en ucuz?"],
-      ["Am Wochenende schlafe ich am längsten.", "En uzun hafta sonu uyurum."]
+      ["Am Wochenende schlafe ich am längsten.", "En uzun süre hafta sonu uyurum."]
     ] },
     { k: "dialog", lines: [
       ["Burak", "Entschuldigung, welches Handy ist besser?", "Affedersiniz, hangi telefon daha iyi?"],

@@ -92,7 +92,7 @@ DE.addLesson({
       ["Gecikmeye rağmen müşteri memnundu.", "Trotz der Verspätung war der Kunde zufrieden.", "Der Kunde war trotz der Verspätung zufrieden."],
       ["Sorularınız olursa bana yazın. (bei ile)", "Bei Fragen schreiben Sie mir.", "Bei Fragen schreiben Sie mir bitte.", "Schreiben Sie mir bei Fragen."]
     ],
-    task: { prompt: "Bir müşteriye kısa, resmî bir e-posta yaz: teknik bir sorun yüzünden teslimat gecikiyor; inceleme bitince haber vereceksin; soruları olursa seni arayabilir. Yan cümle yerine wegen, nach ve bei kullan.", sample: "Sehr geehrte Frau Schmidt, wegen eines technischen Problems verzögert sich die Lieferung leider um eine Woche. Nach der Prüfung melden wir uns sofort bei Ihnen. Bei Fragen können Sie mich jederzeit anrufen. Mit freundlichen Grüßen Burak Demir", keys: ["wegen", "nach", "bei"] }
+    task: { prompt: "Bir müşteriye kısa, resmî bir e-posta yaz: teknik bir sorun yüzünden teslimat gecikiyor; inceleme bitince haber vereceksin; soruları olursa seni arayabilir. Yan cümle yerine wegen, nach ve bei kullan.", sample: "Sehr geehrte Frau Schmidt, wegen eines technischen Problems verzögert sich die Lieferung leider um eine Woche. Nach der Prüfung melden wir uns sofort bei Ihnen. Bei Fragen können Sie mich jederzeit anrufen. Mit freundlichen Grüßen Burak Kaya", keys: ["wegen", "nach", "bei"] }
   },
   questions: [
     { t: "mc", q: "___ des schlechten Wetters fällt das Sommerfest aus.", o: ["Weil", "Wegen", "Obwohl", "Bevor"], a: 1, e: "Arkadan isim (Genitiv) geliyor, cümle değil → edat: wegen." },
@@ -108,8 +108,8 @@ DE.addLesson({
     { t: "tf", q: "„wegen“ ve „trotz“ yazı dilinde Genitiv ile kullanılır.", a: true, e: "wegen des Regens, trotz der Verspätung." },
     { t: "tf", q: "„-ung“, „-heit“ ve „-keit“ ile biten isimlerin artikeli „das“tır.", a: false, e: "Bu eklerle biten isimler hep „die“ alır." },
     { t: "tf", q: "„Wegen es regnet, bleiben wir hier“ cümlesi doğrudur.", a: false, e: "wegen bir edattır, arkasından cümle gelmez: wegen des Regens ya da weil es regnet." },
-    { t: "order", a: "Nach dem Meeting schreibe ich das Protokoll.", tr: "Toplantıdan sonra tutanağı yazıyorum.", e: "Edatlı bölüm 1. sırada, hemen ardından fiil." },
-    { t: "order", a: "Trotz des Staus bin ich pünktlich angekommen.", tr: "Trafiğe rağmen zamanında vardım.", e: "trotz + Genitiv, sonra fiil ikinci sırada." },
+    { t: "order", a: "Nach dem Meeting schreibe ich das Protokoll.", tr: "Toplantıdan sonra tutanağı yazıyorum.", alt: ["Ich schreibe nach dem Meeting das Protokoll.", "Ich schreibe das Protokoll nach dem Meeting.", "Das Protokoll schreibe ich nach dem Meeting."], e: "Edatlı bölüm 1. sırada, hemen ardından fiil." },
+    { t: "order", a: "Trotz des Staus bin ich pünktlich angekommen.", tr: "Trafik sıkışıklığına rağmen zamanında vardım.", alt: ["Ich bin trotz des Staus pünktlich angekommen."], e: "trotz + Genitiv, sonra fiil ikinci sırada." },
     { t: "match", p: [["weil", "wegen"], ["obwohl", "trotz"], ["bevor", "vor"], ["wenn", "bei"]], e: "Her bağlacın isimli anlatımda bir edat karşılığı vardır." }
   ]
 });

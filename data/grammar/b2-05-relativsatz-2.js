@@ -39,7 +39,7 @@ DE.addLesson({
       ["Wer den Termin verschieben möchte, sollte rechtzeitig Bescheid geben.", "Randevuyu ertelemek isteyen zamanında haber vermeli."]
     ] },
     { k: "dialog", lines: [
-      ["Lena", "Kennst du schon Frau Aydın, deren Team das neue Portal entwickelt?", "Ekibi yeni portalı geliştiren Bayan Aydın'ı tanıyor musun?"],
+      ["Lena", "Kennst du schon Frau Aydin, deren Team das neue Portal entwickelt?", "Ekibi yeni portalı geliştiren Bayan Aydın'ı tanıyor musun?"],
       ["Burak", "Nur vom Sehen. Ist das die Kollegin, mit der du gestern im Meeting warst?", "Yalnızca uzaktan. Dün toplantıda birlikte olduğun iş arkadaşı mı?"],
       ["Lena", "Genau. Sie hat etwas vorgestellt, was für dein Projekt interessant sein könnte.", "Aynen. Senin projen için ilginç olabilecek bir şey sundu."],
       ["Burak", "Gut zu wissen. Gibt es ein Dokument, in dem alles zusammengefasst ist?", "Bunu bilmek iyi oldu. Her şeyin özetlendiği bir belge var mı?"],
@@ -85,7 +85,7 @@ DE.addLesson({
       ["Bildiğim her şey bu.", "Das ist alles, was ich weiß."],
       ["Bu, konuşmamız gereken bir şey.", "Das ist etwas, worüber wir sprechen müssen.", "Das ist etwas, worüber wir reden müssen."]
     ],
-    task: { prompt: "Bir müşteriye kısa bir e-posta yaz: geçen hafta yaptığınız görüşmeye teşekkür et, konuştuğunuz teklifi ekte gönder ve onu sevindirecek bir haber ver. En az iki ilgi cümlesi kullan.", sample: "Sehr geehrter Herr Weber, vielen Dank für das Gespräch, das wir letzte Woche geführt haben. Im Anhang finden Sie das Angebot, über das wir gesprochen haben. Unser Team kann schon im März anfangen, was Sie sicher freuen wird. Mit freundlichen Grüßen Burak Demir", keys: ["das", "was", "über"] }
+    task: { prompt: "Bir müşteriye kısa bir e-posta yaz: geçen hafta yaptığınız görüşmeye teşekkür et, konuştuğunuz teklifi ekte gönder ve onu sevindirecek bir haber ver. En az iki ilgi cümlesi kullan.", sample: "Sehr geehrter Herr Weber, vielen Dank für das Gespräch, das wir letzte Woche geführt haben. Im Anhang finden Sie das Angebot, über das wir gesprochen haben. Unser Team kann schon im März anfangen, was Sie sicher freuen wird. Mit freundlichen Grüßen Burak Kaya", keys: ["das", "was", "über"] }
   },
   questions: [
     { t: "mc", q: "Das ist der Kollege, ___ Auto vor der Tür steht.", o: ["deren", "dessen", "dem", "der"], a: 1, e: "Sahip „der Kollege“ (eril) → dessen." },
@@ -95,7 +95,7 @@ DE.addLesson({
     { t: "mc", q: "Die Kunden, für ___ wir arbeiten, sind sehr zufrieden.", o: ["denen", "die", "deren", "was"], a: 1, e: "für + Akkusativ; çoğul Akkusativ → die." },
     { t: "mc", q: "Es gibt nichts, ___ ich mich ärgern muss.", o: ["worüber", "wofür", "womit", "was"], a: 0, e: "sich ärgern über → nichts, worüber." },
     { t: "fill", q: "Die Mitarbeiter, ___ Verträge im Juni enden, bekommen eine E-Mail. (Genitiv, çoğul)", a: ["deren"], e: "Sahip çoğul → deren." },
-    { t: "fill", q: "Das Projekt, an ___ ich arbeite, ist sehr wichtig. (ilgi zamiri)", a: ["dem"], e: "arbeiten an + Dativ; das Projekt → dem." },
+    { t: "fill", q: "Das Projekt, an ___ ich arbeite, ist sehr wichtig. (ilgi zamiri)", a: ["dem", "welchem"], e: "arbeiten an + Dativ; das Projekt → dem." },
     { t: "fill", q: "Der Zug hatte Verspätung, ___ mich nicht überrascht hat. (bütün cümleye gönderme)", a: ["was"], e: "Bütün bir cümleye „was“ ile bağlanılır." },
     { t: "fill", q: "___ zu spät kommt, muss draußen warten. (kim … ise)", a: ["Wer"], e: "Genel kişiler için cümle „wer“ ile başlar." },
     { t: "tf", q: "„dessen“ ve „deren“ sözcüklerinden sonra gelen isim artikel almaz.", a: true, e: "dessen Bestellung, deren Büro — artikelin yerini zamir tutar." },

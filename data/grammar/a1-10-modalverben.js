@@ -24,7 +24,7 @@ DE.addLesson({
       ["sollen", "[[soll]]", "[[sollst]]", "[[sollen]]", "[[sollt]]"],
       ["möchten", "[[möchte]]", "[[möchtest]]", "[[möchten]]", "[[möchtet]]"]
     ] },
-    { k: "rule", t: "Modal fiillerde **ich** ve **er/sie/es** biçimi aynıdır ve -e / -t eki almaz: [[ich kann]] = [[er kann]], [[ich muss]] = [[sie muss]]." },
+    { k: "rule", t: "Modal fiillerde **ich** ve **er/sie/es** biçimi aynıdır ve -e / -t eki almaz: [[ich kann]] = [[er kann]], [[ich muss]] = [[sie muss]]. Tek fark [[möchten]]: -e ile biter, ama yine iki biçim aynıdır: [[ich möchte]] = [[er möchte]]." },
     { k: "h", t: "Cümle çerçevesi" },
     { k: "rule", t: "**Modal fiil 2. sırada** (çekimli), **asıl fiil mastar olarak en sonda**: [[Ich muss heute lange arbeiten.]] Soruda modal fiil başa geçer: [[Kannst du mir helfen?]]" },
     { k: "tip", t: "Türkçede fiil zaten sonda durur: „Bugün uzun **çalışmak** zorundayım.“ Almancada da asıl fiil sona gider — bu sana tanıdık gelecek. Tek fark: çekimli modal fiil öne, ikinci sıraya gelir: [[Ich muss heute lange arbeiten.]]" },
@@ -33,7 +33,7 @@ DE.addLesson({
     { k: "warn", t: "Büyük tuzak: **nicht müssen ≠ nicht dürfen**. [[Du musst nicht kommen.]] = Gelmek zorunda değilsin (istersen gel). [[Hier darf man nicht rauchen.]] = Burada sigara içmek yasak. Ayrıca asıl fiilin önüne „zu“ gelmez ve er biçimi -t almaz: „er kannt“ ✘ → [[er kann]] ✔." },
     { k: "ex", items: [
       ["Können Sie mir bitte helfen?", "Bana lütfen yardım edebilir misiniz?"],
-      ["Ich muss morgen früh arbeiten.", "Yarın erkenden çalışmak zorundayım."],
+      ["Ich muss morgen früh arbeiten.", "Yarın sabah çalışmak zorundayım."],
       ["Darf ich hier parken?", "Buraya park edebilir miyim?"],
       ["Wir wollen eine Wohnung mieten.", "Bir daire kiralamak istiyoruz."],
       ["Sie sollen morgen um neun kommen.", "Yarın dokuzda gelmeniz isteniyor."],
@@ -45,7 +45,7 @@ DE.addLesson({
       ["Burak", "Ja, das kann ich. Muss ich lange bleiben?", "Evet, gelebilirim. Uzun kalmak zorunda mıyım?"],
       ["Frau Schmidt", "Nein, Sie müssen nicht lange bleiben. Nur bis zwölf.", "Hayır, uzun kalmak zorunda değilsiniz. Yalnızca on ikiye kadar."],
       ["Burak", "Gut. Darf ich dann zu Hause arbeiten?", "Güzel. Sonra evden çalışabilir miyim?"],
-      ["Frau Schmidt", "Ja, natürlich. Aber Sie sollen bitte noch eine E-Mail schreiben.", "Evet, tabii. Ama lütfen bir e-posta daha yazmanız gerekiyor."],
+      ["Frau Schmidt", "Ja, natürlich. Aber Sie müssen bitte noch eine E-Mail schreiben.", "Evet, tabii. Ama lütfen bir e-posta daha yazmanız gerekiyor."],
       ["Burak", "Kein Problem. Das möchte ich heute noch machen.", "Sorun değil. Onu bugün halletmek istiyorum."]
     ] }
   ],
@@ -60,7 +60,7 @@ DE.addLesson({
       lines: [
         ["Ärztin", "Herr Kaya, Sie müssen viel Wasser trinken.", "Bay Kaya, çok su içmek zorundasınız."],
         ["Burak", "Darf ich Kaffee trinken?", "Kahve içebilir miyim?"],
-        ["Ärztin", "Nein, Sie sollen heute keinen Kaffee trinken.", "Hayır, bugün kahve içmemelisiniz."],
+        ["Ärztin", "Nein, Sie dürfen heute keinen Kaffee trinken.", "Hayır, bugün kahve içemezsiniz."],
         ["Burak", "Und kann ich morgen arbeiten?", "Peki yarın çalışabilir miyim?"],
         ["Ärztin", "Nein. Sie müssen zwei Tage zu Hause bleiben.", "Hayır. İki gün evde kalmak zorundasınız."],
         ["Burak", "Gut. Dann möchte ich bitte eine Krankmeldung.", "Peki. O zaman bir hastalık raporu rica ediyorum."]

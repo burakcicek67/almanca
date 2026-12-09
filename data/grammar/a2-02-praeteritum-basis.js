@@ -97,18 +97,18 @@ DE.addLesson({
     { t: "mc", q: "Wo ___ du gestern Abend?", o: ["war", "warst", "wart", "waren"], a: 1, e: "du → warst." },
     { t: "mc", q: "Wir ___ gestern sehr viel Arbeit.", o: ["hatte", "hattet", "hatten", "hattest"], a: 2, e: "wir → hatten." },
     { t: "mc", q: "Ich ___ am Montag nicht kommen. Ich war krank.", o: ["konnte", "könnte", "kann", "konntet"], a: 0, e: "Geçmişte „gelemedim“: können → konnte (Umlaut düşer)." },
-    { t: "mc", q: "„Dün yorgundum“ demek için konuşmada en doğal cümle hangisi?", o: ["Ich bin gestern müde gewesen.", "Ich habe gestern müde gehabt.", "Ich hatte gestern müde.", "Ich war gestern müde."], a: 3, e: "sein fiili konuşmada Präteritum ile kullanılır: ich war." },
+    { t: "mc", q: "„Dün yorgundum“ demek için konuşmada en doğal cümle hangisi?", o: ["Ich habe gestern müde gewesen.", "Ich habe gestern müde gehabt.", "Ich hatte gestern müde.", "Ich war gestern müde."], a: 3, e: "sein fiili konuşmada Präteritum ile kullanılır: ich war." },
     { t: "mc", q: "Gestern ___ es im Supermarkt kein Brot.", o: ["gibt", "gab", "gaben", "hatte"], a: 1, e: "es gibt → geçmişi es gab; her zaman tekildir." },
     { t: "mc", q: "Die Kinder ___ gestern lange fernsehen. (izinleri vardı)", o: ["durften", "dürften", "durfte", "dürfen"], a: 0, e: "dürfen → durfte; çoğul özne (die Kinder) → durften." },
     { t: "fill", q: "Ich ___ gestern Kopfschmerzen. (haben)", a: ["hatte"], e: "ich → hatte." },
-    { t: "fill", q: "___ ihr am Samstag im Büro? (sein)", a: ["Wart"], e: "ihr → wart; soruda fiil başta ve büyük harfle." },
+    { t: "fill", q: "___ ihr gestern im Büro? (sein)", a: ["Wart"], e: "ihr → wart; soruda fiil başta ve büyük harfle." },
     { t: "fill", q: "Er ___ gestern bis 20 Uhr arbeiten. (müssen)", a: ["musste"], e: "müssen → musste; er biçimi eksizdir." },
     { t: "fill", q: "Als Kind ___ ich Pilot werden. (wollen)", a: ["wollte"], e: "wollen → wollte; ich biçimi er biçimiyle aynıdır." },
     { t: "tf", q: "Präteritum'da „ich“ ve „er/sie/es“ biçimleri aynıdır: ich war – er war.", a: true, e: "1. ve 3. tekil kişi Präteritum'da her zaman aynıdır." },
     { t: "tf", q: "„können“ fiilinin Präteritum hali „könnte“dir.", a: false, e: "Doğrusu „konnte“; Präteritum'da Umlaut düşer." },
     { t: "tf", q: "Günlük konuşmada „kaufen, essen, gehen“ gibi fiillerde genellikle Perfekt kullanılır.", a: true, e: "Präteritum konuşmada daha çok sein, haben, es gibt ve modal fiillerde tercih edilir." },
     { t: "order", a: "Ich hatte gestern keine Zeit.", tr: "Dün vaktim yoktu.", alt: ["Gestern hatte ich keine Zeit."], e: "Çekimli fiil (hatte) 2. pozisyonda." },
-    { t: "order", a: "Wir mussten eine Stunde auf den Bus warten.", tr: "Otobüsü bir saat beklemek zorunda kaldık.", e: "Modal fiil 2. pozisyonda, asıl fiil (warten) mastar halinde sonda." },
+    { t: "order", a: "Wir mussten eine Stunde auf den Bus warten.", tr: "Otobüsü bir saat beklemek zorunda kaldık.", alt: ["Eine Stunde mussten wir auf den Bus warten.", "Wir mussten auf den Bus eine Stunde warten."], e: "Modal fiil 2. pozisyonda, asıl fiil (warten) mastar halinde sonda." },
     { t: "match", p: [["können", "konnte"], ["müssen", "musste"], ["dürfen", "durfte"], ["sein", "war"]], e: "Mastar ve Präteritum (ich/er) biçimleri." }
   ]
 });

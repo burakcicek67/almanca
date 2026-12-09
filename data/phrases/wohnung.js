@@ -47,7 +47,7 @@ DE.addPhrases({
       ["A", "Ja, ich arbeite als Ingenieur und habe einen unbefristeten Arbeitsvertrag.", "Evet, mühendis olarak çalışıyorum ve süresiz iş sözleşmem var."],
       ["B", "Gut. Am Samstag um elf ist Besichtigung. Passt Ihnen das?", "Güzel. Cumartesi on birde ev gezilecek. Size uyar mı?"],
       ["A", "Ja, das passt gut. Soll ich Unterlagen mitbringen?", "Evet, uyar. Belge getireyim mi?"],
-      ["B", "Gern, die letzten Gehaltsnachweise und, wenn Sie haben, eine Schufa-Auskunft.", "İyi olur; son maaş bordroları ve varsa Schufa belgesi."],
+      ["B", "Gern, die letzten Gehaltsnachweise und, falls vorhanden, eine Schufa-Auskunft.", "İyi olur; son maaş bordroları ve varsa Schufa belgesi."],
       ["A", "Alles klar, vielen Dank. Dann bis Samstag!", "Tamam, çok teşekkürler. Cumartesi görüşürüz!"]
     ] },
     { title: "Arıza bildirme (A: sen, B: bina yönetimi)", lines: [

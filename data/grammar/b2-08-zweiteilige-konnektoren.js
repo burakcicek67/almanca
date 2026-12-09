@@ -44,7 +44,7 @@ DE.addLesson({
       ["Lena", "Nimmst du das Angebot aus München an?", "Münih'ten gelen teklifi kabul edecek misin?"],
       ["Burak", "Ich weiß es noch nicht. Einerseits ist das Gehalt besser, andererseits möchte ich nicht umziehen.", "Henüz bilmiyorum. Bir yandan maaş daha iyi, öte yandan taşınmak istemiyorum."],
       ["Lena", "Verstehe. München ist zwar schön, aber die Mieten sind sehr hoch.", "Anlıyorum. Münih gerçi güzel ama kiralar çok yüksek."],
-      ["Burak", "Genau. Und ich kenne dort weder Kollegen noch Freunde.", "Aynen. Üstelik orada ne iş arkadaşı ne de arkadaş tanıyorum."],
+      ["Burak", "Genau. Und ich habe dort weder Freunde noch Verwandte.", "Aynen. Üstelik orada ne arkadaşım var ne de akrabam."],
       ["Lena", "Dann frag doch, ob du sowohl im Büro als auch von zu Hause arbeiten kannst.", "O zaman hem ofisten hem de evden çalışıp çalışamayacağını sorsana."],
       ["Burak", "Gute Idee. Entweder sagen sie Ja, oder ich bleibe hier.", "İyi fikir. Ya evet derler ya da burada kalırım."]
     ] }
@@ -103,7 +103,7 @@ DE.addLesson({
     { t: "tf", q: "„weder … noch“ ile kurulan cümleye ayrıca „nicht“ ya da „kein“ eklenmez.", a: true, e: "weder … noch kendi başına olumsuzdur." },
     { t: "tf", q: "İki cümleyi bağlarken „andererseits“ sözcüğünden hemen sonra özne gelir.", a: false, e: "andererseits 1. sırayı doldurur; arkasından fiil gelir." },
     { t: "tf", q: "„sowohl … als auch“ Türkçedeki „ya … ya da“ anlamına gelir.", a: false, e: "sowohl … als auch = hem … hem de; ya … ya da = entweder … oder." },
-    { t: "order", a: "Das Büro ist zwar klein, aber sehr hell.", tr: "Ofis gerçi küçük ama çok aydınlık.", e: "zwar fiilden sonra, aber ikinci parçanın başında." },
+    { t: "order", a: "Das Büro ist zwar klein, aber sehr hell.", tr: "Ofis gerçi küçük ama çok aydınlık.", alt: ["Zwar ist das Büro klein, aber sehr hell."], e: "zwar fiilden sonra, aber ikinci parçanın başında." },
     { t: "order", a: "Entweder kommst du mit, oder ich gehe allein.", tr: "Ya sen de gelirsin ya da ben tek başıma giderim.", alt: ["Entweder du kommst mit, oder ich gehe allein."], e: "oder yer tutmaz: arkasından özne + fiil gelir." },
     { t: "match", p: [["sowohl … als auch", "hem … hem de"], ["weder … noch", "ne … ne de"], ["entweder … oder", "ya … ya da"], ["zwar … aber", "gerçi … ama"]], e: "İki parçalı bağlaçların Türkçe karşılıkları." }
   ]

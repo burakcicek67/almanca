@@ -71,14 +71,14 @@ DE.addLesson({
     translate: [
       ["Hasta olmasına rağmen çalışıyor.", "Obwohl er krank ist, arbeitet er.", "Er arbeitet, obwohl er krank ist.", "Obwohl sie krank ist, arbeitet sie.", "Sie arbeitet, obwohl sie krank ist."],
       ["Yağmur yağıyor. Yine de yürüyerek gidiyorum.", "Es regnet. Trotzdem gehe ich zu Fuß.", "Es regnet. Ich gehe trotzdem zu Fuß."],
-      ["O kadar yorgundum ki hemen uyudum.", "Ich war so müde, dass ich sofort geschlafen habe.", "Ich war so müde, dass ich sofort eingeschlafen bin."],
+      ["O kadar yorgundum ki hemen uyudum.", "Ich war so müde, dass ich sofort eingeschlafen bin.", "Ich war so müde, dass ich sofort geschlafen habe."],
       ["Ne kadar çok pratik yaparsam o kadar iyi konuşuyorum.", "Je mehr ich übe, desto besser spreche ich.", "Je mehr ich übe, umso besser spreche ich."]
     ],
-    task: { prompt: "Şefine kısa bir e-posta yaz: hasta olduğun için bugün gelemiyorsun. „da“, „obwohl“ ve „falls“ kullan.", sample: "Sehr geehrte Frau Schmidt, da ich seit gestern Fieber habe, kann ich heute leider nicht ins Büro kommen. Obwohl ich krank bin, lese ich meine E-Mails. Falls es dringende Fragen gibt, können Sie mich gern anrufen. Mit freundlichen Grüßen, Burak Demir", keys: ["falls", "obwohl", "kann"] }
+    task: { prompt: "Şefine kısa bir e-posta yaz: hasta olduğun için bugün gelemiyorsun. „da“, „obwohl“ ve „falls“ kullan.", sample: "Sehr geehrte Frau Schmidt, da ich seit gestern Fieber habe, kann ich heute leider nicht ins Büro kommen. Obwohl ich krank bin, lese ich meine E-Mails. Falls es dringende Fragen gibt, können Sie mich gern anrufen. Mit freundlichen Grüßen, Burak Kaya", keys: ["falls", "obwohl", "kann"] }
   },
   questions: [
     { t: "mc", q: "___ er krank ist, geht er zur Arbeit.", o: ["Trotzdem", "Obwohl", "Deshalb", "Sodass"], a: 1, e: "Fiil sonda (ist) → yan cümle; „rağmen“ anlamı → obwohl." },
-    { t: "mc", q: "Ich bin müde. ___ arbeite ich weiter.", o: ["Obwohl", "Falls", "Trotzdem", "Da"], a: 2, e: "Ardından hemen fiil geliyor (arbeite ich) → ana cümle → trotzdem." },
+    { t: "mc", q: "Ich bin müde. ___ arbeite ich weiter.", o: ["Obwohl", "Falls", "Trotzdem", "Weil"], a: 2, e: "Ardından hemen fiil geliyor (arbeite ich) → ana cümle → trotzdem." },
     { t: "mc", q: "Je länger ich in Deutschland wohne, ___ besser verstehe ich die Leute.", o: ["desto", "als", "so", "dass"], a: 0, e: "je + Komparativ …, desto + Komparativ." },
     { t: "mc", q: "Es war ___ laut, dass ich nichts verstanden habe.", o: ["je", "wie", "desto", "so"], a: 3, e: "so + sıfat …, dass = o kadar … ki." },
     { t: "mc", q: "___ Sie Fragen haben, rufen Sie mich bitte an.", o: ["Falls", "Trotzdem", "Sodass", "Desto"], a: 0, e: "falls = olur da, eğer; fiil sonda (haben)." },
@@ -90,7 +90,7 @@ DE.addLesson({
     { t: "tf", q: "„trotzdem“den sonra fiil cümlenin sonuna gider.", a: false, e: "trotzdem ana cümle kurar: fiil hemen ardından gelir (Trotzdem gehe ich …)." },
     { t: "tf", q: "„falls“ yalnızca koşul bildirir ve „wenn“e göre daha düşük bir olasılığı anlatır.", a: true, e: "falls = olur da … olursa." },
     { t: "tf", q: "„Je mehr ich lerne, desto ich spreche besser.“ cümlesi doğrudur.", a: false, e: "desto'dan sonra Komparativ, sonra fiil gelir: desto besser spreche ich." },
-    { t: "order", a: "Obwohl ich müde bin, gehe ich zum Sport.", tr: "Yorgun olmama rağmen spora gidiyorum.", e: "obwohl-cümlesinde fiil sonda; ana cümle fiille başlar." },
+    { t: "order", a: "Obwohl ich müde bin, gehe ich zum Sport.", tr: "Yorgun olmama rağmen spora gidiyorum.", alt: ["Ich gehe zum Sport, obwohl ich müde bin."], e: "obwohl-cümlesinde fiil sonda; ana cümle fiille başlar." },
     { t: "order", a: "Je früher wir anfangen, desto schneller sind wir fertig.", tr: "Ne kadar erken başlarsak o kadar çabuk bitiririz.", e: "je + Komparativ (fiil sonda), desto + Komparativ + fiil + özne." },
     { t: "match", p: [["obwohl", "-mesine rağmen"], ["falls", "olur da, eğer"], ["sodass", "bu yüzden, öyle ki"], ["da", "-diği için (yazı dili)"]], e: "Bağlaçların Türkçe karşılıkları." }
   ]

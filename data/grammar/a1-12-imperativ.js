@@ -42,7 +42,7 @@ DE.addLesson({
     { k: "dialog", lines: [
       ["Frau Schmidt", "Guten Morgen, Herr Kaya! Kommen Sie bitte herein!", "Günaydın Bay Kaya! Lütfen içeri gelin!"],
       ["Burak", "Guten Morgen, Frau Schmidt.", "Günaydın Bayan Schmidt."],
-      ["Frau Schmidt", "Nehmen Sie bitte Platz. Und füllen Sie bitte das Formular aus.", "Lütfen oturun. Ve lütfen bu formu doldurun."],
+      ["Frau Schmidt", "Nehmen Sie bitte Platz. Und füllen Sie bitte das Formular aus.", "Lütfen oturun. Ve lütfen formu doldurun."],
       ["Burak", "Gern. Entschuldigung, sprechen Sie bitte langsam. Ich lerne noch Deutsch.", "Memnuniyetle. Affedersiniz, lütfen yavaş konuşun. Henüz Almanca öğreniyorum."],
       ["Frau Schmidt", "Natürlich. Fragen Sie mich einfach!", "Tabii. Bana rahatça sorun!"],
       ["Lena", "Hallo Burak! Komm mal, ich zeige dir das Büro.", "Merhaba Burak! Gelsene, sana ofisi göstereyim."]
@@ -81,7 +81,7 @@ DE.addLesson({
   writing: {
     translate: [
       ["Lütfen yavaş konuşun. (resmi)", "Sprechen Sie bitte langsam!", "Bitte sprechen Sie langsam!", "Sprechen Sie langsam, bitte!"],
-      ["Beni ara! (sen)", "Ruf mich an!"],
+      ["Beni ara! (sen)", "Ruf mich an!", "Rufe mich an!"],
       ["Lütfen sessiz olun! (ihr)", "Seid bitte leise!", "Bitte seid leise!", "Seid bitte ruhig!"],
       ["Otobüse bin! (sen, nehmen)", "Nimm den Bus!"]
     ],
@@ -101,7 +101,7 @@ DE.addLesson({
     { t: "tf", q: "„fahren“ fiilinin du emir biçimi „Fähr!“ şeklindedir.", a: false, e: "Emirde a → ä olmaz: Fahr!" },
     { t: "tf", q: "Sie emir biçiminde „Sie“ zamiri söylenir: „Kommen Sie!“", a: true, e: "du ve ihr biçiminde zamir atılır, Sie biçiminde kalır." },
     { t: "tf", q: "„Nimm bitte Platz!“ cümlesi doğrudur.", a: true, e: "nehmen: e → i emirde korunur: Nimm!" },
-    { t: "order", a: "Füllen Sie bitte das Formular aus!", tr: "Lütfen formu doldurun!", alt: ["Bitte füllen Sie das Formular aus!"], e: "Fiil başta, Sie hemen ardından, ön ek (aus) sonda." },
+    { t: "order", a: "Füllen Sie bitte das Formular aus!", tr: "Lütfen formu doldurun!", alt: ["Bitte füllen Sie das Formular aus!", "Füllen Sie das Formular bitte aus!"], e: "Fiil başta, Sie hemen ardından, ön ek (aus) sonda." },
     { t: "order", a: "Ruf mich bitte morgen früh an!", tr: "Lütfen beni yarın sabah ara!", alt: ["Ruf mich morgen früh bitte an!", "Bitte ruf mich morgen früh an!"], e: "anrufen: Ruf … an! Ön ek en sonda." },
     { t: "match", p: [["kommen (du)", "Komm!"], ["sein (du)", "Sei!"], ["nehmen (du)", "Nimm!"], ["geben (du)", "Gib!"]], e: "du emir biçimleri; e → i korunur, sein düzensizdir." }
   ]

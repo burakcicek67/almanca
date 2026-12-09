@@ -104,8 +104,8 @@ DE.addLesson({
     { t: "tf", q: "„eine Entscheidung machen“ doğru bir kalıptır.", a: false, e: "Fiil sabittir: eine Entscheidung treffen." },
     { t: "tf", q: "„unter Druck stehen“ bir durumu, „unter Druck setzen“ ise birine baskı yapmayı anlatır.", a: true, e: "stehen = durum, setzen = eylem." },
     { t: "tf", q: "Nomen-Verb kalıpları en çok resmi yazılarda ve iş dilinde kullanılır.", a: true, e: "Günlük konuşmada çoğu zaman basit fiil tercih edilir." },
-    { t: "order", a: "Wir ziehen auch andere Möglichkeiten in Betracht.", tr: "Başka olasılıkları da göz önüne alıyoruz.", e: "Çekimli fiil ikinci sırada, kalıbın isim kısmı (in Betracht) sonda." },
-    { t: "order", a: "Er nimmt den langen Arbeitsweg in Kauf.", tr: "Uzun iş yolunu göze alıyor.", e: "in Kauf nehmen: „in Kauf“ cümlenin sonunda durur." },
+    { t: "order", a: "Wir ziehen auch andere Möglichkeiten in Betracht.", tr: "Başka olasılıkları da göz önüne alıyoruz.", alt: ["Auch andere Möglichkeiten ziehen wir in Betracht.", "Andere Möglichkeiten ziehen wir auch in Betracht."], e: "Çekimli fiil ikinci sırada, kalıbın isim kısmı (in Betracht) sonda." },
+    { t: "order", a: "Er nimmt den langen Arbeitsweg in Kauf.", tr: "Uzun iş yolunu göze alıyor.", alt: ["Den langen Arbeitsweg nimmt er in Kauf."], e: "in Kauf nehmen: „in Kauf“ cümlenin sonunda durur." },
     { t: "match", p: [["eine Frage stellen", "fragen"], ["einen Antrag stellen", "beantragen"], ["Kritik üben", "kritisieren"], ["Bescheid geben", "informieren"]], e: "Her kalıbın basit bir fiil karşılığı vardır." }
   ]
 });

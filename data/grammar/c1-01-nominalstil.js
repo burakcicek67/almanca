@@ -11,7 +11,7 @@ DE.addLesson({
     { k: "table", h: ["Fiilli anlatım (Verbalstil)", "İsimli anlatım (Nominalstil)", "Türkçe"], r: [
       ["[[weil die Sitzung verschoben wurde]]", "[[aufgrund der Verschiebung der Sitzung]]", "toplantının ertelenmesi nedeniyle"],
       ["[[obwohl die Kosten hoch sind]]", "[[trotz der hohen Kosten]]", "yüksek maliyetlere rağmen"],
-      ["[[nachdem der Vertrag unterschrieben wurde]]", "[[nach Unterzeichnung des Vertrags]]", "sözleşmenin imzalanmasından sonra"],
+      ["[[nachdem der Vertrag unterschrieben worden ist]]", "[[nach Unterzeichnung des Vertrags]]", "sözleşmenin imzalanmasından sonra"],
       ["[[um die Kunden zu informieren]]", "[[zur Information der Kunden]]", "müşterilerin bilgilendirilmesi için"],
       ["[[wenn Sie Fragen haben]]", "[[bei Fragen]]", "sorularınız olması halinde"]
     ] },

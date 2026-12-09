@@ -3,7 +3,7 @@ DE.addLesson({
   level: "A2",
   title: "Gelecek Zaman ve „werden“",
   titleDe: "Futur I und das Verb „werden“",
-  summary: "werden fiilinin üç işi: olmak, gelecek zaman kurmak ve konuşmada neden çoğu zaman gerekmediği.",
+  summary: "werden fiilinin iki işi (olmak ve gelecek zaman kurmak) ve konuşmada neden çoğu zaman gerekmediği.",
   minutes: 15,
   sections: [
     { k: "p", t: "Türkçede gelecek için **-ecek / -acak** eki var: „Yarın geleceğim.“ Ama günlük hayatta çoğu zaman „Yarın geliyorum“ deriz. Almanca da tam böyle çalışır: gelecek zaman vardır, ama konuşmada şimdiki zaman + zaman ifadesi çok daha yaygındır. İkisinin de anahtarı tek bir fiil: [[werden]]." },

@@ -47,7 +47,7 @@ DE.addLesson({
       ["Lena", "Burak, komm doch mal kurz her. Was ist denn mit dem Drucker los?", "Burak, bi' gelsene. Yazıcının nesi var ki?"],
       ["Burak", "Der ist wohl wieder kaputt. Das ist ja schon das dritte Mal diese Woche!", "Herhalde yine bozuldu. Bu hafta üçüncü kez oluyor ya!"],
       ["Lena", "Ruf einfach die Technik an. Du hast ja die Nummer.", "Teknik servisi arayıver. Numara sende var zaten."],
-      ["Burak", "Mache ich. Sag bloß dem Chef nichts, der ärgert sich sonst wieder.", "Tamam. Sakın şefe bir şey söyleme, yoksa yine sinirlenir."],
+      ["Burak", "Mache ich. Sag dem Chef bloß nichts, der ärgert sich sonst wieder.", "Tamam. Sakın şefe bir şey söyleme, yoksa yine sinirlenir."],
       ["Lena", "Keine Sorge, das klappt schon. Der Drucker ist halt alt.", "Merak etme, hallolur. Yazıcı eski işte."]
     ] }
   ],

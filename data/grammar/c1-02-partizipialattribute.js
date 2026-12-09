@@ -40,8 +40,8 @@ DE.addLesson({
       ["Die Zahl der in Deutschland arbeitenden Ingenieure steigt.", "Almanya'da çalışan mühendislerin sayısı artıyor."],
       ["Der gestern verspätet eingetroffene Bericht liegt jetzt vor.", "Dün gecikmeli gelen rapor artık elimizde."]
     ] },
-    { k: "warn", t: "Dikkat: **1)** Partizip mutlaka sıfat eki alır: „die in Berlin lebend Fachkräfte“ ✘ → [[die in Berlin lebenden Fachkräfte]] ✔. **2)** Partizip, ismin **hemen önünde** durur; araya başka bir şey girmez. **3)** Perfekt'i haben ile kuran ve nesne almayan fiillerin Partizip II'si sıfat olmaz: „der geschlafene Kollege“ ✘ → [[der schlafende Kollege]] ✔. **4)** Bu yapı yazı dilidir. Konuşurken Relativsatz kullan: [[die Unterlagen, die Sie mir geschickt haben]]." },
-    { k: "tip", t: "Uzun bir öbekte kaybolursan parmağınla işaretle: artikel nerede, isim nerede? Aradakini sondan başa doğru Türkçeye çevir. [[die von Ihnen am Montag bestellten Geräte]] → „sizin pazartesi sipariş ettiğiniz cihazlar“. Sıra neredeyse hiç değişmedi, değil mi?" },
+    { k: "warn", t: "Dikkat: **1)** Partizip mutlaka sıfat eki alır: „die in Berlin lebend Fachkräfte“ ✘ → [[die in Berlin lebenden Fachkräfte]] ✔. **2)** Partizip öbeğin **sonunda**, ismin önünde durur; ek bilgiler Partizip'ten sonra gelmez. **3)** Perfekt'i haben ile kuran ve nesne almayan fiillerin Partizip II'si sıfat olmaz: „der geschlafene Kollege“ ✘ → [[der schlafende Kollege]] ✔. **4)** Bu yapı yazı dilidir. Konuşurken Relativsatz kullan: [[die Unterlagen, die Sie mir geschickt haben]]." },
+    { k: "tip", t: "Uzun bir öbekte kaybolursan parmağınla işaretle: artikel nerede, isim nerede? Aradakini aynı sırayla Türkçeye çevir. [[die von Ihnen am Montag bestellten Geräte]] → „sizin pazartesi sipariş ettiğiniz cihazlar“. Sıra neredeyse hiç değişmedi, değil mi?" },
     { k: "dialog", lines: [
       ["Burak", "Lena, hilf mir mal. Hier steht: „die von Ihnen am 3. Mai eingereichten Unterlagen“.", "Lena, bir yardım et. Burada şöyle yazıyor: „3 Mayıs'ta tarafınızdan teslim edilen belgeler“."],
       ["Lena", "Ganz einfach: die Unterlagen, die du am 3. Mai eingereicht hast.", "Çok basit: 3 Mayıs'ta teslim ettiğin belgeler."],
@@ -53,7 +53,7 @@ DE.addLesson({
   ],
   listening: {
     dictation: [
-      ["Die im Vertrag genannten Fristen gelten ab sofort.", "Sözleşmede belirtilen süreler hemen geçerlidir."],
+      ["Die im Vertrag genannten Fristen gelten ab sofort.", "Sözleşmede belirtilen süreler şu andan itibaren geçerlidir."],
       ["Der neben mir sitzende Kollege kommt aus Izmir.", "Yanımda oturan iş arkadaşım İzmirli."],
       ["Bitte prüfen Sie die von uns geschickten Unterlagen.", "Lütfen gönderdiğimiz belgeleri inceleyin."],
       ["Die steigenden Mieten sind ein großes Problem.", "Artan kiralar büyük bir sorun."]
@@ -106,7 +106,7 @@ DE.addLesson({
     { t: "tf", q: "Genişletilmiş Partizip öbeğinde Partizip, artikelin hemen arkasında durur.", a: false, e: "Partizip ismin hemen önünde durur; ek bilgiler artikel ile Partizip arasındadır." },
     { t: "tf", q: "„Die im Vertrag genannten Bedingungen gelten weiterhin“ cümlesi doğrudur.", a: true, e: "die … Bedingungen çerçevesi, arada „im Vertrag genannten“ (sözleşmede belirtilen)." },
     { t: "order", a: "Die von Ihnen bestellte Ware ist unterwegs.", tr: "Sipariş ettiğiniz ürün yolda.", e: "Artikel + von Ihnen + Partizip II + isim." },
-    { t: "order", a: "Der neben mir sitzende Kollege heißt Burak.", tr: "Yanımda oturan iş arkadaşımın adı Burak.", e: "Artikel + yer bilgisi + Partizip I + isim." },
+    { t: "order", a: "Der neben mir sitzende Kollege heißt Burak.", tr: "Yanımda oturan iş arkadaşımın adı Burak.", alt: ["Burak heißt der neben mir sitzende Kollege."], e: "Artikel + yer bilgisi + Partizip I + isim." },
     { t: "match", p: [["die steigenden Preise", "die Preise, die steigen"], ["die gestiegenen Preise", "die Preise, die gestiegen sind"], ["die erhöhten Preise", "die Preise, die erhöht wurden"], ["die geltenden Preise", "die Preise, die gelten"]], e: "Partizip I süren eylemi, Partizip II tamamlanmış ya da edilgen eylemi anlatır." }
   ]
 });

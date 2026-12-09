@@ -28,7 +28,7 @@ DE.addPhrases({
     { de: "Wie gefällt es dir hier?", tr: "Burayı nasıl buldun?", n: "Yeni gelenlere mutlaka sorulur. Resmi: „Wie gefällt es Ihnen hier?“.", r: "i" },
     { de: "Mir gefällt es sehr gut, nur das Wetter ist gewöhnungsbedürftig.", tr: "Çok beğeniyorum, sadece havaya alışmak gerek.", n: "Havadan hafifçe yakınmak tipik Alman small talk'udur; herkes katılır.", r: "" },
     { de: "Dein Deutsch ist echt gut!", tr: "Almancan gerçekten iyi!", n: "Duyacağın: sık yapılan iltifat. Cevap: „Danke, ich gebe mir Mühe.“ (Çabalıyorum.)", r: "i" },
-    { de: "Wollen wir uns duzen?", tr: "Birbirimize „sen“ diyelim mi?", n: "„Sie“den „du“ya geçiş teklifi. Cevap: „Gern!“ ve ardından ön adını söylersin.", r: "f" },
+    { de: "Wollen wir uns duzen?", tr: "Birbirimize „sen“ diyelim mi?", n: "„Sie“den „du“ya geçiş teklifi. Cevap: „Gern!“ ve ardından ön adını söylersin.", r: "" },
     { de: "Wir können gern Du sagen.", tr: "„Sen“ diyebiliriz.", n: "Duyacağın: karşı taraf teklif ederse reddetmek kaba kaçar. Kısa hâli: „Sag ruhig du.“", r: "" },
     { de: "Schönes Wetter heute, oder?", tr: "Bugün hava güzel, değil mi?", n: "Sondaki „oder?“ = „değil mi?“. Asansörde, durakta sohbet açar.", r: "" },
     { de: "Ganz schön kalt heute, was?", tr: "Bugün bayağı soğuk, ha?", n: "„ganz schön“ = bayağı, epey. Sondaki „was?“ samimi bir „değil mi?“dir.", r: "i" },

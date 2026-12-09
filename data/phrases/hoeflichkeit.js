@@ -35,7 +35,7 @@ DE.addPhrases({
     { de: "Guten Appetit!", tr: "Afiyet olsun!", n: "Yemeğe başlarken söylenir, sonunda değil. Kantinde kısaca „Guten!“.", r: "" },
     { de: "Viel Erfolg!", tr: "Başarılar!", n: "Sınav, mülakat, sunum öncesi. Şansa bağlı işlerde: „Viel Glück!“.", r: "" },
     { de: "Viel Spaß!", tr: "İyi eğlenceler!", n: "Tatile, konsere, partiye giden birine.", r: "" },
-    { de: "Gute Besserung!", tr: "Geçmiş olsun!", n: "Sadece hasta olan birine. Kaza ya da kötü haber için: „Das tut mir leid.“", r: "" },
+    { de: "Gute Besserung!", tr: "Geçmiş olsun!", n: "Sadece hasta ya da yaralı birine. Türkçedeki gibi her sıkıntıda söylenmez; kötü haberde: „Das tut mir leid.“", r: "" },
     { de: "Herzlichen Glückwunsch!", tr: "Tebrikler!", n: "Doğum günü, yeni iş, bebek. Doğum gününde: „… zum Geburtstag!“.", r: "" },
     { de: "Alles Gute!", tr: "Her şey gönlünce olsun!", n: "Doğum gününde, vedalaşırken, yeni bir başlangıçta; her duruma uyar.", r: "" },
     { de: "Mein herzliches Beileid.", tr: "Başınız sağ olsun.", n: "Taziye. Kısa hâli: „Mein Beileid.“", r: "f" }

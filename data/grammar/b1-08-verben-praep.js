@@ -102,7 +102,7 @@ DE.addLesson({
     { t: "mc", q: "Interessierst du dich ___ Fußball?", o: ["für", "mit", "an", "über"], a: 0, e: "sich interessieren + für + Akkusativ." },
     { t: "mc", q: "Wir nehmen ___ Besprechung teil.", o: ["an die", "in der", "an der", "auf die"], a: 2, e: "teilnehmen + an + Dativ: an der Besprechung." },
     { t: "mc", q: "___ wartest du? – Auf meinen Kollegen.", o: ["Worauf", "Auf wem", "Wofür", "Auf wen"], a: 3, e: "Kişi soruluyor ve warten auf Akkusativ ister: Auf wen?" },
-    { t: "mc", q: "Morgen beginnt mein Urlaub. Ich freue mich schon sehr ___.", o: ["daran", "dafür", "darauf", "damit"], a: 2, e: "sich freuen auf → şey için da-bileşiği: darauf." },
+    { t: "mc", q: "Morgen beginnt mein Urlaub. Ich freue mich schon sehr ___.", o: ["davon", "dafür", "darauf", "damit"], a: 2, e: "sich freuen auf → şey için da-bileşiği: darauf." },
     { t: "mc", q: "Hast du Angst ___ Prüfung?", o: ["vor der", "von der", "für die", "über die"], a: 0, e: "Angst haben + vor + Dativ." },
     { t: "fill", q: "Ich kümmere mich ___ die Kinder. (edat)", a: ["um"], e: "sich kümmern + um + Akkusativ." },
     { t: "fill", q: "Er träumt ___ einem Haus am Meer. (edat)", a: ["von"], e: "träumen + von + Dativ." },
@@ -111,7 +111,7 @@ DE.addLesson({
     { t: "tf", q: "Kişiler için „darauf, daran“ gibi da-bileşikleri kullanılmaz; „auf ihn, an sie“ denir.", a: true, e: "da- ve wo- yalnızca şeyler ve konular içindir." },
     { t: "tf", q: "„Ich warte den Bus.“ cümlesi doğrudur.", a: false, e: "warten fiili auf edatını ister: Ich warte auf den Bus." },
     { t: "tf", q: "„teilnehmen an“ Akkusativ ister.", a: false, e: "teilnehmen an + Dativ: an dem Kurs, an der Besprechung." },
-    { t: "order", a: "Ich freue mich auf das Wochenende.", tr: "Hafta sonunu dört gözle bekliyorum.", e: "sich freuen + auf + Akkusativ (gelecekteki bir şey)." },
+    { t: "order", a: "Ich freue mich auf das Wochenende.", tr: "Hafta sonunu dört gözle bekliyorum.", alt: ["Auf das Wochenende freue ich mich."], e: "sich freuen + auf + Akkusativ (gelecekteki bir şey)." },
     { t: "order", a: "Mit wem hast du gerade gesprochen?", tr: "Az önce kiminle konuştun?", e: "Kişi sorulurken edat + wem: sprechen mit + Dativ." },
     { t: "match", p: [["warten", "auf"], ["sich erinnern", "an"], ["träumen", "von"], ["sich kümmern", "um"]], e: "Her fiil kendi sabit edatıyla öğrenilir." }
   ]

@@ -44,7 +44,7 @@ DE.addLesson({
       ["Verkäuferin", "Guten Morgen! Was möchten Sie?", "Günaydın! Ne istersiniz?"],
       ["Burak", "Ich möchte einen Kaffee und ein Brötchen, bitte.", "Bir kahve ve bir küçük ekmek istiyorum, lütfen."],
       ["Verkäuferin", "Möchten Sie auch einen Kuchen?", "Bir de kek ister misiniz?"],
-      ["Burak", "Nein, danke. Ich brauche keinen Kuchen.", "Hayır, teşekkürler. Keke ihtiyacım yok."],
+      ["Burak", "Nein, danke. Ich möchte keinen Kuchen.", "Hayır, teşekkürler. Kek istemiyorum."],
       ["Verkäuferin", "Das macht drei Euro fünfzig.", "Üç avro elli sent ediyor."],
       ["Burak", "Hier, bitte. Haben Sie eine Tüte für mich?", "Buyurun. Benim için bir poşetiniz var mı?"]
     ] }

@@ -15,7 +15,7 @@
   function box(w) { var v = S.vocab[w.key]; return v ? v.b : 0; }
   function grade(w, ok) {
     var v = S.vocab[w.key] || { b: 0, d: 0 };
-    v.b = ok ? Math.min(5, v.b + 1) : 1; v.d = Date.now() + GAP[v.b] * DAY;
+    v.b = ok ? Math.min(5, v.b + 1) : 1; v.d = Date.now() + GAP[v.b] * DAY; v.t = Date.now();
     S.vocab[w.key] = v; DE.save();
   }
   function learned(ws) { return ws.filter(function (w) { return box(w) >= 2; }).length; }

@@ -14,7 +14,7 @@ DE.addLesson({
       ["**infolge**", "… sonucunda", "[[Infolge des Streiks fielen zahlreiche Züge aus.]]"],
       ["**angesichts**", "… karşısında, göz önüne alınınca", "[[Angesichts der hohen Kosten verschieben wir das Projekt.]]"],
       ["**anlässlich**", "… vesilesiyle, münasebetiyle", "[[Anlässlich unseres Firmenjubiläums laden wir Sie herzlich ein.]]"],
-      ["**dank**", "… sayesinde", "[[Dank Ihrer Unterstützung konnten wir die Frist einhalten.]]"],
+      ["**dank** (Genitiv ya da Dativ)", "… sayesinde", "[[Dank Ihrer Unterstützung konnten wir die Frist einhalten.]]"],
       ["**ungeachtet**", "-e rağmen, -e bakılmaksızın", "[[Ungeachtet aller Schwierigkeiten wurde das Projekt pünktlich abgeschlossen.]]"]
     ] },
     { k: "h", t: "Genitiv isteyenler: konu, araç, taraf, süre" },
@@ -25,7 +25,7 @@ DE.addLesson({
       ["**anstelle**", "… yerine", "[[Anstelle des Geschäftsführers nimmt Frau Schmidt an der Sitzung teil.]]"],
       ["**zugunsten**", "… lehine, yararına", "[[Das Gericht entschied zugunsten des Mieters.]]"],
       ["**seitens**", "… tarafından, cephesinden", "[[Seitens der Geschäftsleitung bestehen keine Einwände.]]"],
-      ["**binnen**", "… içinde (süre)", "[[Bitte überweisen Sie den Betrag binnen 14 Tagen.]]"],
+      ["**binnen** (çoğunlukla Dativ ile)", "… içinde (süre)", "[[Bitte überweisen Sie den Betrag binnen 14 Tagen.]]"],
       ["**zwecks**", "… amacıyla", "[[Zwecks Terminvereinbarung bitten wir um Ihren Anruf.]]"],
       ["**kraft**", "… yetkisiyle, gereğince", "[[Kraft seines Amtes darf der Bürgermeister die Sitzung leiten.]]"]
     ] },
@@ -89,7 +89,7 @@ DE.addLesson({
   },
   speaking: {
     repeat: [
-      ["Laut Wetterbericht regnet es morgen.", "Hava raporuna göre yarın yağmur yağıyor."],
+      ["Laut Wetterbericht regnet es morgen.", "Hava raporuna göre yarın yağmur yağacak."],
       ["Aufgrund einer Störung fällt der Zug aus.", "Bir arıza nedeniyle tren iptal oluyor."],
       ["Dank Ihrer Hilfe hat alles geklappt.", "Yardımınız sayesinde her şey yolunda gitti."],
       ["Anhand dieser Grafik sehen Sie die Entwicklung.", "Bu grafik üzerinden gelişimi görüyorsunuz."]
@@ -98,29 +98,29 @@ DE.addLesson({
   },
   writing: {
     translate: [
-      ["Sözleşmeye göre süre üç aydır. (laut, betragen)", "Laut Vertrag beträgt die Frist drei Monate."],
+      ["Sözleşmeye göre süre üç aydır. (laut, betragen)", "Laut Vertrag beträgt die Frist drei Monate.", "Laut dem Vertrag beträgt die Frist drei Monate.", "Die Frist beträgt laut Vertrag drei Monate."],
       ["Grev nedeniyle tren iptal oluyor. (aufgrund, ausfallen)", "Aufgrund des Streiks fällt der Zug aus.", "Der Zug fällt aufgrund des Streiks aus."],
       ["Yardımınız sayesinde her şey yolunda gitti. (dank, klappen)", "Dank Ihrer Hilfe hat alles geklappt.", "Dank Ihrer Hilfe hat alles gut geklappt."],
-      ["Rapora göre fiyatlar artıyor. (zufolge)", "Dem Bericht zufolge steigen die Preise."]
+      ["Rapora göre fiyatlar artıyor. (zufolge)", "Dem Bericht zufolge steigen die Preise.", "Die Preise steigen dem Bericht zufolge."]
     ],
     task: { prompt: "Bir kuruma resmi bir yazı yaz: Önceki yazıya atıfta bulun (bezüglich), gecikmenin nedenini açıkla (aufgrund), sözleşmeye dayan (laut) ve bir süre belirt (binnen).", sample: "Sehr geehrte Damen und Herren, bezüglich Ihres Schreibens vom 2. Juni teile ich Ihnen Folgendes mit: Aufgrund eines Krankenhausaufenthalts konnte ich die Unterlagen nicht rechtzeitig einreichen. Laut Vertrag ist eine Verlängerung der Frist möglich. Ich sende Ihnen die fehlenden Dokumente binnen einer Woche zu. Mit freundlichen Grüßen, Burak Kaya", keys: ["bezüglich", "aufgrund", "laut", "binnen"] }
   },
   questions: [
     { t: "mc", q: "___ des Streiks fallen heute viele Züge aus.", o: ["Aufgrund", "Zufolge", "Laut", "Zugunsten"], a: 0, e: "Sebep bildirir ve Genitiv ister: aufgrund des Streiks." },
-    { t: "mc", q: "Einem Bericht ___ steigen die Mieten weiter.", o: ["laut", "zufolge", "aufgrund", "anhand"], a: 1, e: "İsimden sonra gelen ve Dativ isteyen tek edat „zufolge“dir." },
-    { t: "mc", q: "___ Ihrer Hilfe konnten wir das Projekt rechtzeitig abschließen.", o: ["Ungeachtet", "Anstelle", "Dank", "Zwecks"], a: 2, e: "Olumlu sonuç, „sayesinde“ → dank." },
+    { t: "mc", q: "Einem Bericht ___ steigen die Mieten weiter.", o: ["laut", "zufolge", "aufgrund", "anhand"], a: 1, e: "Seçenekler arasında isimden sonra gelip Dativ isteyen tek edat „zufolge“dir." },
+    { t: "mc", q: "___ Ihrer Hilfe konnten wir das Projekt rechtzeitig abschließen.", o: ["Bezüglich", "Anstelle", "Dank", "Zwecks"], a: 2, e: "Olumlu sonuç, „sayesinde“ → dank." },
     { t: "mc", q: "Bitte überweisen Sie den Betrag ___ zehn Tagen.", o: ["kraft", "zwecks", "seitens", "binnen"], a: 3, e: "Süre bildirir: binnen = innerhalb von (… içinde)." },
     { t: "mc", q: "„wegen“ edatının resmi yazılardaki karşılığı hangisidir?", o: ["aufgrund", "anstelle", "anlässlich", "hinsichtlich"], a: 0, e: "wegen → aufgrund (… nedeniyle)." },
     { t: "mc", q: "Hangi cümle doğrudur?", o: ["Zufolge dem Vertrag zahlen wir monatlich.", "Laut Vertrag zahlen wir monatlich.", "Laut meiner Meinung ist das falsch.", "Aufgrund dem Streik bleibt das Büro zu."], a: 1, e: "„laut“ isimden önce gelir ve bir kaynağı (sözleşmeyi) gösterir; öbür cümlelerde edatın yeri ya da hâli yanlıştır." },
     { t: "fill", q: "Angesichts ___ hohen Kosten warten wir noch. (belirli artikel, çoğul, Genitiv)", a: ["der"], e: "angesichts + Genitiv; çoğul Genitiv artikeli „der“dir." },
     { t: "fill", q: "___ Vertrag beträgt die Kündigungsfrist drei Monate. (-e göre; L ile başlar)", a: ["Laut"], e: "laut Vertrag = sözleşmeye göre; isim artikelsizdir." },
-    { t: "fill", q: "Der Polizei ___ gab es keine Verletzten. (-e göre; isimden sonra gelen edat)", a: ["zufolge"], e: "zufolge + Dativ, ismin arkasında: der Polizei zufolge." },
+    { t: "fill", q: "Der Polizei ___ gab es keine Verletzten. (-e göre; isimden sonra gelen edat, z ile başlar)", a: ["zufolge"], e: "zufolge + Dativ, ismin arkasında: der Polizei zufolge." },
     { t: "fill", q: "Aufgrund ___ technischen Fehlers ist die Seite nicht erreichbar. (ein, Genitiv)", a: ["eines"], e: "aufgrund + Genitiv: eines technischen Fehlers." },
     { t: "tf", q: "„zufolge“ ismin arkasına gelir ve Dativ ister: „dem Bericht zufolge“.", a: true, e: "zufolge her zaman isimden sonra durur." },
     { t: "tf", q: "„dank“ olumsuz, istenmeyen sonuçların nedenini söylemek için kullanılır.", a: false, e: "„dank“ olumlu sonuçlar içindir: dank Ihrer Hilfe." },
     { t: "tf", q: "„laut Vertrag“ ifadesinde isim artikelsiz kullanılmıştır ve bu doğrudur.", a: true, e: "„laut“tan sonra isim çoğu kez artikelsiz gelir: laut Vertrag, laut Gesetz." },
-    { t: "order", a: "Aufgrund des Streiks fällt der Zug aus.", tr: "Grev nedeniyle tren iptal oluyor.", e: "Edat öbeği Vorfeld'de; çekimli fiil (fällt) hemen ardından gelir." },
-    { t: "order", a: "Dem Bericht zufolge steigen die Preise weiter.", tr: "Rapora göre fiyatlar artmaya devam ediyor.", e: "„zufolge“ ismin arkasında durur; sonra fiil gelir." },
+    { t: "order", a: "Aufgrund des Streiks fällt der Zug aus.", tr: "Grev nedeniyle tren iptal oluyor.", alt: ["Der Zug fällt aufgrund des Streiks aus."], e: "Edat öbeği Vorfeld'de; çekimli fiil (fällt) hemen ardından gelir." },
+    { t: "order", a: "Dem Bericht zufolge steigen die Preise weiter.", tr: "Rapora göre fiyatlar artmaya devam ediyor.", alt: ["Die Preise steigen dem Bericht zufolge weiter."], e: "„zufolge“ ismin arkasında durur; sonra fiil gelir." },
     { t: "match", p: [["wegen", "aufgrund"], ["trotz", "ungeachtet"], ["statt", "anstelle"], ["innerhalb von", "binnen"]], e: "Günlük edatlar ve resmi dildeki karşılıkları." }
   ]
 });

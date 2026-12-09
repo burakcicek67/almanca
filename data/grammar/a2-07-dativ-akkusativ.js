@@ -30,7 +30,7 @@ DE.addLesson({
     { k: "rule", t: "Zamir her zaman isimden **önce** gelir. İki nesne de zamirse: önce **Akkusativ**, sonra **Dativ** → [[Ich gebe es dir.]] · [[Kannst du sie mir zeigen?]]" },
     { k: "warn", t: "Türkçede „Sana onu veriyorum“ dediğimiz için „Ich gebe dir es“ kurulur ✘. Doğrusu: [[Ich gebe es dir.]] Bir de Dativ çoğulda ismin sonuna -n eklemeyi unutma: [[Ich zeige den Kindern die Stadt.]]" },
     { k: "h", t: "Tekrar: yalnızca Dativ alan fiiller" },
-    { k: "p", t: "Bazı fiillerde Akkusativ nesne hiç yoktur; kişi Dativ olur. Türkçe düşününce „beni“ demek gelir ama Almanca „bana“ der. [[gefallen]] fiilinde mantık Türkçedeki „hoşuma gidiyor“ ile aynıdır: beğenilen şey öznedir, beğenen kişi Dativ'tir. [[helfen]] ve [[danken]] fiillerini de A1'den hatırlarsın." },
+    { k: "p", t: "Bazı fiillerde Akkusativ nesne hiç yoktur; kişi Dativ olur. Güzel haber: Türkçe de bu fiillerde çoğunlukla „beni“ değil „bana“ der (bana ait, bana uyuyor, bana yardım et). [[gefallen]] fiilinde mantık Türkçedeki „hoşuma gidiyor“ ile aynıdır: beğenilen şey öznedir, beğenen kişi Dativ'tir. [[helfen]] ve [[danken]] fiillerini de A1'den hatırlarsın." },
     { k: "table", h: ["Fiil", "Türkçe", "Örnek"], r: [
       ["[[gefallen]]", "hoşuna gitmek", "[[Die Wohnung gefällt mir.]]"],
       ["[[gehören]]", "ait olmak", "[[Das Auto gehört meinem Chef.]]"],
@@ -109,7 +109,7 @@ DE.addLesson({
     { t: "tf", q: "İki nesne de isimse genellikle önce Dativ, sonra Akkusativ gelir.", a: true, e: "Örnek: Ich gebe dem Mann das Buch." },
     { t: "tf", q: "İki nesne de zamirse önce Dativ zamiri gelir.", a: false, e: "Zamirlerde sıra tersine döner: önce Akkusativ, sonra Dativ (Ich gebe es dir)." },
     { t: "tf", q: "„Das Buch gehört mir“ cümlesi doğrudur.", a: true, e: "gehören Dativ ister: mir." },
-    { t: "order", a: "Ich schenke meiner Mutter ein Buch.", tr: "Anneme bir kitap hediye ediyorum.", e: "İki isim: önce Dativ (meiner Mutter), sonra Akkusativ (ein Buch)." },
+    { t: "order", a: "Ich schenke meiner Mutter ein Buch.", tr: "Anneme bir kitap hediye ediyorum.", alt: ["Meiner Mutter schenke ich ein Buch."], e: "İki isim: önce Dativ (meiner Mutter), sonra Akkusativ (ein Buch)." },
     { t: "order", a: "Kannst du es mir bitte zeigen?", tr: "Onu bana gösterebilir misin lütfen?", e: "İki zamir: önce Akkusativ (es), sonra Dativ (mir); asıl fiil sonda." },
     { t: "match", p: [["gefallen", "hoşuna gitmek"], ["gehören", "ait olmak"], ["fehlen", "eksik olmak"], ["wehtun", "acımak"]], e: "Bu fiillerin hepsi Dativ ister." }
   ]

@@ -38,7 +38,7 @@ DE.addLesson({
       ["Der zu zahlende Betrag ist bis zum 15. März zu überweisen.", "Ödenecek tutar 15 Mart'a kadar havale edilmelidir."],
       ["Das ist ein ernst zu nehmendes Problem.", "Bu, ciddiye alınması gereken bir sorun."],
       ["Die bis Freitag zu erledigenden Aufgaben stehen auf der Liste.", "Cumaya kadar yapılması gereken işler listede yazıyor."],
-      ["Die noch zu klärenden Fragen besprechen wir morgen.", "Henüz açıklığa kavuşturulması gereken soruları yarın konuşuruz."],
+      ["Die noch zu klärenden Fragen besprechen wir morgen.", "Hâlâ açıklığa kavuşturulması gereken soruları yarın konuşuruz."],
       ["Bitte beachten Sie die im Labor zu tragende Schutzkleidung.", "Lütfen laboratuvarda giyilmesi gereken koruyucu kıyafete dikkat edin."]
     ] },
     { k: "warn", t: "Dikkat: **1)** zu'yu unutursan anlam tersine döner: [[die prüfende Behörde]] = inceleyen kurum; [[die zu prüfende Behörde]] = incelenecek kurum. **2)** Gerundivum yalnızca nesne alan (edilgen yapılabilen) fiillerle kurulur: „die zu kommenden Gäste“ ✘. **3)** Sıfat ekini unutma: „die zu zahlend Gebühr“ ✘ → [[die zu zahlende Gebühr]] ✔. **4)** Konuşurken kullanma; günlük dilde [[die Aufgaben, die ich noch erledigen muss]] dersin." },
@@ -57,7 +57,7 @@ DE.addLesson({
       ["Die zu zahlende Gebühr beträgt fünfzig Euro.", "Ödenecek ücret elli avrodur."],
       ["Bitte bringen Sie die vorzulegenden Dokumente mit.", "Lütfen ibraz edilmesi gereken belgeleri yanınızda getirin."],
       ["Das ist ein leicht zu lösendes Problem.", "Bu, kolayca çözülebilecek bir sorun."],
-      ["Die noch zu klärenden Fragen besprechen wir morgen.", "Henüz netleşmesi gereken soruları yarın konuşuruz."]
+      ["Die noch zu klärenden Fragen besprechen wir morgen.", "Hâlâ netleştirilmesi gereken soruları yarın konuşuruz."]
     ],
     dialog: {
       lines: [

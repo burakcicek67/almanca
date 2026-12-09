@@ -101,7 +101,7 @@ DE.addLesson({
     { t: "tf", q: "Ayrılabilen fiillerde ön ek, düz cümlede en sona gider.", a: true, e: "Ich rufe dich morgen an." },
     { t: "tf", q: "„Ich verstehe dich“ cümlesi doğrudur; „ver-“ ön eki ayrılmaz.", a: true, e: "be-, ver-, er-, ent-, ge-, zer- ön ekleri fiilden kopmaz." },
     { t: "tf", q: "Modal fiille birlikte ayrılabilen fiil yine ikiye ayrılır.", a: false, e: "Modal fiille mastar bitişik kalır: Ich muss früh aufstehen." },
-    { t: "order", a: "Ich rufe dich morgen um zehn an.", tr: "Seni yarın saat onda arıyorum.", alt: ["Morgen rufe ich dich um zehn an.", "Ich rufe dich um zehn morgen an."], e: "anrufen: çekimli kısım 2. sırada, „an“ en sonda." },
+    { t: "order", a: "Ich rufe dich morgen um zehn an.", tr: "Seni yarın saat onda arıyorum.", alt: ["Morgen rufe ich dich um zehn an."], e: "anrufen: çekimli kısım 2. sırada, „an“ en sonda." },
     { t: "order", a: "Wann fängt der Kurs am Montag an?", tr: "Kurs pazartesi günü ne zaman başlıyor?", alt: ["Wann fängt am Montag der Kurs an?"], e: "Soruda da ön ek (an) cümlenin sonunda kalır." },
     { t: "match", p: [["aufstehen", "kalkmak"], ["anrufen", "telefonla aramak"], ["einkaufen", "alışveriş yapmak"], ["zumachen", "kapatmak"]], e: "Sık kullanılan ayrılabilen fiiller." }
   ]

@@ -2,7 +2,7 @@
 param([int]$Port = 8321)
 $root = Split-Path -Parent $PSScriptRoot
 $types = @{ ".html" = "text/html; charset=utf-8"; ".js" = "text/javascript; charset=utf-8"; ".css" = "text/css; charset=utf-8";
-  ".json" = "application/json; charset=utf-8"; ".webmanifest" = "application/manifest+json; charset=utf-8"; ".png" = "image/png"; ".svg" = "image/svg+xml"; ".ico" = "image/x-icon" }
+  ".json" = "application/json; charset=utf-8"; ".webmanifest" = "application/manifest+json; charset=utf-8"; ".png" = "image/png"; ".mp3" = "audio/mpeg"; ".svg" = "image/svg+xml"; ".ico" = "image/x-icon" }
 $listener = New-Object System.Net.HttpListener
 $listener.Prefixes.Add("http://localhost:$Port/")
 $listener.Start()
@@ -13,6 +13,15 @@ try {
     try {
       $rel = [Uri]::UnescapeDataString($ctx.Request.Url.AbsolutePath).TrimStart("/")
       if ($rel -eq "") { $rel = "index.html" }
+      # Ses üretimi için: tarayıcıdaki metin listesini tools\tts-bin\work altına kaydeder (yalnızca bu bilgisayardan erişilir).
+      if ($ctx.Request.HttpMethod -eq "POST" -and $rel -match '^__save/([A-Za-z0-9._-]+)$') {
+        $dir = Join-Path $root "tools\tts-bin\work"
+        if (-not (Test-Path $dir)) { New-Item -ItemType Directory -Force $dir | Out-Null }
+        $fs = [IO.File]::Create((Join-Path $dir $Matches[1]))
+        try { $ctx.Request.InputStream.CopyTo($fs) } finally { $fs.Close() }
+        $ctx.Response.StatusCode = 204
+        continue
+      }
       $full = [IO.Path]::GetFullPath((Join-Path $root $rel))
       if ($full.StartsWith($root, [StringComparison]::OrdinalIgnoreCase) -and (Test-Path -LiteralPath $full -PathType Leaf)) {
         $bytes = [IO.File]::ReadAllBytes($full)

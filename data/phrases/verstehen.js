@@ -27,7 +27,7 @@ DE.addPhrases({
     { de: "Können Sie das bitte buchstabieren?", tr: "Harf harf söyler misiniz?", n: "Sana da sorulur: adını harf harf söylemen istenir, Alman alfabesini çalış.", r: "f" },
     { de: "Wie spricht man das aus?", tr: "Bu nasıl telaffuz edilir?", n: "Uzun kelimelerde ve yer adlarında işe yarar.", r: "" },
     { de: "Sprechen Sie Englisch?", tr: "İngilizce biliyor musunuz?", n: "Arkadaşa: „Sprichst du Englisch?“. Resmi dairelerde çoğu zaman cevap „Nein“dir.", r: "f" },
-    { de: "Können wir kurz auf Englisch weitermachen?", tr: "Kısaca İngilizce devam edebilir miyiz?", n: "Konu önemliyse ve Almancan yetmiyorsa çekinmeden sor.", r: "" },
+    { de: "Können wir kurz auf Englisch weitermachen?", tr: "Kısa bir süre İngilizce devam edebilir miyiz?", n: "Konu önemliyse ve Almancan yetmiyorsa çekinmeden sor.", r: "" },
     { de: "Gern auf Deutsch, ich möchte üben.", tr: "Almanca olsun lütfen, pratik yapmak istiyorum.", n: "Karşındaki İngilizceye geçtiğinde söylersin; çoğu kişi memnuniyetle sürdürür.", r: "" },
     { de: "Was meinen Sie damit?", tr: "Bununla ne demek istiyorsunuz?", n: "Kelimeleri anladın ama anlamı çözemedin. Arkadaşa: „Was meinst du damit?“.", r: "f" },
     { de: "Habe ich das richtig verstanden?", tr: "Doğru mu anladım?", n: "Ardından anladığını kendi cümlenle tekrar et.", r: "" },
@@ -42,7 +42,7 @@ DE.addPhrases({
   ],
   dialogs: [
     { title: "Resmi dairede", lines: [
-      ["A", "Sie müssen das Formular ausfüllen und mit dem Mietvertrag wieder einreichen.", "Formu doldurup kira sözleşmesiyle birlikte tekrar teslim etmeniz gerekiyor."],
+      ["A", "Sie müssen das Formular ausfüllen und zusammen mit dem Mietvertrag einreichen.", "Formu doldurup kira sözleşmesiyle birlikte teslim etmeniz gerekiyor."],
       ["B", "Entschuldigung, das war zu schnell. Können Sie das bitte wiederholen? Ich lerne noch Deutsch.", "Affedersiniz, çok hızlıydı. Tekrar eder misiniz? Hâlâ Almanca öğreniyorum."],
       ["A", "Natürlich. Füllen Sie bitte dieses Formular aus und bringen Sie Ihren Mietvertrag mit.", "Tabii. Lütfen bu formu doldurun ve kira sözleşmenizi getirin."],
       ["B", "Was bedeutet „einreichen“?", "„Einreichen“ ne demek?"],

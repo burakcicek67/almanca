@@ -24,7 +24,7 @@ DE.addPhrases({
     { de: "Plastik und Verpackungen kommen in den Gelben Sack.", tr: "Plastik ve ambalajlar sarı torbaya atılır.", n: "Duyacağın: bazı şehirlerde torba yerine sarı konteyner („Gelbe Tonne“) vardır.", r: "" },
     { de: "Wann wird der Müll abgeholt?", tr: "Çöp ne zaman toplanıyor?", n: "Her çöp türünün günü ayrıdır; konteynerler o gün sokağa çıkarılır.", r: "" },
     { de: "Wo ist der nächste Glascontainer?", tr: "En yakın cam kumbarası nerede?", n: "Depozitosuz camlar renge göre atılır (weiß, braun, grün); akşam ve pazar günü atılmaz.", r: "" },
-    { de: "Die Pfandflaschen bringe ich zum Supermarkt zurück.", tr: "Depozitolu şişeleri markete geri götürüyorum.", n: "Çöpe atılmaz. Sokakta çöp kutusunun yanına bırakılır ki toplayanlar alabilsin.", r: "" },
+    { de: "Die Pfandflaschen bringe ich zum Supermarkt zurück.", tr: "Depozitolu şişeleri markete geri götürüyorum.", n: "Çöpe atılmaz. Dışarıdaysan şişeyi çöp kutusunun yanına bırak ki toplayanlar alabilsin.", r: "" },
     { de: "Ab 22 Uhr ist Nachtruhe.", tr: "Saat 22'den itibaren gece sessizliği var.", n: "Duyacağın: müzik, çamaşır makinesi, yüksek sesli sohbet bu saatten sonra sorun olur.", r: "" },
     { de: "Könnten Sie die Musik bitte etwas leiser machen?", tr: "Müziği biraz kısabilir misiniz lütfen?", n: "Kibar uyarı; önce konuşmak her zaman en iyi yoldur.", r: "f" },
     { de: "Entschuldigung, war das zu laut? Das kommt nicht wieder vor.", tr: "Özür dilerim, çok mu gürültü oldu? Bir daha olmaz.", n: "Uyarılınca tartışmadan özür dilemek konuyu hemen kapatır.", r: "" },
@@ -38,7 +38,7 @@ DE.addPhrases({
     { de: "Bei mir ist die Heizung ausgefallen.", tr: "Bende kalorifer çalışmıyor.", n: "„Bei mir ist … ausgefallen / kaputt“ kalıbıyla her arızayı bildirebilirsin.", r: "" },
     { de: "Ich habe mich ausgesperrt.", tr: "Kapıda kaldım, anahtar içeride.", n: "Çilingir („Schlüsseldienst“) çok pahalıdır; yedek anahtarı güvendiğin birine bırak.", r: "" },
     { de: "Können Sie mir vielleicht eine Bohrmaschine leihen?", tr: "Bana bir matkap ödünç verebilir misiniz?", n: "Alet ödünç almak normaldir. Delme işini akşam geç saatte ve pazar günü yapma.", r: "f" },
-    { de: "Könnten Sie im Urlaub meinen Briefkasten leeren?", tr: "Tatildeyken posta kutumu boşaltabilir misiniz?", n: "Güven kurulunca istenen klasik komşu ricası; çiçek sulama da böyledir.", r: "f" }
+    { de: "Könnten Sie meinen Briefkasten leeren, während ich im Urlaub bin?", tr: "Ben tatildeyken posta kutumu boşaltabilir misiniz?", n: "Güven kurulunca istenen klasik komşu ricası; çiçek sulama da böyledir.", r: "f" }
   ],
   dialogs: [
     { title: "Merdivende tanışma", lines: [

@@ -15,7 +15,7 @@ DE.addLesson({
       ["**sofern**", "-diği takdirde, şayet", "[[Sofern Sie einverstanden sind, beginnen wir am Montag.]]"],
       ["**vorausgesetzt, dass**", "… şartıyla", "[[Wir liefern pünktlich, vorausgesetzt, dass die Ware rechtzeitig eintrifft.]]"],
       ["**es sei denn**", "meğer ki, -mediği sürece", "[[Die Besprechung findet am Dienstag statt, es sei denn, der Kunde sagt ab.]]"],
-      ["**je nachdem, ob / wie**", "-e göre, -e bağlı olarak", "[[Je nachdem, wie lange das Meeting dauert, komme ich heute später.]]"]
+      ["**je nachdem, ob / wie**", "-e göre, -e bağlı olarak", "[[Je nachdem, wie lange das Meeting dauert, komme ich heute früher oder später nach Hause.]]"]
     ] },
     { k: "h", t: "Karşıtlık, ek gerekçe, sınırlama, zaman" },
     { k: "table", h: ["Bağlaç", "Türkçe", "Örnek"], r: [
@@ -26,7 +26,7 @@ DE.addLesson({
       ["**soweit** / **soviel**", "-diği kadarıyla", "[[Soweit ich weiß, ist die Frist bereits abgelaufen.]]"],
       ["**ehe**", "-meden önce", "[[Bitte prüfen Sie alle Angaben, ehe Sie den Antrag absenden.]]"]
     ] },
-    { k: "p", t: "Özel bir kalıp: **geschweige denn** = „bırak …-yı“, „nerede kaldı ki“. Her zaman **olumsuz** bir cümleden sonra gelir ve daha da zor olan şeyi ekler: [[Er hat nicht einmal die E-Mail gelesen, geschweige denn den ganzen Bericht.]] („Bırak raporun tamamını, e-postayı bile okumamış.“) Ardından çoğu zaman tam bir cümle değil, yalnızca bir cümle parçası gelir." },
+    { k: "p", t: "Özel bir kalıp: **geschweige denn** = „bırak …-yı“, „nerede kaldı ki“. Her zaman **olumsuz** (ya da „kaum“ gibi olumsuza yakın) bir cümleden sonra gelir ve daha da zor olan şeyi ekler: [[Er hat nicht einmal die E-Mail gelesen, geschweige denn den ganzen Bericht.]] („Bırak raporun tamamını, e-postayı bile okumamış.“) Ardından çoğu zaman tam bir cümle değil, yalnızca bir cümle parçası gelir." },
     { k: "h", t: "Bağlayıcı zarflar" },
     { k: "table", h: ["Zarf", "Türkçe", "Örnek"], r: [
       ["**folglich**", "dolayısıyla", "[[Die Kosten sind gestiegen. Folglich müssen wir die Preise anpassen.]]"],
@@ -111,8 +111,8 @@ DE.addLesson({
     { t: "tf", q: "„es sei denn“den sonra normal ana cümle sırası gelir: „…, es sei denn, es regnet.“", a: true, e: "„es sei denn“ fiili sona göndermez." },
     { t: "tf", q: "„geschweige denn“ olumlu bir cümleden sonra kullanılır.", a: false, e: "Yalnızca olumsuz bir cümleden sonra gelir: nicht einmal …, geschweige denn …" },
     { t: "tf", q: "„indem“ bir işin nasıl, hangi yöntemle yapıldığını anlatır.", a: true, e: "indem = -erek: yöntem ve araç bildirir." },
-    { t: "order", a: "Soweit ich weiß, ist die Frist abgelaufen.", tr: "Bildiğim kadarıyla süre doldu.", e: "Yan cümle başta olunca ana cümlenin fiili (ist) hemen virgülden sonra gelir." },
-    { t: "order", a: "Wir sparen Geld, indem wir online bestellen.", tr: "İnternetten sipariş vererek para biriktiriyoruz.", e: "„indem“ yan cümlesinde fiil (bestellen) sonda durur." },
+    { t: "order", a: "Soweit ich weiß, ist die Frist abgelaufen.", tr: "Bildiğim kadarıyla süre doldu.", alt: ["Die Frist ist, soweit ich weiß, abgelaufen."], e: "Yan cümle başta olunca ana cümlenin fiili (ist) hemen virgülden sonra gelir." },
+    { t: "order", a: "Wir sparen Geld, indem wir online bestellen.", tr: "İnternetten sipariş vererek paradan tasarruf ediyoruz.", alt: ["Indem wir online bestellen, sparen wir Geld."], e: "„indem“ yan cümlesinde fiil (bestellen) sonda durur." },
     { t: "match", p: [["indem", "-erek (yöntem)"], ["sofern", "-diği takdirde (şart)"], ["nichtsdestotrotz", "yine de"], ["folglich", "dolayısıyla"]], e: "Her bağlacın temel anlamı." }
   ]
 });

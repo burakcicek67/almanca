@@ -130,19 +130,45 @@
     card.appendChild(field("Tema", seg([["auto", "Otomatik"], ["light", "Açık"], ["dark", "Koyu"]], st.theme, function (v) { st.theme = v; DE.save(); P.applyTheme(); })));
     card.appendChild(field("Günlük hedef", seg([[20, "Rahat · 20 XP"], [40, "Düzenli · 40 XP"], [80, "Yoğun · 80 XP"]], S.goal, function (v) { S.goal = v; DE.save(); P.refreshStats(); })));
     card.appendChild(field("Okuma hızı", seg([[0.75, "Yavaş"], [0.95, "Normal"], [1.1, "Hızlı"]], st.rate, function (v) { st.rate = v; DE.save(); TTS.speak("Guten Tag! Wie geht es Ihnen?"); })));
-    var sel = el("select", { class: "inp" }, el("option", { value: "", text: "Otomatik (en iyi Almanca ses)" }));
-    TTS.voices.forEach(function (v) { var o = el("option", { value: v.name, text: v.name + " (" + v.lang + ")" }); if (v.name === st.voice) o.selected = true; sel.appendChild(o); });
+    var sel = el("select", { class: "inp" }, el("option", { value: "", text: "Kayıtlı erkek ses (önerilen)" }));
+    if (TTS.voices.length) { var od = el("option", { value: "@device", text: "Cihaz sesi (otomatik)" }); if (st.voice === "@device") od.selected = true; sel.appendChild(od); }
+    TTS.voices.forEach(function (v) { var o = el("option", { value: v.name, text: "Cihaz: " + v.name + " (" + v.lang + ")" }); if (v.name === st.voice) o.selected = true; sel.appendChild(o); });
     sel.addEventListener("change", function () { st.voice = sel.value; DE.save(); TTS.speak("Hallo! So klingt meine Stimme."); });
     card.appendChild(field("Almanca ses", el("div", { class: "row" }, el("div", { class: "grow" }, sel), u.sayBtn("Hallo! Schön, dass du Deutsch lernst.")),
-      !TTS.ok ? "Bu tarayıcı sesli okumayı desteklemiyor." : TTS.voices.length ? "Dinleme alıştırmaları cihazındaki Almanca sesi kullanır." : "Cihazında Almanca ses bulunamadı. Telefon/bilgisayar ayarlarından Almanca (Deutsch) konuşma sesini indir, sonra sayfayı yenile."));
+      "Kayıtlı ses, gerçek bir Alman konuşmacının kayıtlarından üretilmiş, sakin ve anlaşılır bir erkek sestir; her cihazda aynı duyulur. Bir cümleyi ilk dinleyişte internet gerekir, sonrasında çevrimdışı da çalar. (Ses: Piper „pavoque“, PAVOQUE derlemi · DFKI, CC BY-NC-SA 4.0)"));
     card.appendChild(field("Konuşma alıştırmaları", el("div", { class: "note " + (DE.Speech.ok ? "tip" : "warn"), text: DE.Speech.ok ? "Mikrofonla telaffuz kontrolü bu tarayıcıda çalışıyor. İlk kullanımda mikrofon izni istenir." : "Bu tarayıcı konuşma tanımayı desteklemiyor. Chrome veya Edge kullanırsan telaffuzun otomatik değerlendirilir; şimdilik kendin değerlendirebilirsin." })));
     card.appendChild(field("Ses efektleri", seg([[true, "Açık"], [false, "Kapalı"]], !!st.sfx, function (v) { st.sfx = v; DE.save(); })));
     root.appendChild(card);
 
     var inst = el("div", { class: "card flat stack", style: "margin-top:14px" }, el("h3", { text: "📱 Uygulama olarak kur" }),
-      el("p", { class: "small muted", text: "Telefonda: tarayıcı menüsünden „Ana ekrana ekle“ / „Uygulamayı yükle“. Bilgisayarda: adres çubuğundaki yükle simgesi. Kurulduktan sonra internetsiz de açılır (sesli okuma cihazın sesini kullanır)." }));
+      el("p", { class: "small muted", text: "Telefonda: tarayıcı menüsünden „Ana ekrana ekle“ / „Uygulamayı yükle“. Bilgisayarda: adres çubuğundaki yükle simgesi. Kurulduktan sonra internetsiz de açılır." }));
     if (DE.installEvt) inst.appendChild(el("button", { type: "button", class: "btn", text: "Şimdi yükle", onclick: function () { DE.installEvt.prompt(); DE.installEvt = null; this.remove(); } }));
     root.appendChild(inst);
+
+    /* Cihazlar arası eşitleme (js/sync.js) */
+    var Sy = DE.sync;
+    if (Sy && Sy.state.ready) {
+      var box = el("div", { class: "stack" }), sc = el("div", { class: "card flat stack", style: "margin-top:14px" }, el("h3", { text: "☁️ Cihazlar arası eşitleme" }), box);
+      var draw = function () {
+        var s = Sy.state; box.innerHTML = "";
+        if (s.user) {
+          box.appendChild(el("p", { class: "small", text: "Giriş yapıldı: " + (s.user.email || s.user.name || "Google hesabı") }));
+          box.appendChild(el("p", { class: "small muted", text: s.busy ? "Eşitleniyor…" : s.last ? "Son eşitleme: " + new Date(s.last).toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" }) + " ✓ — ilerlemen bu hesapla girdiğin her cihazda aynı." : "İlerlemen bu hesapla girdiğin her cihazda aynı olur." }));
+          box.appendChild(el("div", { class: "row wrap" },
+            el("button", { type: "button", class: "btn ghost", text: "Şimdi eşitle", onclick: function () { Sy.now(); } }),
+            el("button", { type: "button", class: "btn ghost", text: "Çıkış yap", onclick: function () { Sy.signOut(); } })));
+        } else {
+          box.appendChild(el("p", { class: "small muted", text: "Google hesabınla giriş yap; telefonda ve bilgisayarda ilerlemen (XP, dersler, kelimeler, sınavlar, favoriler) aynı olsun. Verin yalnızca senin hesabınla okunabilir." }));
+          var b = el("button", { type: "button", class: "btn", text: s.loaded ? "Google ile giriş yap" : "Hazırlanıyor…", onclick: function () { Sy.signIn(); } });
+          if (!s.loaded) b.disabled = true;
+          box.appendChild(b);
+        }
+        if (s.err) box.appendChild(el("div", { class: "note warn", text: s.err }));
+      };
+      draw(); DE.router.onLeave(Sy.on(draw));
+      Sy.prepare().catch(function () { /* hata kutuda gösterilir */ });
+      root.appendChild(sc);
+    }
 
     var file = el("input", { type: "file", accept: "application/json,.json", class: "hide" });
     file.addEventListener("change", function () {

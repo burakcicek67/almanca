@@ -12,7 +12,7 @@ DE.addLesson({
     { k: "table", h: ["İsim", "Olumlu", "Olumsuz", "Türkçe"], r: [
       ["das", "[[Ich habe ein Auto.]]", "[[Ich habe kein Auto.]]", "Arabam yok."],
       ["die", "[[Ich habe eine Frage.]]", "[[Ich habe keine Frage.]]", "Sorum yok."],
-      ["der (özne)", "[[Das ist ein Tisch.]]", "[[Das ist kein Tisch.]]", "Bu masa değil."],
+      ["der (yalın hal)", "[[Das ist ein Tisch.]]", "[[Das ist kein Tisch.]]", "Bu masa değil."],
       ["der (nesne)", "[[Ich habe einen Termin.]]", "[[Ich habe keinen Termin.]]", "Randevum yok."],
       ["çoğul", "[[Ich habe Kinder.]]", "[[Ich habe keine Kinder.]]", "Çocuğum yok."],
       ["artikelsiz", "[[Ich habe Zeit.]]", "[[Ich habe keine Zeit.]]", "Vaktim yok."]

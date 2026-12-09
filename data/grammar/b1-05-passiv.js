@@ -39,7 +39,7 @@ DE.addLesson({
     ] },
     { k: "dialog", lines: [
       ["Burak", "Entschuldigung, wann wird mein Antrag bearbeitet?", "Affedersiniz, başvurum ne zaman işleme alınacak?"],
-      ["Beamtin", "Ihr Antrag wurde gestern geprüft. Der Brief wird heute noch geschickt.", "Başvurunuz dün incelendi. Mektup bugün içinde gönderiliyor."],
+      ["Beamtin", "Ihr Antrag wurde gestern geprüft. Der Brief wird heute noch abgeschickt.", "Başvurunuz dün incelendi. Mektup bugün içinde gönderiliyor."],
       ["Burak", "Und wurde meine Adresse schon geändert?", "Peki adresim değiştirildi mi?"],
       ["Beamtin", "Ja, sie ist letzte Woche geändert worden.", "Evet, geçen hafta değiştirildi."],
       ["Burak", "Super, vielen Dank!", "Harika, çok teşekkürler!"]
@@ -72,7 +72,7 @@ DE.addLesson({
       ["Ich bin nicht informiert worden.", "Bana haber verilmedi."],
       ["Der Vertrag wird vom Chef unterschrieben.", "Sözleşme şef tarafından imzalanıyor."]
     ],
-    task: { prompt: "Bir şirkete sipariş geldiğinde sırayla neler yapılır? Üç dört Passiv cümleyle anlat.", sample: "Zuerst wird die Bestellung geprüft. Dann wird die Ware verpackt. Danach wird das Paket zur Post gebracht. Am Ende wird die Rechnung geschickt." }
+    task: { prompt: "Bir şirkete sipariş geldiğinde sırayla neler yapılır? Üç dört Passiv cümleyle anlat.", sample: "Zuerst wird die Bestellung geprüft. Dann wird die Ware verpackt. Danach wird das Paket zur Post gebracht. Am Ende wird die Rechnung verschickt." }
   },
   writing: {
     translate: [

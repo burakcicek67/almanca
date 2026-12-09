@@ -53,7 +53,7 @@ DE.addLesson({
     dialog: {
       lines: [
         ["A", "Herr Kaya, warum sind Sie heute so spät?", "Bay Kaya, bugün neden bu kadar geç kaldınız?"],
-        ["B", "Entschuldigung! Ich bin spät, weil mein Zug Verspätung hatte.", "Özür dilerim! Trenim rötar yaptığı için geç kaldım."],
+        ["B", "Entschuldigung! Ich bin zu spät, weil mein Zug Verspätung hatte.", "Özür dilerim! Trenim rötar yaptığı için geç kaldım."],
         ["A", "Ach so. Wissen Sie, dass das Meeting schon um zehn beginnt?", "Ha, anladım. Toplantının saat onda başladığını biliyor musunuz?"],
         ["B", "Ja, das weiß ich. Wenn Sie möchten, kann ich sofort anfangen.", "Evet, biliyorum. İsterseniz hemen başlayabilirim."],
         ["A", "Gut. Aber trinken Sie zuerst einen Kaffee, wenn Sie wollen.", "İyi. Ama isterseniz önce bir kahve için."]
@@ -78,7 +78,7 @@ DE.addLesson({
       ["Hasta olduğum için evde kalıyorum.", "Ich bleibe zu Hause, weil ich krank bin.", "Weil ich krank bin, bleibe ich zu Hause."],
       ["Vaktin olmadığını biliyorum.", "Ich weiß, dass du keine Zeit hast."],
       ["Yağmur yağarsa evde kalırız.", "Wenn es regnet, bleiben wir zu Hause.", "Wir bleiben zu Hause, wenn es regnet."],
-      ["Geleceğini umuyorum.", "Ich hoffe, dass du kommst."]
+      ["Geleceğini umuyorum. (sen)", "Ich hoffe, dass du kommst."]
     ],
     task: { prompt: "Şefine kısa bir e-posta yaz: Yarın neden geç geleceğini (weil) açıkla, bunun sorun olmadığını umduğunu (dass) ve işin bitince (wenn) arayacağını söyle.", sample: "Guten Tag Frau Schmidt, ich komme morgen später, weil ich einen Termin beim Bürgeramt habe. Ich hoffe, dass das kein Problem ist. Wenn ich fertig bin, rufe ich Sie an. Viele Grüße, Burak Kaya", keys: ["weil", "dass", "wenn"] }
   },
@@ -97,7 +97,7 @@ DE.addLesson({
     { t: "tf", q: "„Wenn ich Zeit habe, ich komme“ cümlesi doğrudur.", a: false, e: "Yan cümle baştaysa fiil virgülden hemen sonra gelir: Wenn ich Zeit habe, komme ich." },
     { t: "tf", q: "„Ich weiß, dass er heute arbeiten muss“ cümlesi doğrudur.", a: true, e: "Yan cümlede modal fiil (muss) mastarın arkasında, en sonda durur." },
     { t: "order", a: "Ich weiß, dass du heute keine Zeit hast.", tr: "Bugün vaktinin olmadığını biliyorum.", e: "dass yan cümlesinde çekimli fiil (hast) en sonda." },
-    { t: "order", a: "Wenn ich fertig bin, rufe ich dich an.", tr: "İşim bitince seni ararım.", e: "Yan cümle başta: fiil (bin), virgül, fiil (rufe)." },
+    { t: "order", a: "Wenn ich fertig bin, rufe ich dich an.", tr: "İşim bitince seni ararım.", alt: ["Ich rufe dich an, wenn ich fertig bin."], e: "Yan cümle başta: fiil (bin), virgül, fiil (rufe)." },
     { t: "match", p: [["weil", "çünkü"], ["dass", "-dığını"], ["wenn", "eğer / -ınca"], ["wann", "ne zaman?"]], e: "wenn koşul ve zaman bildirir; wann ise soru kelimesidir." }
   ]
 });

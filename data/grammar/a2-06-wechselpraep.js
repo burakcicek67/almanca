@@ -114,7 +114,7 @@ DE.addLesson({
     { t: "tf", q: "„Ich bin in die Küche“ cümlesi doğrudur.", a: false, e: "sein konum bildirir (Wo?) → Dativ: Ich bin in der Küche." },
     { t: "tf", q: "„legen“ bir şeyi koyma hareketini, „liegen“ ise bir şeyin durduğu yeri anlatır.", a: true, e: "legen + Akkusativ (Wohin?), liegen + Dativ (Wo?)." },
     { t: "order", a: "Ich stelle die Lampe neben das Sofa.", tr: "Lambayı kanepenin yanına koyuyorum.", e: "stellen → Wohin? → Akkusativ: neben das Sofa." },
-    { t: "order", a: "Meine Schlüssel liegen auf dem Tisch.", tr: "Anahtarlarım masanın üstünde duruyor.", e: "liegen → Wo? → Dativ: auf dem Tisch." },
+    { t: "order", a: "Meine Schlüssel liegen auf dem Tisch.", tr: "Anahtarlarım masanın üstünde duruyor.", alt: ["Auf dem Tisch liegen meine Schlüssel."], e: "liegen → Wo? → Dativ: auf dem Tisch." },
     { t: "match", p: [["in + das", "ins"], ["in + dem", "im"], ["an + das", "ans"], ["an + dem", "am"]], e: "Edat ve artikel sık sık tek kelimede birleşir." }
   ]
 });

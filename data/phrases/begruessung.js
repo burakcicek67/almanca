@@ -19,7 +19,7 @@ DE.addPhrases({
     { de: "Auf Wiedersehen!", tr: "Hoşça kalın!", n: "Resmi veda: daire, doktor, müşteri. Telefonda „Auf Wiederhören“ denir.", r: "f" },
     { de: "Hallo zusammen!", tr: "Herkese merhaba!", n: "Bir gruba, toplantı odasına ya da ofise girerken.", r: "" },
     { de: "Guten Abend!", tr: "İyi akşamlar!", n: "Yaklaşık 18'den sonra, karşılaşınca. Ayrılırken „Schönen Abend noch“ denir.", r: "f" },
-    { de: "Moin!", tr: "Selam!", n: "Kuzey Almanya'da (Hamburg, Bremen, Kiel) günün her saatinde söylenir; sadece sabah değil.", r: "i" },
+    { de: "Moin!", tr: "Selam!", n: "Kuzey Almanya'da (Hamburg, Bremen, Kiel) günün her saatinde söylenir; sadece sabah değil. Mağazada ve dairede de duyarsın.", r: "" },
     { de: "Servus!", tr: "Selam! / Hoşça kal!", n: "Bavyera ve güneyde; hem gelirken hem giderken söylenir.", r: "i" },
     { de: "Grüß Gott!", tr: "Merhaba! / İyi günler!", n: "Güney Almanya'da standart selam; resmi ortamda da kullanılır, dinî bir anlam taşımaz.", r: "" },
     { de: "Mahlzeit!", tr: "Afiyet olsun! / Selam! (öğle arası)", n: "İş yerinde öğle saatlerinde koridorda selam yerine söylenir. Cevabı da „Mahlzeit!“.", r: "i" },

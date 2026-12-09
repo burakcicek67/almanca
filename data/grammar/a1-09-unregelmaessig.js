@@ -22,7 +22,7 @@ DE.addLesson({
       ["[[sehen]]", "[[du siehst]]", "[[er sieht]]", "görmek"],
       ["[[lesen]]", "[[du liest]]", "[[er liest]]", "okumak"]
     ] },
-    { k: "h", t: "a → ä" },
+    { k: "h", t: "a → ä (au → äu)" },
     { k: "table", h: ["Mastar", "du", "er / sie / es", "Türkçe"], r: [
       ["[[fahren]]", "[[du fährst]]", "[[er fährt]]", "(taşıtla) gitmek"],
       ["[[schlafen]]", "[[du schläfst]]", "[[er schläft]]", "uyumak"],
@@ -111,7 +111,7 @@ DE.addLesson({
     { t: "tf", q: "„Ihr sprecht Deutsch“ cümlesi doğrudur.", a: true, e: "ihr biçiminde ünlü değişmez: ihr sprecht." },
     { t: "tf", q: "„Er weißt es nicht“ cümlesi doğrudur.", a: false, e: "wissen fiilinde er biçimi ek almaz: er weiß." },
     { t: "order", a: "Er fährt mit dem Zug nach München.", tr: "O trenle Münih'e gidiyor.", alt: ["Er fährt nach München mit dem Zug."], e: "fahren: er fährt (a → ä)." },
-    { t: "order", a: "Sprichst du auch ein bisschen Türkisch?", tr: "Sen de biraz Türkçe konuşuyor musun?", e: "Evet/hayır sorusunda fiil başta: Sprichst du …?" },
+    { t: "order", a: "Sprichst du auch ein bisschen Türkisch?", tr: "Sen de biraz Türkçe konuşuyor musun?", alt: ["Sprichst auch du ein bisschen Türkisch?"], e: "Evet/hayır sorusunda fiil başta: Sprichst du …?" },
     { t: "match", p: [["sprechen", "er spricht"], ["sehen", "er sieht"], ["fahren", "er fährt"], ["nehmen", "er nimmt"]], e: "e → i, e → ie ve a → ä değişimleri." }
   ]
 });

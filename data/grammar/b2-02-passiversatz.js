@@ -91,7 +91,7 @@ DE.addLesson({
     task: { prompt: "İş arkadaşına kısa bir not yaz: Bir dosya açılmıyor, rapor yarına kadar teslim edilmeli, sana öğleden sonra ulaşılabilir.", sample: "Hallo Lena, die Datei lässt sich leider nicht öffnen. Der Bericht ist aber bis morgen abzugeben. Kannst du mir helfen? Ich bin heute Nachmittag erreichbar. Danke und viele Grüße, Burak", keys: ["lässt", "erreichbar", "zu"] }
   },
   questions: [
-    { t: "mc", q: "Das Fenster ___ nicht öffnen.", o: ["ist sich", "lässt sich", "wird sich", "kann sich"], a: 1, e: "„Açılmıyor“ = sich lassen + mastar: lässt sich nicht öffnen." },
+    { t: "mc", q: "Das Fenster ___ nicht öffnen.", o: ["ist sich", "lässt sich", "hat sich", "macht sich"], a: 1, e: "„Açılmıyor“ = sich lassen + mastar: lässt sich nicht öffnen." },
     { t: "mc", q: "„Die Rechnung ist sofort zu bezahlen.“ cümlesinin anlamı hangisidir?", o: ["Die Rechnung ist schon bezahlt.", "Die Rechnung kann nicht bezahlt werden.", "Die Rechnung wird nie bezahlt.", "Die Rechnung muss sofort bezahlt werden."], a: 3, e: "Resmi yazıda sein + zu + mastar zorunluluk anlatır." },
     { t: "mc", q: "„Das kann man machen.“ = „Das ist ___.“", o: ["machbar", "machlich", "gemacht", "machend"], a: 0, e: "-bar eki „yapılabilir“ anlamı verir: machbar." },
     { t: "mc", q: "Der Antrag ist bis zum 31. Mai ___.", o: ["eingereicht werden", "einreichen", "einzureichen", "zu einreichen"], a: 2, e: "Ayrılabilen fiilde „zu“ ön ek ile kök arasına girer: einzureichen." },

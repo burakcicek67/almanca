@@ -26,7 +26,7 @@ DE.addLesson({
     { k: "h", t: "Edatla: mit dem, für die" },
     { k: "p", t: "Yan cümledeki fiil bir edatla çalışıyorsa edat ilgi zamirinin **önüne** gelir ve hali edat belirler: [[Das ist die Firma, für die ich arbeite.]] ([[für]] + Akkusativ) · [[Das ist der Kollege, mit dem ich das Büro teile.]] ([[mit]] + Dativ) · [[Das sind die Kunden, mit denen wir morgen sprechen.]] · [[Das ist das Haus, in dem ich wohne.]]" },
     { k: "tip", t: "İki kısa cümleyi birleştirerek alıştırma yap. [[Das ist der Nachbar. Er hilft mir oft.]] → [[Das ist der Nachbar, der mir oft hilft.]] Ortak ismi bul, ikinci cümledeki zamiri ([[er]], [[ihn]], [[ihm]]) aynı haldeki ilgi zamiriyle değiştir ([[der]], [[den]], [[dem]]) ve fiili sona at. Türkçeye çevirirken tersini yap: açıklamayı ismin önüne al." },
-    { k: "warn", t: "Dört tipik hata: **1)** Fiili sona koymamak: „der Mann, der wohnt hier“ ✘ → [[der Mann, der hier wohnt]]. **2)** Virgülü unutmak; Relativsatz araya giriyorsa iki virgül gerekir: [[Die Frau, die dort steht, ist meine Chefin.]] **3)** İlgi zamiri [[das]] ile bağlaç [[dass]] karıştırmak: [[das Buch, das ich lese]]. **4)** Edatı İngilizcedeki gibi sona atmak: „die Firma, die ich für arbeite“ ✘ → [[die Firma, für die ich arbeite]]." },
+    { k: "warn", t: "Dört tipik hata: **1)** Fiili sona koymamak: „der Mann, der wohnt hier“ ✘ → [[der Mann, der hier wohnt]]. **2)** Virgülü unutmak; Relativsatz araya giriyorsa iki virgül gerekir: [[Die Frau, die dort steht, ist meine Chefin.]] **3)** İlgi zamiri [[das]] ile bağlaç olan [[dass]] kelimesini karıştırmak: [[das Buch, das ich lese]]. **4)** Edatı İngilizcedeki gibi sona atmak: „die Firma, die ich für arbeite“ ✘ → [[die Firma, für die ich arbeite]]." },
     { k: "ex", items: [
       ["Das ist der Mann, der im dritten Stock wohnt.", "Bu, üçüncü katta oturan adam."],
       ["Die Wohnung, die ich gestern gesehen habe, ist zu teuer.", "Dün gördüğüm daire fazla pahalı."],
@@ -100,7 +100,7 @@ DE.addLesson({
     { t: "tf", q: "İlgi zamirinin hali (Nominativ, Akkusativ, Dativ) ana cümledeki ismin haline göre belirlenir.", a: false, e: "İsimden yalnızca cinsiyet ve sayı gelir; hali zamirin yan cümledeki görevi belirler." },
     { t: "tf", q: "„Der Laptop, mit dem ich arbeite, ist neu.“ cümlesi doğrudur.", a: true, e: "mit + Dativ, der Laptop eril → mit dem; iki virgül ve fiil sonda." },
     { t: "order", a: "Das ist die Kollegin, die mir geholfen hat.", tr: "Bu, bana yardım eden iş arkadaşı (kadın).", e: "İsim + virgül + die + … + çekimli fiil (hat) sonda." },
-    { t: "order", a: "Der Mann, den du suchst, ist nicht hier.", tr: "Aradığın adam burada değil.", e: "Relativsatz araya girer: iki virgül, suchst yan cümlenin sonunda." },
+    { t: "order", a: "Der Mann, den du suchst, ist nicht hier.", alt: ["Der Mann, den du suchst, ist hier nicht."], tr: "Aradığın adam burada değil.", e: "Relativsatz araya girer: iki virgül, suchst yan cümlenin sonunda." },
     { t: "match", p: [["eril · Akkusativ", "den"], ["eril · Dativ", "dem"], ["çoğul · Dativ", "denen"], ["nötr · Nominativ", "das"]], e: "İlgi zamirleri artikel gibi çekilir; çoğul Dativ'de „denen“ olur." }
   ]
 });

@@ -15,7 +15,7 @@ DE.addLesson({
       ["Genitiv", "[[des Kunden]]", "[[des Studenten]]", "[[des Herrn]]"],
       ["Çoğul (her hâl)", "[[die Kunden]]", "[[die Studenten]]", "[[die Herren]]"]
     ] },
-    { k: "rule", t: "**Nominativ tekil dışında her yerde -(e)n.** İsim -e ile bitiyorsa yalnızca **-n** ([[der Kollege]] → [[den Kollegen]]), bitmiyorsa **-en** ([[der Mensch]] → [[den Menschen]]). Genitiv'de ayrıca -s gelmez: [[des Kollegen]]." },
+    { k: "rule", t: "**Nominativ tekil dışında her yerde -(e)n.** İsim -e ile bitiyorsa yalnızca **-n** ([[der Kollege]] → [[den Kollegen]]), bitmiyorsa çoğunlukla **-en** ([[der Mensch]] → [[den Menschen]]); [[der Nachbar]] ve [[der Herr]] ise yalnızca -n alır: [[den Nachbarn]], [[den Herrn]]. Genitiv'de ayrıca -s gelmez: [[des Kollegen]]." },
     { k: "h", t: "Hangi isimler bu gruba girer?" },
     { k: "table", h: ["Grup", "Örnekler", "Akkusativ örneği"], r: [
       ["-e ile biten eril kişiler", "[[der Kollege]], [[der Kunde]], [[der Junge]], [[der Experte]], [[der Türke]]", "[[Ich frage den Kollegen.]]"],
@@ -100,7 +100,7 @@ DE.addLesson({
     { t: "tf", q: "Nominativ tekilde n-Deklination isimleri ek almaz: „Der Kunde wartet.“", a: true, e: "Ek, Nominativ tekil dışındaki bütün hâllerde gelir." },
     { t: "tf", q: "„Ich habe den Polizist gefragt“ cümlesi doğrudur.", a: false, e: "Akkusativ'te „den Polizisten“ olmalı." },
     { t: "order", a: "Ich muss noch meinen Kollegen fragen.", tr: "Daha iş arkadaşıma sormam gerekiyor.", alt: ["Ich muss meinen Kollegen noch fragen."], e: "fragen + Akkusativ → meinen Kollegen." },
-    { t: "order", a: "Wir haben dem Kunden ein Angebot geschickt.", tr: "Müşteriye bir teklif gönderdik.", e: "Kime? → Dativ: dem Kunden." },
-    { t: "match", p: [["der Student", "den Studenten"], ["der Herr", "den Herrn"], ["der Name", "den Namen"], ["der Nachbar", "den Nachbarn"]], e: "Nominativ → Akkusativ: hepsi -(e)n alır, „Herr“ yalnızca -n." }
+    { t: "order", a: "Wir haben dem Kunden ein Angebot geschickt.", tr: "Müşteriye bir teklif gönderdik.", alt: ["Dem Kunden haben wir ein Angebot geschickt."], e: "Kime? → Dativ: dem Kunden." },
+    { t: "match", p: [["der Student", "den Studenten"], ["der Herr", "den Herrn"], ["der Name", "den Namen"], ["der Nachbar", "den Nachbarn"]], e: "Nominativ → Akkusativ: hepsi -(e)n alır; „Herr“, „Name“ ve „Nachbar“ yalnızca -n." }
   ]
 });

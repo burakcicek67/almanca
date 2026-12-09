@@ -84,10 +84,10 @@ DE.addLesson({
     translate: [
       ["Ekteki dosya çok büyük.", "Die beigefügte Datei ist sehr groß.", "Die angehängte Datei ist sehr groß."],
       ["Artan fiyatlar bir sorun.", "Die steigenden Preise sind ein Problem."],
-      ["İmzalanmış sözleşmeyi yarın gönderiyorum.", "Ich schicke den unterschriebenen Vertrag morgen.", "Ich schicke morgen den unterschriebenen Vertrag.", "Ich sende den unterschriebenen Vertrag morgen."],
+      ["İmzalanmış sözleşmeyi yarın gönderiyorum.", "Ich schicke den unterschriebenen Vertrag morgen.", "Ich schicke morgen den unterschriebenen Vertrag.", "Morgen schicke ich den unterschriebenen Vertrag.", "Ich sende den unterschriebenen Vertrag morgen."],
       ["Lütfen aşağıdaki maddeleri okuyun.", "Bitte lesen Sie die folgenden Punkte.", "Lesen Sie bitte die folgenden Punkte."]
     ],
-    task: { prompt: "Bir resmî daireye kısa bir e-posta yaz: doldurulmuş formu ve istenen belgeleri ekte gönderiyorsun; eksik belgeyi önümüzdeki hafta getireceksin.", sample: "Sehr geehrte Damen und Herren, im Anhang sende ich Ihnen das ausgefüllte Formular und die gewünschten Unterlagen. Das fehlende Dokument bringe ich in der kommenden Woche vorbei. Mit freundlichen Grüßen Burak Demir", keys: ["ausgefüllte", "fehlende", "unterlagen"] }
+    task: { prompt: "Bir resmî daireye kısa bir e-posta yaz: doldurulmuş formu ve istenen belgeleri ekte gönderiyorsun; eksik belgeyi önümüzdeki hafta getireceksin.", sample: "Sehr geehrte Damen und Herren, im Anhang sende ich Ihnen das ausgefüllte Formular und die gewünschten Unterlagen. Das fehlende Dokument bringe ich in der kommenden Woche vorbei. Mit freundlichen Grüßen Burak Kaya", keys: ["ausgefüllte", "fehlende", "unterlagen"] }
   },
   questions: [
     { t: "mc", q: "Bitte öffnen Sie die ___ Datei.", o: ["beifügende", "beigefügt", "beigefügte", "beifügte"], a: 2, e: "Dosya eklenmiş (edilgen, bitmiş) → Partizip II + sıfat eki: beigefügte." },
@@ -103,8 +103,8 @@ DE.addLesson({
     { t: "tf", q: "Partizip I (örneğin „wartend“), ismin eylemi kendisinin yaptığını ve eylemin o anda sürdüğünü gösterir.", a: true, e: "Partizip I etken ve eşzamanlıdır." },
     { t: "tf", q: "Sıfat olarak kullanılan Partizip ek almaz; „die beigefügt Datei“ doğrudur.", a: false, e: "Normal sıfat gibi ek alır: die beigefügte Datei." },
     { t: "tf", q: "„das gekochte Ei“ ile „das kochende Wasser“ ifadelerinin ikisinde de Partizip I vardır.", a: false, e: "gekocht Partizip II'dir (bitmiş), kochend Partizip I'dir (sürüyor)." },
-    { t: "order", a: "Im Anhang finden Sie die unterschriebenen Verträge.", tr: "Ekte imzalanmış sözleşmeleri bulabilirsiniz.", e: "Partizip II sıfat olarak ismin önünde: die unterschriebenen Verträge." },
-    { t: "order", a: "Die bestellten Laptops sind gestern angekommen.", tr: "Sipariş edilen dizüstü bilgisayarlar dün geldi.", e: "bestellt + çoğul eki -en, ismin hemen önünde." },
+    { t: "order", a: "Im Anhang finden Sie die unterschriebenen Verträge.", tr: "Ekte imzalanmış sözleşmeleri bulabilirsiniz.", alt: ["Die unterschriebenen Verträge finden Sie im Anhang.", "Sie finden die unterschriebenen Verträge im Anhang.", "Sie finden im Anhang die unterschriebenen Verträge."], e: "Partizip II sıfat olarak ismin önünde: die unterschriebenen Verträge." },
+    { t: "order", a: "Die bestellten Laptops sind gestern angekommen.", tr: "Sipariş edilen dizüstü bilgisayarlar dün geldi.", alt: ["Gestern sind die bestellten Laptops angekommen."], e: "bestellt + çoğul eki -en, ismin hemen önünde." },
     { t: "match", p: [["die folgenden Punkte", "aşağıdaki maddeler"], ["die beigefügte Datei", "ekteki dosya"], ["die genannten Unterlagen", "adı geçen belgeler"], ["die fehlenden Dokumente", "eksik evraklar"]], e: "İş yazışmalarında en sık geçen Partizip kalıpları." }
   ]
 });

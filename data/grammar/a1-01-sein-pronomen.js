@@ -76,7 +76,7 @@ DE.addLesson({
     translate: [
       ["Ben yorgunum.", "Ich bin müde."],
       ["Sen yeni misin?", "Bist du neu?"],
-      ["Biz Türkiye'deniz.", "Wir sind aus der Türkei."],
+      ["Biz Türkiye'deniz.", "Wir sind aus der Türkei.", "Wir kommen aus der Türkei."],
       ["Siz Bay Kaya mısınız?", "Sind Sie Herr Kaya?"]
     ],
     task: { prompt: "Üç cümleyle kendini tanıt: kim olduğun, nereli olduğun, mesleğin.", sample: "Ich bin Burak. Ich bin aus der Türkei. Ich bin Ingenieur.", keys: ["bin", "aus"] }
@@ -95,8 +95,8 @@ DE.addLesson({
     { t: "tf", q: "„sie sind“ hem „onlar …“ hem de (büyük S ile) „siz …“ anlamına gelebilir.", a: true, e: "sie sind = onlar; Sie sind = siz (resmi)." },
     { t: "tf", q: "„ich“ zamiri cümle ortasında da her zaman büyük harfle yazılır.", a: false, e: "İngilizcedeki „I“nin aksine „ich“ küçük yazılır; yalnızca cümle başında büyük olur." },
     { t: "tf", q: "„Wir seid müde“ doğru bir cümledir.", a: false, e: "wir → sind. „seid“ yalnızca „ihr“ ile kullanılır." },
-    { t: "order", a: "Ich bin aus der Türkei.", tr: "Türkiye'denim.", e: "Zamir + sein + bilgi." },
-    { t: "order", a: "Sind Sie neu in Berlin?", tr: "Berlin'de yeni misiniz?", e: "Evet/hayır sorusunda fiil başta." },
+    { t: "order", a: "Ich bin aus der Türkei.", tr: "Türkiye'denim.", alt: ["Aus der Türkei bin ich."], e: "Zamir + sein + bilgi." },
+    { t: "order", a: "Sind Sie neu in Berlin?", tr: "Berlin'de yeni misiniz?", alt: ["Sind Sie in Berlin neu?"], e: "Evet/hayır sorusunda fiil başta." },
     { t: "match", p: [["ich", "bin"], ["du", "bist"], ["er", "ist"], ["ihr", "seid"]], e: "sein fiilinin çekimi." }
   ]
 });

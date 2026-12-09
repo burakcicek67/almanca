@@ -23,7 +23,7 @@ DE.addVocab({
     ["🌭", "die", "Wurst", "Würste", "sosis, sucuk", "Ist in dieser Wurst Schweinefleisch?", "Bu sosiste domuz eti var mı?"],
     ["🍚", "der", "Reis", "–", "pirinç, pilav", "Ich koche heute Reis mit Gemüse.", "Bugün sebzeli pilav pişiriyorum."],
     ["🍝", "die", "Nudel", "Nudeln", "makarna", "Mittags esse ich oft Nudeln.", "Öğlenleri sık sık makarna yerim."],
-    ["🍲", "die", "Suppe", "Suppen", "çorba", "Die Suppe ist noch zu heiß.", "Çorba hâlâ çok sıcak."],
+    ["🍲", "die", "Suppe", "Suppen", "çorba", "Die Suppe ist noch zu heiß.", "Çorba hâlâ fazla sıcak."],
     ["🥗", "der", "Salat", "Salate", "salata", "Ich nehme einen Salat ohne Zwiebeln.", "Soğansız bir salata alayım."],
     ["🧂", "das", "Salz", "–", "tuz", "In der Suppe fehlt Salz.", "Çorbada tuz eksik."],
     ["🍯", "der", "Honig", "–", "bal", "Ich trinke Tee mit Honig.", "Ballı çay içiyorum."],

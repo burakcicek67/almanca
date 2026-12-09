@@ -14,7 +14,7 @@ DE.addLesson({
       ["Sorun bildirme", "[[Da ist was schiefgelaufen.]]", "[[Es gab ein Problem.]]", "[[Es ist zu einer Störung gekommen.]]"],
       ["Cevap bekleme", "[[Meld dich mal!]]", "[[Bitte melden Sie sich bei mir.]]", "[[Ihrer Rückmeldung sehe ich gern entgegen.]]"]
     ] },
-    { k: "rule", t: "Üslubu üç soru belirler: **Kime?** (arkadaş, iş arkadaşı, şef, kurum) · **Nereden?** (sohbet, e-posta, resmi yazı, sunum) · **Ne için?** Gündelik: du, kısaltmalar, partiküller. Nötr: tam cümleler, Sie, basit fiiller. Resmi: isimleştirme, edilgen yapı, Konjunktiv, Genitiv edatları, isim-fiil kalıpları." },
+    { k: "rule", t: "Üslubu üç soru belirler: **Kime?** (arkadaş, iş arkadaşı, şef, kurum) · **Nerede?** (sohbet, e-posta, resmi yazı, sunum) · **Ne için?** Gündelik: du, kısaltmalar, partiküller. Nötr: tam cümleler, Sie, basit fiiller. Resmi: isimleştirme, edilgen yapı, Konjunktiv, Genitiv edatları, isim-fiil kalıpları." },
     { k: "h", t: "İş hayatı için kalıp ifadeler (Redemittel)" },
     { k: "table", h: ["Amaç", "Kalıp ifade", "Türkçe"], r: [
       ["Görüş bildirme", "[[Meiner Ansicht nach sollten wir das Budget erhöhen.]]", "Bana göre bütçeyi artırmalıyız."],
@@ -110,8 +110,8 @@ DE.addLesson({
     { t: "tf", q: "Resmi bir e-postada „halt“, „mal“ gibi partiküller ve „'ne“ gibi kısaltmalar uygundur.", a: false, e: "Bunlar gündelik konuşma dilinin işaretleridir; resmi yazıda kullanılmaz." },
     { t: "tf", q: "„dessen“, „sein“ yerine kullanıldığında kimin kastedildiğini netleştirir.", a: true, e: "„dessen“ her zaman en son anılan kişiye ya da şeye gönderme yapar." },
     { t: "tf", q: "İş arkadaşınla kahve molasında en resmi üslupla konuşmak en doğal seçimdir.", a: false, e: "Üslup duruma uymalıdır; samimi ortamda aşırı resmi dil soğuk durur." },
-    { t: "order", a: "Da bin ich etwas anderer Meinung.", tr: "Bu konuda biraz farklı düşünüyorum.", e: "„Da“ başta, fiil ikinci sırada; „anderer Meinung sein“ sabit bir kalıptır." },
-    { t: "order", a: "Damit komme ich zum nächsten Punkt.", tr: "Böylece bir sonraki konuya geçiyorum.", e: "„Damit“ başta olduğu için fiil (komme) özneden önce gelir." },
+    { t: "order", a: "Da bin ich etwas anderer Meinung.", tr: "Bu konuda biraz farklı düşünüyorum.", alt: ["Ich bin da etwas anderer Meinung."], e: "„Da“ başta, fiil ikinci sırada; „anderer Meinung sein“ sabit bir kalıptır." },
+    { t: "order", a: "Damit komme ich zum nächsten Punkt.", tr: "Böylece bir sonraki konuya geçiyorum.", alt: ["Ich komme damit zum nächsten Punkt."], e: "„Damit“ başta olduğu için fiil (komme) özneden önce gelir." },
     { t: "match", p: [["Ich schaff's nicht.", "umgangssprachlich"], ["Ich kann nicht kommen.", "neutral"], ["Es ist mir leider nicht möglich.", "gehoben / formell"], ["Meiner Ansicht nach …", "görüş bildirme kalıbı"]], e: "Aynı mesajın üç üslubu ve bir kalıp ifade." }
   ]
 });

@@ -94,7 +94,7 @@ DE.addLesson({
     { t: "mc", q: "Er sagt, er ___ heute keine Zeit.", o: ["habt", "habe", "hast", "haben"], a: 1, e: "haben → Konjunktiv I 3. tekil: er habe." },
     { t: "mc", q: "Die Sprecherin erklärte, die Situation ___ unter Kontrolle.", o: ["sei", "seid", "bist", "sein"], a: 0, e: "sein → Konjunktiv I 3. tekil: sie sei." },
     { t: "mc", q: "Die Mitarbeiter sagen, sie ___ zu viel Arbeit. (Konjunktiv I normal biçimle aynı olduğu için yerine geçen biçim)", o: ["haben", "habe", "hat", "hätten"], a: 3, e: "„sie haben“ fark edilmez; bu yüzden Konjunktiv II kullanılır: sie hätten." },
-    { t: "mc", q: "Doğrudan söz: „Ich habe den Brief geschickt.“ → Er sagt, er ___.", o: ["schickte den Brief", "hat den Brief schicken", "habe den Brief geschickt", "sei den Brief geschickt"], a: 2, e: "Geçmiş: habe + Partizip II (schicken „haben“ alır)." },
+    { t: "mc", q: "Doğrudan söz: „Ich habe den Brief geschickt.“ → Er sagt, er ___.", o: ["haben den Brief geschickt", "hat den Brief schicken", "habe den Brief geschickt", "sei den Brief geschickt"], a: 2, e: "Geçmiş: habe + Partizip II (schicken „haben“ alır)." },
     { t: "mc", q: "Doğrudan söz: „Rufen Sie mich bitte an!“ → Sie sagt, ich ___ sie anrufen.", o: ["sei", "habe", "werde", "solle"], a: 3, e: "Emir cümlesi dolaylı anlatımda „sollen“ ile aktarılır: ich solle." },
     { t: "mc", q: "Günlük konuşmada dolaylı anlatım en çok nasıl yapılır?", o: ["dass + normal fiil (Indikativ) ile", "Her zaman Konjunktiv I ile", "Sadece Präteritum ile", "Passiv ile"], a: 0, e: "Konuşmada „Er sagt, dass er krank ist“ en doğal yoldur." },
     { t: "fill", q: "Sie sagt, sie ___ müde. (sein, Konjunktiv I)", a: ["sei"], e: "sein → sie sei." },
@@ -104,8 +104,8 @@ DE.addLesson({
     { t: "tf", q: "Konjunktiv I kullanan kişi, aktardığı sözün yanlış olduğunu söylemiş olur.", a: false, e: "Konjunktiv I tarafsızdır; yalnızca sözün başkasına ait olduğunu gösterir." },
     { t: "tf", q: "Konjunktiv I en çok haberlerde, gazetelerde ve resmi yazılarda görülür.", a: true, e: "Günlük konuşmada dass + Indikativ tercih edilir." },
     { t: "tf", q: "„Er sagt, er sei krank“ cümlesi doğrudur.", a: true, e: "sein fiilinin Konjunktiv I biçimi: er sei." },
-    { t: "order", a: "Er sagt, er habe keine Zeit.", tr: "Vakti olmadığını söylüyor.", e: "Dolaylı anlatım: er habe (Konjunktiv I)." },
-    { t: "order", a: "Sie fragt, ob der Chef im Büro sei.", tr: "Şefin ofiste olup olmadığını soruyor.", e: "ob'lu yan cümlede fiil (sei) en sonda." },
+    { t: "order", a: "Er sagt, er habe keine Zeit.", tr: "Vakti olmadığını söylüyor.", alt: ["Er habe keine Zeit, sagt er."], e: "Dolaylı anlatım: er habe (Konjunktiv I)." },
+    { t: "order", a: "Sie fragt, ob der Chef im Büro sei.", tr: "Şefin ofiste olup olmadığını soruyor.", alt: ["Ob der Chef im Büro sei, fragt sie."], e: "ob'lu yan cümlede fiil (sei) en sonda." },
     { t: "match", p: [["er ist", "er sei"], ["er hat", "er habe"], ["er kann", "er könne"], ["er wird", "er werde"]], e: "Konjunktiv I: fiil kökü + -e; sein → sei." }
   ]
 });

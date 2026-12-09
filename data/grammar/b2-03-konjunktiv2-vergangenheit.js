@@ -70,7 +70,7 @@ DE.addLesson({
   },
   speaking: {
     repeat: [
-      ["Das hätte ich nicht gedacht.", "Bunu hiç düşünmezdim."],
+      ["Das hätte ich nicht gedacht.", "Bunu hiç tahmin etmezdim."],
       ["Du hättest mich anrufen können.", "Beni arayabilirdin."],
       ["Ich wäre fast zu spät gekommen.", "Az kalsın geç kalıyordum."],
       ["Wenn ich Zeit gehabt hätte, hätte ich dir geholfen.", "Vaktim olsaydı sana yardım ederdim."]
@@ -79,12 +79,12 @@ DE.addLesson({
   },
   writing: {
     translate: [
-      ["Bunu bilseydim gelirdim.", "Wenn ich das gewusst hätte, wäre ich gekommen.", "Hätte ich das gewusst, wäre ich gekommen."],
+      ["Bunu bilseydim gelirdim.", "Wenn ich das gewusst hätte, wäre ich gekommen.", "Hätte ich das gewusst, wäre ich gekommen.", "Ich wäre gekommen, wenn ich das gewusst hätte."],
       ["Bana sormalıydın.", "Du hättest mich fragen sollen."],
       ["Az kalsın randevuyu unutuyordum.", "Ich hätte fast den Termin vergessen.", "Ich hätte den Termin fast vergessen.", "Fast hätte ich den Termin vergessen.", "Beinahe hätte ich den Termin vergessen.", "Ich hätte beinahe den Termin vergessen.", "Ich hätte den Termin beinahe vergessen."],
       ["Evde kalabilirdik.", "Wir hätten zu Hause bleiben können."]
     ],
-    task: { prompt: "Şefine kısa bir özür e-postası yaz: Bir toplantıya geç kaldın. Neyi farklı yapmalıydın? Ne olsaydı zamanında gelirdin?", sample: "Sehr geehrte Frau Schmidt, es tut mir leid, dass ich heute zu spät gekommen bin. Ich hätte früher losfahren sollen. Wenn die Bahn pünktlich gewesen wäre, hätte ich das Meeting nicht verpasst. Ich hätte Sie auch anrufen müssen. Mit freundlichen Grüßen, Burak Kaya", keys: ["hätte", "wäre", "wenn"] }
+    task: { prompt: "Şefine kısa bir özür e-postası yaz: Bir toplantıya geç kaldın. Neyi farklı yapmalıydın? Ne olsaydı zamanında gelirdin?", sample: "Sehr geehrte Frau Schmidt, es tut mir leid, dass ich heute zu spät gekommen bin. Ich hätte früher losfahren sollen. Wenn die Bahn pünktlich gewesen wäre, hätte ich den Anfang des Meetings nicht verpasst. Ich hätte Sie auch anrufen müssen. Mit freundlichen Grüßen, Burak Kaya", keys: ["hätte", "wäre", "wenn"] }
   },
   questions: [
     { t: "mc", q: "Wenn ich mehr Zeit gehabt ___, hätte ich dir geholfen.", o: ["wäre", "habe", "hätte", "würde"], a: 2, e: "haben fiili Perfekt'te „haben“ alır → gehabt hätte." },
@@ -92,7 +92,7 @@ DE.addLesson({
     { t: "mc", q: "Du hättest mir das früher ___.", o: ["gesagt sollen", "sagen gesollt", "sagen sollst", "sagen sollen"], a: 3, e: "Modal fiille: hätte + mastar + modal fiilin mastarı." },
     { t: "mc", q: "„Das hättest du nicht tun sollen.“ cümlesi ne anlatır?", o: ["Gelecek için bir planı", "Bir eleştiriyi: yaptın ama yapmamalıydın", "Nazik bir ricayı", "Şu an hakkında bir tahmini"], a: 1, e: "hätte nicht … sollen = geçmişteki bir davranışı eleştirir." },
     { t: "mc", q: "Ich weiß, dass ich früher ___.", o: ["angefangen müssen hätte", "anfangen müssen hätte", "hätte anfangen müssen", "hätte angefangen müssen"], a: 2, e: "Yan cümlede „hätte“ iki mastarın önünde durur." },
-    { t: "mc", q: "Fast ___ ich meinen Pass zu Hause vergessen.", o: ["wäre", "hätte", "würde", "habe"], a: 1, e: "fast + Konjunktiv II; vergessen „haben“ alır → hätte … vergessen." },
+    { t: "mc", q: "Fast ___ ich meinen Pass zu Hause vergessen.", o: ["wäre", "hätte", "würde", "hat"], a: 1, e: "fast + Konjunktiv II; vergessen „haben“ alır → hätte … vergessen." },
     { t: "fill", q: "Wenn ich das gewusst hätte, ___ ich zu Hause geblieben. (sein, Konjunktiv II)", a: ["wäre"], e: "bleiben „sein“ ile çekilir → wäre … geblieben." },
     { t: "fill", q: "Wir ___ das Angebot annehmen sollen. (haben, Konjunktiv II)", a: ["hätten"], e: "wir → hätten; modal fiille hep „hätte“ kullanılır." },
     { t: "fill", q: "Er hätte den Fehler vermeiden ___. (können)", a: ["können"], e: "Modal fiil burada mastar kalır: hätte … vermeiden können." },
@@ -100,8 +100,8 @@ DE.addLesson({
     { t: "tf", q: "„Ich hätte kommen können“ diyen kişi gerçekten gelmiştir.", a: false, e: "Gelebilirdi ama gelmedi; Konjunktiv II gerçekleşmemiş olanı anlatır." },
     { t: "tf", q: "Modal fiilli geçmiş Konjunktiv II her zaman „hätte“ ile kurulur, „wäre“ ile değil.", a: true, e: "Modal fiiller Perfekt'te „haben“ alır; bu yüzden hep hätte." },
     { t: "tf", q: "„Wenn ich Zeit gehabt hätte, ich hätte dich besucht“ cümlesi doğrudur.", a: false, e: "Yan cümleden sonra ana cümle fiille başlar: …, hätte ich dich besucht." },
-    { t: "order", a: "Ich hätte dich gestern anrufen sollen.", tr: "Seni dün aramalıydım.", alt: ["Gestern hätte ich dich anrufen sollen."], e: "hätte 2. yerde, mastar + modal fiil en sonda." },
-    { t: "order", a: "Wenn ich das gewusst hätte, wäre ich gekommen.", tr: "Bunu bilseydim gelirdim.", e: "Yan cümlede hätte sonda; ana cümle fiille (wäre) başlar." },
+    { t: "order", a: "Ich hätte dich gestern anrufen sollen.", tr: "Seni dün aramalıydım.", alt: ["Gestern hätte ich dich anrufen sollen.", "Dich hätte ich gestern anrufen sollen."], e: "hätte 2. yerde, mastar + modal fiil en sonda." },
+    { t: "order", a: "Wenn ich das gewusst hätte, wäre ich gekommen.", tr: "Bunu bilseydim gelirdim.", alt: ["Ich wäre gekommen, wenn ich das gewusst hätte."], e: "Yan cümlede hätte sonda; ana cümle fiille (wäre) başlar." },
     { t: "match", p: [["Ich hätte es tun sollen.", "Yapmalıydım."], ["Ich hätte es tun können.", "Yapabilirdim."], ["Ich hätte es fast getan.", "Az kalsın yapıyordum."], ["Ich hätte es nicht tun dürfen.", "Yapmamalıydım."]], e: "sollen = gereklilik, können = imkân, fast = az kalsın, nicht dürfen = yapmamalıydım." }
   ]
 });

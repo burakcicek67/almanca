@@ -1,7 +1,7 @@
 DE.addVocab({
   id: "behoerden",
   icon: "📄",
-  title: "Belgeler ve Resmi İşler",
+  title: "Belgeler ve Resmî İşler",
   level: "A2",
   kind: "noun",
   words: [

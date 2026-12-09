@@ -13,7 +13,7 @@ DE.addLesson({
       ["nötr", "das / ein", "**dem / einem**", "[[Das Buch gehört dem Kind.]]"],
       ["çoğul", "die / –", "**den** + isme **-n**", "[[Ich helfe den Kindern.]]"]
     ] },
-    { k: "rule", t: "Dativ: **der / das → dem**, **die → der**, çoğul **die → den** ve isme **-n** eklenir. Belirsiz artikel: **einem / einer**; olumsuz: **keinem / keiner**. Sorusu: [[Wem?]] (kime?)" },
+    { k: "rule", t: "Dativ: **der / das → dem**, **die → der**, çoğul **die → den** ve isme **-n** eklenir (isim zaten -n ya da -s ile bitmiyorsa). Belirsiz artikel: **einem / einer**; olumsuz: **keinem / keiner**. Sorusu: [[Wem?]] (kime?)" },
     { k: "h", t: "Dativ isteyen fiiller" },
     { k: "table", h: ["Fiil", "Anlam", "Örnek"], r: [
       ["[[helfen]]", "yardım etmek", "[[Ich helfe dir.]]"],
@@ -50,7 +50,7 @@ DE.addLesson({
     { k: "dialog", lines: [
       ["Lena", "Hallo Burak! Wie geht es dir?", "Merhaba Burak! Nasılsın?"],
       ["Burak", "Danke, mir geht es gut. Und dir?", "Sağ ol, iyiyim. Ya sen?"],
-      ["Lena", "Auch gut. Wie gefällt dir die Firma?", "Ben de iyiyim. Firma hoşuna gidiyor mu?"],
+      ["Lena", "Auch gut. Wie gefällt dir die Firma?", "Ben de iyiyim. Firma nasıl, hoşuna gidiyor mu?"],
       ["Burak", "Sie gefällt mir sehr. Die Kollegen helfen mir viel.", "Çok hoşuma gidiyor. İş arkadaşları bana çok yardım ediyor."],
       ["Lena", "Schön! Gehört der Laptop dir?", "Güzel! Dizüstü bilgisayar senin mi?"],
       ["Burak", "Nein, er gehört der Firma.", "Hayır, firmaya ait."]
@@ -69,7 +69,7 @@ DE.addLesson({
         ["B", "Danke, gut. Und Ihnen, Frau Schmidt?", "Teşekkürler, iyiyim. Ya siz, Bayan Schmidt?"],
         ["A", "Auch gut, danke. Schmeckt Ihnen das Essen?", "Ben de iyiyim, teşekkürler. Yemek hoşunuza gidiyor mu?"],
         ["B", "Ja, die Suppe schmeckt mir sehr gut.", "Evet, çorba çok hoşuma gidiyor."],
-        ["A", "Und wie gefällt Ihnen Berlin?", "Peki Berlin hoşunuza gidiyor mu?"],
+        ["A", "Und wie gefällt Ihnen Berlin?", "Peki Berlin nasıl, hoşunuza gidiyor mu?"],
         ["B", "Sehr gut. Ich wohne noch bei einem Freund.", "Çok. Şimdilik bir arkadaşımın yanında kalıyorum."]
       ],
       qs: [

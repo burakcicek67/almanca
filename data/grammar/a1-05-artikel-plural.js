@@ -25,10 +25,10 @@ DE.addLesson({
     { k: "p", t: "Türkçede çoğul kolaydır: -ler / -lar. Almancada beş farklı yol var ve maalesef kesin bir kural yok; yalnızca eğilimler var. En iyi yöntem: her ismi artikeli ve çoğuluyla birlikte öğren: [[der Tisch, die Tische]]." },
     { k: "table", h: ["Çoğul eki", "Tekil", "Çoğul", "Not"], r: [
       ["-e", "[[der Tag]]", "[[die Tage]]", "Çoğu eril isim. Bazen umlaut da gelir: [[der Stuhl]] → [[die Stühle]]"],
-      ["-er", "[[das Kind]]", "[[die Kinder]]", "Çoğu kısa nötr isim. Umlaut olabilir: [[das Buch]] → [[die Bücher]]"],
+      ["-er", "[[das Kind]]", "[[die Kinder]]", "Birçok kısa nötr isim. a, o, u varsa umlaut alır: [[das Buch]] → [[die Bücher]]"],
       ["-n / -en", "[[die Lampe]]", "[[die Lampen]]", "Çoğu dişil isim: [[die Frau]] → [[die Frauen]]"],
       ["-s", "[[das Auto]]", "[[die Autos]]", "Yabancı kökenli kelimeler: [[das Büro]] → [[die Büros]]"],
-      ["ek yok", "[[der Lehrer]]", "[[die Lehrer]]", "-er, -el, -en ile bitenler. Bazen yalnızca umlaut: [[der Bruder]] → [[die Brüder]]"]
+      ["ek yok", "[[der Lehrer]]", "[[die Lehrer]]", "-er, -el, -en ile biten eril ve nötr isimler. Bazen yalnızca umlaut: [[der Bruder]] → [[die Brüder]]"]
     ] },
     { k: "rule", t: "Çoğulda belirli artikel her zaman **die**: [[die Tische]], [[die Lampen]], [[die Büros]]. Belirsiz artikelin çoğulu yoktur: [[ein Kind]] → [[Kinder]]." },
     { k: "warn", t: "Türkçede sayıdan sonra isim tekil kalır: „iki çocuk“. Almancada mutlaka çoğul olur: [[zwei Kinder]] ✔ — „zwei Kind“ ✘. Bir de dişil meslek adlarına dikkat: -in → -innen olur: [[die Kollegin]] → [[die Kolleginnen]]." },
@@ -89,8 +89,8 @@ DE.addLesson({
   },
   questions: [
     { t: "mc", q: "Das ist ___ Tisch. (der Tisch)", o: ["ein", "eine", "die", "das"], a: 0, e: "Eril isimlerin belirsiz artikeli „ein“dir." },
-    { t: "mc", q: "Das ist eine Lampe. ___ Lampe ist neu.", o: ["Der", "Die", "Das", "Eine"], a: 1, e: "Aynı lambadan ikinci kez söz ediliyor: belirli artikel, dişil → die." },
-    { t: "mc", q: "„das Kind“ kelimesinin çoğulu hangisi?", o: ["die Kinde", "die Kinds", "die Kinder", "die Kinden"], a: 2, e: "Kısa nötr isimler çoğunlukla -er alır: die Kinder." },
+    { t: "mc", q: "Das ist eine Lampe. ___ Lampe ist neu.", o: ["Der", "Die", "Das", "Ein"], a: 1, e: "Aynı lambadan ikinci kez söz ediliyor: belirli artikel, dişil → die." },
+    { t: "mc", q: "„das Kind“ kelimesinin çoğulu hangisi?", o: ["die Kinde", "die Kinds", "die Kinder", "die Kinden"], a: 2, e: "Birçok kısa nötr isim -er alır: die Kinder." },
     { t: "mc", q: "Hangi cümle doğru?", o: ["Ich bin ein Ingenieur.", "Ich wohne in dem Berlin.", "Ich habe eine Zeit.", "Ich trinke Kaffee."], a: 3, e: "Sayılamayan şeyler (Kaffee) artikelsiz kullanılır; meslek, şehir ve „Zeit“ de burada artikel almaz." },
     { t: "mc", q: "Yalın halde (Nominativ) çoğul isimlerin belirli artikeli hangisidir?", o: ["die", "der", "das", "eine"], a: 0, e: "Çoğulda cins fark etmez, artikel hep „die“dir." },
     { t: "mc", q: "„ein Auto“ ifadesinin çoğulu nasıl söylenir?", o: ["eine Autos", "einen Autos", "Autos", "ein Autos"], a: 2, e: "Belirsiz artikelin çoğulu yoktur; isim artikelsiz kalır." },

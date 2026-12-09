@@ -83,7 +83,7 @@ DE.addLesson({
   },
   writing: {
     translate: [
-      ["Adın ne?", "Wie heißt du?"],
+      ["Adın ne?", "Wie heißt du?", "Wie ist dein Name?"],
       ["Nasılsınız? (resmi)", "Wie geht es Ihnen?", "Wie geht's Ihnen?"],
       ["Türkiye'den geliyorum.", "Ich komme aus der Türkei."],
       ["Teşekkürler, iyiyim. Ya sen?", "Danke, gut. Und dir?", "Danke, mir geht es gut. Und dir?", "Danke, mir geht's gut. Und dir?"]

@@ -19,9 +19,9 @@ DE.addLesson({
     { k: "h", t: "Partizip II nasıl yapılır?" },
     { k: "table", h: ["Fiil tipi", "Kalıp", "Örnekler"], r: [
       ["Düzenli fiiller", "ge- + kök + -t", "[[machen]] → [[gemacht]] · [[kaufen]] → [[gekauft]] · [[arbeiten]] → [[gearbeitet]]"],
-      ["Düzensiz fiiller", "ge- + kök + -en (ünlü sık sık değişir)", "[[sehen]] → [[gesehen]] · [[trinken]] → [[getrunken]] · [[schreiben]] → [[geschrieben]]"],
+      ["Düzensiz fiiller", "ge- + kök + -en (ünlü sık sık değişir; birkaç fiil -t alır: [[gebracht]], [[gewusst]])", "[[sehen]] → [[gesehen]] · [[trinken]] → [[getrunken]] · [[schreiben]] → [[geschrieben]]"],
       ["Ayrılabilen fiiller", "ön ek + ge + …", "[[einkaufen]] → [[eingekauft]] · [[aufstehen]] → [[aufgestanden]] · [[anrufen]] → [[angerufen]]"],
-      ["Ayrılmayan ön ek (be-, ver-, er-, ent-, ge-)", "ge- yok", "[[besuchen]] → [[besucht]] · [[verstehen]] → [[verstanden]] · [[bekommen]] → [[bekommen]]"],
+      ["Ayrılmayan ön ek (be-, ge-, er-, ver-, zer-, ent-, emp-)", "ge- yok", "[[besuchen]] → [[besucht]] · [[verstehen]] → [[verstanden]] · [[bekommen]] → [[bekommen]]"],
       ["-ieren ile bitenler", "ge- yok, sonu hep -t", "[[studieren]] → [[studiert]] · [[telefonieren]] → [[telefoniert]]"]
     ] },
     { k: "warn", t: "Üç tipik hata: 1) Hareket fiilinde haben kullanmak: „Ich habe nach Hause gegangen“ ✘ → [[Ich bin nach Hause gegangen.]] 2) Ayrılmayan ön ekli fiile ge- eklemek: „gebesucht“ ✘ → [[besucht]]. 3) Partizip'i fiilin hemen arkasına koymak: „Ich habe gearbeitet gestern“ ✘ → [[Ich habe gestern gearbeitet.]]" },

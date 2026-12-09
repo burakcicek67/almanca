@@ -106,7 +106,7 @@ DE.addLesson({
     { t: "tf", q: "„halb neun“ saat 9:30 demektir.", a: false, e: "halb neun = 8:30; Almanca „dokuza yarım kaldı“ diye düşünür." },
     { t: "tf", q: "Aylar ve mevsimlerle „im“ kullanılır: im Mai, im Sommer.", a: true, e: "im = ayın ya da mevsimin içinde." },
     { t: "tf", q: "Resmi okumada 15:30 „fünfzehn Uhr dreißig“ diye söylenir.", a: true, e: "Resmi okumada önce saat, sonra „Uhr“, sonra dakika gelir." },
-    { t: "order", a: "Der Termin ist am Montag um zehn Uhr.", tr: "Randevu pazartesi saat onda.", alt: ["Am Montag um zehn Uhr ist der Termin.", "Der Termin ist um zehn Uhr am Montag."], e: "Günle „am“, saatle „um“ kullanılır." },
+    { t: "order", a: "Der Termin ist am Montag um zehn Uhr.", tr: "Randevu pazartesi saat onda.", alt: ["Am Montag um zehn Uhr ist der Termin.", "Am Montag ist der Termin um zehn Uhr.", "Der Termin ist um zehn Uhr am Montag."], e: "Günle „am“, saatle „um“ kullanılır." },
     { t: "order", a: "Es ist Viertel vor neun.", tr: "Saat dokuza çeyrek var.", e: "vor = var (kala): Viertel vor neun = 8:45." },
     { t: "match", p: [["halb drei", "2:30"], ["Viertel nach drei", "3:15"], ["Viertel vor drei", "2:45"], ["drei Uhr", "3:00"]], e: "halb = bir sonraki saate yarım, nach = geçiyor, vor = var." }
   ]

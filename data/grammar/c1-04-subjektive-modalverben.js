@@ -19,7 +19,7 @@ DE.addLesson({
     { k: "h", t: "Kesinlik merdiveni" },
     { k: "table", h: ["Modal", "Ne kadar eminim?", "Örnek", "Türkçe"], r: [
       ["**muss**", "neredeyse kesin", "[[Er muss im Stau stehen.]]", "Kesin trafikte kaldı."],
-      ["**müsste**", "mantıken öyle olmalı", "[[Das Paket müsste morgen ankommen.]]", "Paket yarın gelmiş olur herhalde."],
+      ["**müsste**", "mantıken öyle olmalı", "[[Das Paket müsste morgen ankommen.]]", "Paketin yarın gelmesi lazım (mantıken)."],
       ["**dürfte**", "büyük ihtimalle", "[[Das dürfte etwa 200 Euro kosten.]]", "Bu muhtemelen 200 avro kadar tutar."],
       ["**kann**", "mümkün", "[[Das kann ein Fehler sein.]]", "Bu bir hata olabilir."],
       ["**könnte**", "belki", "[[Sie könnte schon zu Hause sein.]]", "Belki çoktan evdedir."],
@@ -46,14 +46,14 @@ DE.addLesson({
       ["Öznel: geçmişle ilgili iddia", "will + Partizip II + haben/sein", "[[Er will angerufen haben.]]", "Aradığını iddia ediyor."],
       ["Nesnel: geçmişteki istek", "wollte + mastar", "[[Er wollte anrufen.]]", "Aramak istiyordu."]
     ] },
-    { k: "warn", t: "Türklerin en sık yaptığı hata, tahmini modalın geçmiş haliyle kurmak. „Beklemiş olmalı“ demek için [[Er muss gewartet haben.]] dersin; [[Er musste warten.]] ise „beklemek zorundaydı“ demektir, tahmin değildir. İkinci tuzak: öznel **sollen** ile tavsiye bildiren **sollte**'yi karıştırma. [[Er soll kündigen.]] iki anlama gelebilir (istifa etmesi isteniyor / istifa edecekmiş); [[Er soll gekündigt haben.]] ise yalnızca duyumdur: İstifa etmiş diyorlar." },
+    { k: "warn", t: "Türklerin en sık yaptığı hata, tahmini modalın geçmiş haliyle kurmak. „Beklemiş olmalı“ demek için [[Er muss gewartet haben.]] dersin; [[Er musste warten.]] ise „beklemek zorundaydı“ demektir, tahmin değildir. İkinci tuzak: öznel **sollen** ile görev bildiren nesnel **sollen**'i karıştırma. [[Er soll kündigen.]] iki anlama gelebilir (istifa etmesi isteniyor / istifa edecekmiş); [[Er soll gekündigt haben.]] ise yalnızca duyumdur: İstifa etmiş diyorlar." },
     { k: "p", t: "Peki nesnel mi öznel mi, nasıl anlarsın? Üç ipucu: **1)** Arkada [[gewesen sein]], [[gesehen haben]] gibi bir geçmiş mastar varsa neredeyse her zaman özneldir. **2)** [[dürfte]] hemen her zaman tahmindir. **3)** Gerisini bağlam söyler: [[Er muss zum Arzt.]] bir zorunluluk, [[Er muss beim Arzt sein.]] bir tahmindir." },
     { k: "dialog", lines: [
       ["Lena", "Hast du gehört? Herr Braun soll gekündigt haben.", "Duydun mu? Bay Braun istifa etmiş diyorlar."],
       ["Burak", "Wirklich? Das kann nicht sein, er hat doch gestern noch neue Projekte geplant.", "Gerçekten mi? Olamaz, daha dün yeni projeler planlıyordu."],
       ["Lena", "Doch. Er soll ein Angebot aus München bekommen haben.", "Öyle. Münih'ten bir teklif almış."],
       ["Burak", "Dann muss das Gehalt dort sehr gut sein.", "O zaman oradaki maaş çok iyi olmalı."],
-      ["Lena", "Und Frau Schmidt will von allem nichts gewusst haben.", "Bayan Schmidt de güya hiçbir şeyden haberi yokmuş."],
+      ["Lena", "Und Frau Schmidt will von allem nichts gewusst haben.", "Bayan Schmidt'in de güya hiçbir şeyden haberi yokmuş."],
       ["Burak", "Das dürfte nicht ganz stimmen. Sie weiß doch sonst immer alles.", "Bu pek doğru olmasa gerek. O normalde her şeyi bilir."]
     ] }
   ],
@@ -102,7 +102,7 @@ DE.addLesson({
     { t: "mc", q: "Hangi cümle en yüksek kesinliği ifade eder?", o: ["Er muss zu Hause sein.", "Er dürfte zu Hause sein.", "Er könnte zu Hause sein.", "Er kann zu Hause sein."], a: 0, e: "muss neredeyse kesinlik bildirir; dürfte, kann ve könnte daha zayıftır." },
     { t: "mc", q: "„Toplantıyı unutmuş olmalı.“ cümlesinin Almancası hangisi?", o: ["Er musste die Besprechung vergessen.", "Er muss die Besprechung vergessen.", "Er hat die Besprechung vergessen müssen.", "Er muss die Besprechung vergessen haben."], a: 3, e: "Geçmiş hakkında tahmin: modal şimdiki zamanda + Partizip II + haben." },
     { t: "mc", q: "Hangi cümlede modal fiil NESNEL anlamdadır?", o: ["Das dürfte stimmen.", "Sie soll früher Sängerin gewesen sein.", "Ich musste gestern länger arbeiten.", "Er muss sich geirrt haben."], a: 2, e: "musste + mastar geçmişteki gerçek bir zorunluluktur; diğerleri tahmin ya da duyumdur." },
-    { t: "mc", q: "Das Paket ___ morgen ankommen. Es wurde am Montag verschickt, ganz sicher bin ich aber nicht.", o: ["will", "müsste", "mag", "kann nicht"], a: 1, e: "müsste: mantıken öyle olmalı ama tam emin değilim." },
+    { t: "mc", q: "Das Paket ___ morgen ankommen. Es wurde am Montag verschickt, ganz sicher bin ich aber nicht.", o: ["will", "müsste", "musste", "kann nicht"], a: 1, e: "müsste: mantıken öyle olmalı ama tam emin değilim." },
     { t: "fill", q: "Man sagt, er ist krank. → Er ___ krank sein. (sollen)", a: ["soll"], e: "Başkalarının söylediğini aktarırken sollen kullanılır." },
     { t: "fill", q: "Sie behauptet, sie hat angerufen. → Sie ___ angerufen haben. (wollen)", a: ["will"], e: "Kişinin kendi iddiası wollen ile verilir." },
     { t: "fill", q: "Wahrscheinlich kostet das 100 Euro. → Das ___ 100 Euro kosten. (dürfen, Konjunktiv II)", a: ["dürfte"], e: "dürfte = büyük ihtimalle." },
@@ -110,7 +110,7 @@ DE.addLesson({
     { t: "tf", q: "„Er musste lange warten“ ve „Er muss lange gewartet haben“ aynı anlama gelir.", a: false, e: "İlki geçmişteki zorunluluk, ikincisi geçmiş hakkında bir tahmindir." },
     { t: "tf", q: "Öznel „wollen“ ile konuşan kişi, iddiaya pek inanmadığını sezdirir.", a: true, e: "Er will … haben = „güya“; konuşan mesafeli durur." },
     { t: "tf", q: "„dürfte“, „könnte“den daha yüksek bir olasılık ifade eder.", a: true, e: "dürfte büyük ihtimal, könnte yalnızca bir olasılıktır." },
-    { t: "order", a: "Er soll ein Angebot aus München bekommen haben.", tr: "Münih'ten bir teklif almış diyorlar.", e: "soll ikinci sırada, Partizip II + haben en sonda." },
+    { t: "order", a: "Er soll ein Angebot aus München bekommen haben.", tr: "Münih'ten bir teklif almış diyorlar.", alt: ["Er soll aus München ein Angebot bekommen haben."], e: "soll ikinci sırada, Partizip II + haben en sonda." },
     { t: "order", a: "Das dürfte ein Missverständnis gewesen sein.", tr: "Bu muhtemelen bir yanlış anlamaydı.", e: "dürfte + Partizip II + sein: geçmiş hakkında temkinli tahmin." },
     { t: "match", p: [["Er muss krank sein.", "Eminim, hasta."], ["Er soll krank sein.", "Hastaymış, öyle diyorlar."], ["Er will krank sein.", "Hasta olduğunu kendisi söylüyor."], ["Er könnte krank sein.", "Belki hastadır."]], e: "Her modal fiil farklı bir kaynak ya da kesinlik derecesi gösterir." }
   ]

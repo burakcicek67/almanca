@@ -30,7 +30,7 @@ DE.addPhrases({
     { de: "Heute abweichend von Gleis 7.", tr: "Bugün farklı olarak 7. perondan.", n: "Duyacağın: peron değişikliği („Gleiswechsel“). Herkes birden yürümeye başlarsa sebebi budur.", r: "f" },
     { de: "Nächster Halt: Marienplatz. Ausstieg in Fahrtrichtung links.", tr: "Sonraki durak: Marienplatz. İniş, gidiş yönüne göre solda.", n: "Duyacağın: araç içi anons. Halt = durak, Ausstieg = iniş.", r: "f" },
     { de: "Dieser Zug endet hier. Bitte alle aussteigen.", tr: "Bu tren burada son buluyor. Lütfen herkes insin.", n: "Duyacağın: son durakta ya da arıza hâlinde; trende kalma.", r: "f" },
-    { de: "Es fährt ein Schienenersatzverkehr mit Bussen.", tr: "Tren yerine otobüs seferi yapılıyor.", n: "Duyacağın: hat çalışması ya da arıza. „SEV“ ya da „Ersatzverkehr“ levhalarını takip et.", r: "f" },
+    { de: "Es besteht Schienenersatzverkehr mit Bussen.", tr: "Tren yerine otobüs seferi yapılıyor.", n: "Duyacağın: hat çalışması ya da arıza. „SEV“ ya da „Ersatzverkehr“ levhalarını takip et.", r: "f" },
     { de: "Ich habe meinen Anschluss verpasst.", tr: "Aktarma trenimi kaçırdım.", n: "Bilgi gişesinde söyle. 60 dakikayı aşan rötarda bilet ücretinin bir kısmı iade edilir.", r: "" },
     { de: "Entschuldigung, ich muss hier aussteigen.", tr: "Affedersiniz, burada inmem lazım.", n: "Kalabalık araçta kapıya ilerlerken. Kısa hâli: „Darf ich mal durch?“.", r: "" },
     { de: "Können Sie mir sagen, wo ich aussteigen muss?", tr: "Nerede inmem gerektiğini söyler misiniz?", n: "Otobüs şoförüne ya da yanındaki yolcuya.", r: "f" },
@@ -50,8 +50,8 @@ DE.addPhrases({
       ["B", "Gern. Schönen Tag noch!", "Rica ederim. İyi günler!"]
     ] },
     { title: "Peronda", lines: [
-      ["A", "Entschuldigung, fährt dieser Zug nach Köln?", "Affedersiniz, bu tren Köln'e gidiyor mu?"],
-      ["B", "Nein, der fällt heute aus. Der nächste fährt in 20 Minuten von Gleis 5.", "Hayır, o bugün iptal. Bir sonraki 20 dakika sonra 5. perondan kalkıyor."],
+      ["A", "Entschuldigung, fährt der Zug nach Köln von diesem Gleis?", "Affedersiniz, Köln treni bu perondan mı kalkıyor?"],
+      ["B", "Eigentlich ja, aber der fällt heute aus. Der nächste fährt in 20 Minuten von Gleis 5.", "Normalde evet, ama o bugün iptal. Bir sonraki 20 dakika sonra 5. perondan kalkıyor."],
       ["A", "Oh nein. Muss ich dann umsteigen?", "Olamaz. O zaman aktarma yapmam gerekiyor mu?"],
       ["B", "Ja, in Düsseldorf. Aber der Anschluss wartet meistens.", "Evet, Düsseldorf'ta. Ama aktarma treni genelde bekler."],
       ["A", "Und gilt da das Deutschlandticket?", "Peki orada Deutschlandticket geçerli mi?"],

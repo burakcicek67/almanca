@@ -51,7 +51,7 @@ DE.addLesson({
     ],
     dialog: {
       lines: [
-        ["Frau Schmidt", "Herr Kaya, haben Sie Zeit, mir kurz zu helfen?", "Bay Kaya, bana kısaca yardım etmeye vaktiniz var mı?"],
+        ["Frau Schmidt", "Herr Kaya, haben Sie Zeit, mir kurz zu helfen?", "Bay Kaya, bana biraz yardım etmeye vaktiniz var mı?"],
         ["Herr Kaya", "Natürlich. Was kann ich tun?", "Tabii. Ne yapabilirim?"],
         ["Frau Schmidt", "Ich versuche, die Präsentation zu öffnen, aber es funktioniert nicht.", "Sunumu açmaya çalışıyorum ama olmuyor."],
         ["Herr Kaya", "Sie haben vergessen, das Programm zu aktualisieren. Ich mache das schnell.", "Programı güncellemeyi unutmuşsunuz. Hemen hallediyorum."],
@@ -95,8 +95,8 @@ DE.addLesson({
     { t: "tf", q: "Modal fiillerden (können, müssen, wollen …) sonra mastarın önüne „zu“ gelir.", a: false, e: "Modal fiillerle mastar zu'suz kullanılır: Ich kann kommen." },
     { t: "tf", q: "„um … zu“ yalnızca iki tarafın öznesi aynıysa kullanılır.", a: true, e: "Özne farklıysa damit gerekir." },
     { t: "tf", q: "„Ich habe vergessen, das Fenster zuzumachen.“ cümlesi doğrudur.", a: true, e: "zumachen ayrılabilen bir fiildir: zu + zu + machen = zuzumachen." },
-    { t: "order", a: "Ich habe vergessen, die E-Mail zu schreiben.", tr: "E-postayı yazmayı unuttum.", e: "zu + mastar cümlenin en sonunda durur." },
-    { t: "order", a: "Hast du Lust, heute Abend ins Kino zu gehen?", tr: "Bu akşam sinemaya gitmeye var mısın?", e: "Lust haben + zu + mastar (sonda)." },
+    { t: "order", a: "Ich habe vergessen, die E-Mail zu schreiben.", tr: "E-postayı yazmayı unuttum.", alt: ["Ich habe die E-Mail zu schreiben vergessen."], e: "zu + mastar cümlenin en sonunda durur." },
+    { t: "order", a: "Hast du Lust, heute Abend ins Kino zu gehen?", tr: "Bu akşam sinemaya gitmeye var mısın?", alt: ["Hast du heute Abend Lust, ins Kino zu gehen?"], e: "Lust haben + zu + mastar (sonda)." },
     { t: "match", p: [["um … zu", "-mek için (aynı özne)"], ["damit", "-sin diye (farklı özne)"], ["ohne … zu", "-meden"], ["statt … zu", "-mek yerine"]], e: "Dört yapının Türkçe karşılıkları." }
   ]
 });

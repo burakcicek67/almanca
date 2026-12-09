@@ -26,7 +26,7 @@ DE.addLesson({
       ["[[kommen]]", "kam", "[[ich käme]]", "gelirdim / gelsem"],
       ["[[gehen]]", "ging", "[[ich ginge]]", "giderdim / gitsem"]
     ] },
-    { k: "tip", t: "Kestirme: Präteritum'u al, a / o / u varsa noktala, sonuna -e ekle: war → [[wäre]], hatte → [[hätte]], kam → [[käme]]. Diğer kişiler: [[du wärst]], [[wir wären]], [[ihr wärt]] · [[du hättest]], [[wir hätten]], [[ihr hättet]]. [[sein]], [[haben]] ve modal fiillerde hep bu kısa biçim kullanılır („würde sein“ yerine [[wäre]]). [[käme]] ve [[ginge]] daha çok yazıda görülür; konuşurken [[Ich würde kommen.]] demen tamamen doğrudur." },
+    { k: "tip", t: "Kestirme: Präteritum'u al, a / o / u varsa noktala, sonuna -e ekle: war → [[wäre]], hatte → [[hätte]], kam → [[käme]]. Diğer kişiler: [[du wärst]], [[wir wären]], [[ihr wärt]] · [[du hättest]], [[wir hätten]], [[ihr hättet]]. [[sein]], [[haben]] ve modal fiillerde hep bu kısa biçim kullanılır („würde sein“ yerine [[wäre]]). Yalnız [[sollte]] ve [[wollte]] nokta almaz. [[käme]] ve [[ginge]] daha çok yazıda görülür; konuşurken [[Ich würde kommen.]] demen tamamen doğrudur." },
     { k: "h", t: "Gerçek dışı koşul: olsa … olurdu" },
     { k: "rule", t: "**Wenn + özne + … + Konjunktiv II (sonda), Konjunktiv II (virgülden hemen sonra) + özne + …** → [[Wenn ich mehr Zeit hätte, würde ich Sport machen.]]" },
     { k: "p", t: "Gerçek mi, hayal mi? [[Wenn ich Zeit habe, komme ich.]] = Zamanım olursa gelirim (olabilir). [[Wenn ich Zeit hätte, würde ich kommen.]] = Zamanım olsa gelirdim (ama yok). Konjunktiv II, „şu an durum böyle değil“ demenin yoludur." },
