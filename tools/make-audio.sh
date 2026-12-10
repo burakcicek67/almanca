@@ -3,9 +3,13 @@
 #   1) Tarayıcıda tools/audio-lex.js + tools/audio-collect.js yüklenip AudioCollect.save() çağrılır
 #      -> tools/tts-bin/work/list.tsv   (anahtar <TAB> okunuş)
 #   2) bash tools/make-audio.sh         -> audio/de/<xx>/<anahtar>.mp3
-#   3) python tools/make-short.py …  -> kısa metinlerin kayıtlarını bağlam içinde yeniden üretir (ses tek
-#      başına verilen çok kısa sözlerde bozuluyor; ayrıntı o dosyanın başında). HER ÜRETİMDEN SONRA çalıştırılır.
-#   4) python tools/asr-check.py …   -> kalan kayıtları konuşma tanımayla denetler (isteğe bağlı)
+#   3) python tools/make-short.py …  -> HER ÜRETİMDEN SONRA çalıştırılır. Bu betik kayıtları motorun kendi okuyuşuyla üretir;
+#      make-short.py (a) kısa metinleri bağlam içinde yeniden üretir (ses tek başına verilen çok kısa sözlerde bozuluyor),
+#      (b) okunuşu düzeltme tablosuyla (tools/audio-ipa.tsv) ya da sese özgü düzeltmelerle (tools/audiolib.py) değişen
+#      metinleri doğru ses birimleriyle yeniden üretir. Ayrıntı o dosyaların başında.
+#   4) python tools/asr-verify.py … -> her kaydı üç bağımsız tanıyıcıyla, kelime kelime denetler; geçemeyeni yeniden üretir.
+#      Hiç geçemeyen kayıt silinir ve tools/audio-skip.tsv'ye yazılır: uygulama o metni cihazın Almanca sesiyle okur.
+#   Düzeltme tablosu: python tools/g2p-check.py … (motorun okuyuşunu bir telaffuz sözlüğüyle karşılaştırır).
 # Kaldığı yerden devam eder: mp3'ü olan ve okunuşu değişmemiş metinleri atlar.
 set -u
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -23,7 +27,11 @@ touch work/done.tsv
 while IFS=$'\t' read -r k s; do
   [ -n "$k" ] && [ -s "$ROOT/audio/de/${k:0:2}/$k.mp3" ] && printf '%s\t%s\n' "$k" "$s" >> work/done.ok
 done < work/done.tsv
-awk -F'\t' 'FILENAME == ARGV[1] { d[$1] = $2; next } !($1 in d) || d[$1] != $2' work/done.ok work/list.tsv > work/todo.tsv
+SKIP="$ROOT/tools/audio-skip.tsv"                     # denetimden geçemeyen metinler: kayıt üretilmez (cihaz sesi okur)
+[ -f "$SKIP" ] || SKIP=/dev/null
+awk -F'\t' 'FILENAME == ARGV[1] { if ($1 !~ /^#/) skip[$1] = 1; next }
+            FILENAME == ARGV[2] { d[$1] = $2; next }
+            !($1 in skip) && (!($1 in d) || d[$1] != $2)' "$SKIP" work/done.ok work/list.tsv > work/todo.tsv
 total=$(wc -l < work/todo.tsv)
 echo "Seslendirilecek: $total"
 

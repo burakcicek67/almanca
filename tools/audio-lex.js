@@ -106,6 +106,7 @@
       return pre + w.split("-").map(function (c) { return N[c] || c; }).join(", ");
     }],
     /* harf harf ya da açılımıyla okunan kısaltmalar */
+    [/\bDr\.\s/g, "Doktor "], [/\bMöbl\.\s/g, "Möbliertes "],
     [/\bICE\b/g, "I C E"], [/\bIC\b/g, "I C"], [/\bAG\b/g, "A G"], [/\bADAC\b/g, "A D A C"], [/\bARD\b/g, "A R D"], [/\bAU\b/g, "A U"], [/\bEU\b/g, "E U"],
     [/\bGEZ\b/g, "G E Z"], [/\bRE\b/g, "R E"], [/\bEC\b/g, "E C"], [/\beAT\b/g, "E A T"], [/\bAOK\b/g, "A O K"], [/\bÖPNV\b/g, "Ö P N V"],
     [/\bEG\b/g, "Erdgeschoss"], [/\bOG\b/g, "Obergeschoss"], [/\bUG\b/g, "Untergeschoss"], [/\bDG\b/g, "Dachgeschoss"],
