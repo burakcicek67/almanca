@@ -56,7 +56,7 @@
   var KEY = "almanca.v1";
   function defaults() {
     return { v: 1, xp: 0, streak: { last: "", count: 0, best: 0 }, daily: { date: "", xp: 0 }, goal: 40,
-      lessons: {}, exams: {}, vocab: {}, favs: {}, settings: { theme: "auto", rate: 0.95, voice: "", sfx: true } };
+      lessons: {}, exams: {}, vocab: {}, favs: {}, settings: { theme: "auto", rate: 0.95, voice: "", sfx: true, en: true } };
   }
   function load() {
     var d = defaults();
@@ -230,6 +230,11 @@
     },
     stop: function () { TTS.halt(); }
   };
+  /* İngilizce karşılık satırı (ayarlardan kapatılabilir); karşılık yoksa hiçbir şey eklenmez */
+  function enEl(t, tag) {
+    if (!t || S.settings.en === false) return null;
+    return el(tag || "div", { class: "en-t" }, el("span", { class: "en-b", text: "EN" }), " " + t);
+  }
   function sayBtn(text, cls, o) {
     var b = el("button", { type: "button", class: "say " + (cls || ""), "aria-label": "Dinle", title: "Dinle", html: icon(o && o.rate ? "slow" : "play") });
     b.addEventListener("click", function (e) {
@@ -347,7 +352,7 @@
 
   DE.S = S; DE.save = save; DE.saveQuiet = saveQuiet;
   DE.u = { el: el, esc: esc, fmt: fmt, fmtQ: fmtQ, shuffle: shuffle, sample: sample, dayStr: dayStr, icon: icon, norm: norm, sim: sim, same: same,
-    toast: toast, celebrate: celebrate, sfx: sfx, sayBtn: sayBtn, head: head };
+    toast: toast, celebrate: celebrate, sfx: sfx, sayBtn: sayBtn, head: head, en: enEl };
   DE.TTS = TTS; DE.Speech = Speech;
   DE.prog = { addXP: addXP, streakNow: streakNow, todayXP: todayXP, refreshStats: refreshStats, applyTheme: applyTheme, STEPS: STEPS, lp: lp,
     lessonDone: lessonDone, stepsDone: stepsDone, setStep: setStep, nextLesson: nextLesson, levelProgress: levelProgress,

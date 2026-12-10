@@ -217,6 +217,8 @@ textarea.inp { min-height: 130px; resize: vertical; font-weight: 500; line-heigh
 /* ===== kalıplar ===== */
 .phr { display: flex; gap: 12px; align-items: flex-start; padding: 13px 14px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); }
 .phr .de-t { font-weight: 700; font-size: 1.08rem; line-height: 1.35; } .phr .tr-t { color: var(--ink2); } .phr .n-t { color: var(--muted); font-size: .86rem; margin-top: 3px; }
+.en-t { color: var(--muted); font-size: .88rem; line-height: 1.35; margin-top: 1px; }
+.en-b { display: inline-block; font-size: .6rem; font-weight: 800; letter-spacing: .05em; line-height: 1; padding: 2px 4px; border-radius: 5px; border: 1px solid var(--line); color: var(--muted); vertical-align: 1px; }
 .star { width: 34px; height: 34px; display: grid; place-items: center; font-size: 1.2rem; color: var(--line); flex: none; } .star.on { color: var(--gold); }
 .abk { display: grid; grid-template-columns: minmax(64px, auto) 1fr; gap: 4px 14px; padding: 12px 14px; border-radius: 14px; background: var(--surface); border: 1px solid var(--line); align-items: baseline; }
 .abk .a { font-weight: 800; font-size: 1.1rem; }
@@ -227,7 +229,7 @@ textarea.inp { min-height: 130px; resize: vertical; font-weight: 500; line-heigh
 .topic .emo { font-size: 2.1rem; line-height: 1; }
 .wgrid { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(136px, 1fr)); }
 .word { text-align: center; padding: 14px 8px 12px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); border-bottom: 4px solid var(--line); display: flex; flex-direction: column; gap: 2px; align-items: center; cursor: pointer; }
-.word .emo { font-size: 2.6rem; line-height: 1.15; } .word .w { font-weight: 800; } .word .tr-t { font-size: .84rem; color: var(--muted); } .word .x { font-size: .74rem; color: var(--muted); }
+.word .emo { font-size: 2.6rem; line-height: 1.15; } .word .w { font-weight: 800; } .word .tr-t { font-size: .84rem; color: var(--muted); } .word .x { font-size: .74rem; color: var(--muted); } .word .en-t { font-size: .78rem; }
 .word.der { border-bottom-color: var(--der); } .word.die { border-bottom-color: var(--die); } .word.das { border-bottom-color: var(--das); }
 .art-der { color: var(--der); } .art-die { color: var(--die); } .art-das { color: var(--das); }
 .games { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }

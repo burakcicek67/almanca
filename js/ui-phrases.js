@@ -15,14 +15,14 @@
       DE.save(); star.classList.toggle("on", !!S.favs[it.de]);
     } });
     return el("div", { class: "phr" }, u.sayBtn(it.de),
-      el("div", { class: "grow" }, el("div", { class: "de-t", text: it.de }), el("div", { class: "tr-t", text: it.tr }),
+      el("div", { class: "grow" }, el("div", { class: "de-t", text: it.de }), el("div", { class: "tr-t", text: it.tr }), u.en(it.en),
         it.n ? el("div", { class: "n-t", text: it.n }) : null,
         it.r && REG[it.r] ? el("div", { style: "margin-top:6px" }, el("span", { class: "chip " + it.r, text: REG[it.r] })) : null),
       star);
   }
   function abkEl(it) {
     return el("div", { class: "abk" }, el("div", { class: "a", text: it.a }),
-      el("div", null, el("div", { html: u.fmt("[[" + it.full + "]]") + " — " + u.esc(it.tr) }),
+      el("div", null, el("div", { html: u.fmt("[[" + it.full + "]]") + " — " + u.esc(it.tr) }), u.en(it.en),
         it.ex ? el("div", { class: "small", style: "margin-top:4px", html: u.fmt("[[" + it.ex + "]]") }) : null,
         it.exTr ? el("div", { class: "small muted", text: it.exTr }) : null,
         it.n ? el("div", { class: "small muted", style: "margin-top:2px", text: "ℹ️ " + it.n }) : null));
@@ -30,15 +30,16 @@
 
   function viewList(root) {
     root.appendChild(u.head("Kalıp Cümleler", "Anadili Almanca olanların gerçekten kullandığı cümleler, tepkiler ve kısaltmalar — ilk günden lazım olanlar."));
-    var search = el("input", { class: "search", type: "search", placeholder: "Ara: Almanca ya da Türkçe (ör. fatura, Termin, teşekkür)…" });
+    var search = el("input", { class: "search", type: "search", placeholder: "Ara: Almanca, Türkçe ya da İngilizce (ör. fatura, Termin, thanks)…" });
     var results = el("div", { class: "stack gap-s hide", style: "margin-top:14px" }), cats = el("div");
     root.appendChild(search); root.appendChild(results); root.appendChild(cats);
+    function en(it, q) { return !!it.en && S.settings.en !== false && u.norm(it.en).indexOf(q) >= 0; }
     search.addEventListener("input", function () {
       var q = u.norm(search.value);
       if (q.length < 2) { results.classList.add("hide"); cats.classList.remove("hide"); return; }
       results.innerHTML = ""; var n = 0;
-      DE.phrases.forEach(function (c) { (c.items || []).forEach(function (it) { if (n < 40 && (u.norm(it.de).indexOf(q) >= 0 || u.norm(it.tr).indexOf(q) >= 0)) { results.appendChild(phraseEl(it)); n++; } }); });
-      DE.abbr.forEach(function (c) { (c.items || []).forEach(function (it) { if (n < 50 && (u.norm(it.a).indexOf(q) >= 0 || u.norm(it.full).indexOf(q) >= 0 || u.norm(it.tr).indexOf(q) >= 0)) { results.appendChild(abkEl(it)); n++; } }); });
+      DE.phrases.forEach(function (c) { (c.items || []).forEach(function (it) { if (n < 40 && (u.norm(it.de).indexOf(q) >= 0 || u.norm(it.tr).indexOf(q) >= 0 || en(it, q))) { results.appendChild(phraseEl(it)); n++; } }); });
+      DE.abbr.forEach(function (c) { (c.items || []).forEach(function (it) { if (n < 50 && (u.norm(it.a).indexOf(q) >= 0 || u.norm(it.full).indexOf(q) >= 0 || u.norm(it.tr).indexOf(q) >= 0 || en(it, q))) { results.appendChild(abkEl(it)); n++; } }); });
       if (!n) results.appendChild(el("div", { class: "empty", text: "Sonuç bulunamadı." }));
       results.classList.remove("hide"); cats.classList.add("hide");
     });

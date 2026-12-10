@@ -5,9 +5,10 @@
   var DAY = 86400000, GAP = [0, 0, 1, 3, 7, 14];   /* kutu -> kaç gün sonra tekrar */
 
   function topic(id) { return DE.vocab.filter(function (t) { return t.id === id; })[0]; }
+  /* Kelime satırı: [emoji, artikel, kelime, çoğul/ek bilgi, Türkçe, örnek cümle, örneğin Türkçesi, İngilizce karşılık] */
   function words(t) {
     return (t.words || []).filter(function (a) { return a && a.length >= 5; }).map(function (a) {
-      return { emoji: a[0], art: a[1] || "", w: a[2], extra: a[3] || "", tr: a[4], ex: a[5] || "", exTr: a[6] || "", kind: t.kind || "noun", key: t.id + ":" + a[2] };
+      return { emoji: a[0], art: a[1] || "", w: a[2], extra: a[3] || "", tr: a[4], ex: a[5] || "", exTr: a[6] || "", en: a[7] || "", kind: t.kind || "noun", key: t.id + ":" + a[2] };
     });
   }
   function allWords(nounOnly) { var o = []; DE.vocab.forEach(function (t) { if (!nounOnly || (t.kind || "noun") === "noun") o = o.concat(words(t)); }); return o; }
@@ -75,10 +76,10 @@
       grid.appendChild(el("button", { type: "button", class: "word " + w.art, onclick: function () {
         TTS.speak(full(w)); peek.innerHTML = ""; peek.classList.remove("hide");
         peek.appendChild(el("div", { class: "row" }, el("span", { style: "font-size:2.4rem", text: w.emoji }),
-          el("div", { class: "grow" }, el("b", { html: wordHtml(w) }), el("span", { class: "muted", text: "  —  " + w.tr }), x ? el("div", { class: "small muted", text: x }) : null), u.sayBtn(full(w), "small")));
+          el("div", { class: "grow" }, el("b", { html: wordHtml(w) }), el("span", { class: "muted", text: "  —  " + w.tr }), u.en(w.en), x ? el("div", { class: "small muted", text: x }) : null), u.sayBtn(full(w), "small")));
         if (w.ex) peek.appendChild(el("div", { class: "ex", style: "margin-top:10px" }, u.sayBtn(w.ex, "small"), el("div", { class: "grow" }, el("div", { class: "de-t", text: w.ex }), el("div", { class: "tr-t", text: w.exTr }))));
         if (peek.getBoundingClientRect().top < 60) peek.scrollIntoView({ block: "center", behavior: "smooth" });
-      } }, el("span", { class: "emo", text: w.emoji }), el("span", { class: "w", html: wordHtml(w) }), el("span", { class: "tr-t", text: w.tr }), x ? el("span", { class: "x", text: x }) : null));
+      } }, el("span", { class: "emo", text: w.emoji }), el("span", { class: "w", html: wordHtml(w) }), el("span", { class: "tr-t", text: w.tr }), u.en(w.en, "span"), x ? el("span", { class: "x", text: x }) : null));
     });
     root.appendChild(peek); root.appendChild(grid);
   }
@@ -139,7 +140,7 @@
       var card = el("div", { class: "flash", onclick: function () { if (card.classList.toggle("flip")) { TTS.speak(full(w)); btns.classList.remove("hide"); hint.classList.add("hide"); } } },
         el("div", { class: "flash-in" },
           el("div", { class: "flash-f" }, el("div", { class: "emo", text: w.emoji }), el("div", { class: "w", text: w.tr }), el("div", { class: "small muted", text: "Almancası ne? Çevirmek için dokun" })),
-          el("div", { class: "flash-f back", style: w.art ? "border-bottom-color:var(--" + w.art + ")" : "" }, el("div", { style: "font-size:3rem;line-height:1", text: w.emoji }), el("div", { class: "w", html: wordHtml(w) }),
+          el("div", { class: "flash-f back", style: w.art ? "border-bottom-color:var(--" + w.art + ")" : "" }, el("div", { style: "font-size:3rem;line-height:1", text: w.emoji }), el("div", { class: "w", html: wordHtml(w) }), u.en(w.en),
             x ? el("div", { class: "small muted", text: x }) : null, w.ex ? el("div", { style: "font-weight:600", text: w.ex }) : null, w.exTr ? el("div", { class: "small muted", text: w.exTr }) : null)));
       var hint = el("div", { class: "center small muted", text: "Önce kendin söylemeyi dene, sonra kartı çevir." });
       var btns = el("div", { class: "row hide" },
@@ -160,7 +161,7 @@
       if (i >= total) { top.set(total); DE.prog.addXP(ok + (bestCombo >= 5 ? 5 : 0)); if (ok === total) u.celebrate(); gameEnd(stage, ok >= total * .8 ? "🎯" : "🎨", ok + " / " + total, "doğru · en uzun seri: " + bestCombo, back, again); return; }
       var w = deck[i]; top.set(i);
       var word = el("div", { class: "w", text: w.w });
-      var card = el("div", { class: "flash-f", style: "position:relative;min-height:250px" }, el("div", { class: "emo", text: w.emoji }), word, el("div", { class: "muted", text: w.tr }));
+      var card = el("div", { class: "flash-f", style: "position:relative;min-height:250px" }, el("div", { class: "emo", text: w.emoji }), word, el("div", { class: "muted", text: w.tr }), u.en(w.en));
       var cb = el("div", { class: "combo center", text: combo >= 2 ? "🔥 " + combo + " seri!" : "" });
       var btns = el("div", { class: "art-btns" });
       ["der", "die", "das"].forEach(function (a) {

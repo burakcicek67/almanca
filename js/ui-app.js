@@ -137,6 +137,8 @@
     card.appendChild(field("Almanca ses", el("div", { class: "row" }, el("div", { class: "grow" }, sel), u.sayBtn("Hallo! Schön, dass du Deutsch lernst.")),
       "Kayıtlı ses, gerçek bir Alman konuşmacının kayıtlarından üretilmiş, sakin ve anlaşılır bir erkek sestir; her cihazda aynı duyulur. Bir cümleyi ilk dinleyişte internet gerekir, sonrasında çevrimdışı da çalar. (Ses: Piper „pavoque“, PAVOQUE derlemi · DFKI, CC BY-NC-SA 4.0)"));
     card.appendChild(field("Konuşma alıştırmaları", el("div", { class: "note " + (DE.Speech.ok ? "tip" : "warn"), text: DE.Speech.ok ? "Mikrofonla telaffuz kontrolü bu tarayıcıda çalışıyor. İlk kullanımda mikrofon izni istenir." : "Bu tarayıcı konuşma tanımayı desteklemiyor. Chrome veya Edge kullanırsan telaffuzun otomatik değerlendirilir; şimdilik kendin değerlendirebilirsin." })));
+    card.appendChild(field("İngilizce karşılıklar", seg([[true, "Açık"], [false, "Kapalı"]], st.en !== false, function (v) { st.en = v; DE.save(); }),
+      "Kelimelerin ve kalıp cümlelerin altında, Türkçesinin yanında İngilizce karşılığı da gösterilir. Almanca ile İngilizce akraba diller olduğu için (Haus – house, Wasser – water) ezberi kolaylaştırır."));
     card.appendChild(field("Ses efektleri", seg([[true, "Açık"], [false, "Kapalı"]], !!st.sfx, function (v) { st.sfx = v; DE.save(); })));
     root.appendChild(card);
 
