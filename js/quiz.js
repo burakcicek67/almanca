@@ -25,7 +25,7 @@
     var main = u.sayBtn(text, "big"), slow = u.sayBtn(text, "", { rate: 0.6 });
     slow.title = "Yavaş dinle";
     if (auto) setTimeout(function () { if (document.body.contains(main)) main.click(); }, 350);
-    return el("div", { class: "audio-box" }, el("div", { class: "row" }, main, slow), el("div", { class: "small muted", text: "🔊 normal   ·   🐢 yavaş" }));
+    return el("div", { class: "audio-box" }, el("div", { class: "row" }, main, slow), el("div", { class: "small muted", text: "Büyük düğme normal, küçük düğme yavaş okur" }));
   }
 
   /* Diyalog oynatıcı (derslerde ve dinleme sorularında) */
@@ -44,7 +44,7 @@
     function play(rate) { TTS.seq(lines, function (i) { rows.forEach(function (r, j) { r.classList.toggle("playing", j === i); }); }, rate); }
     var ctl = el("div", { class: "row wrap" },
       el("button", { type: "button", class: "btn small gold", html: u.icon("play") + "Diyaloğu dinle", onclick: function () { play(); } }),
-      el("button", { type: "button", class: "btn small ghost", text: "🐢 Yavaş", onclick: function () { play(0.65); } }));
+      el("button", { type: "button", class: "btn small ghost", text: "Yavaş dinle", onclick: function () { play(0.65); } }));
     if (o.hidden) {
       body.classList.add("hide");
       ctl.appendChild(el("button", { type: "button", class: "btn small ghost", text: "Metni göster", onclick: function () { this.textContent = body.classList.toggle("hide") ? "Metni göster" : "Metni gizle"; } }));
@@ -79,7 +79,7 @@
   };
 
   make.tf = function (q, ctx) {
-    return make.mc({ q: q.q, hint: "Doğru mu, yanlış mı?", o: ["✓  Doğru", "✗  Yanlış"], a: q.a ? 0 : 1, keep: true, two: true }, ctx);
+    return make.mc({ q: q.q, hint: "Doğru mu, yanlış mı?", o: ["Doğru", "Yanlış"], a: q.a ? 0 : 1, keep: true, two: true }, ctx);
   };
   make.dlg = function (q, ctx) {
     return make.mc({ pre: function () { return dialogEl(q.lines, { hidden: true }); }, hint: "Diyaloğu dinle ve soruyu cevapla", q: q.q, o: q.o, a: q.a }, ctx);
@@ -143,7 +143,7 @@
     return { el: box, ready: function () { return picked.length === words.length; },
       check: function () { var s = built(); return u.same(s, q.a) || (q.alt || []).some(function (a) { return u.same(s, a); }); },
       given: built, correct: function () { return q.a; },
-      reveal: function (ok) { locked = true; ans.style.borderColor = ok ? "var(--green)" : "var(--red)"; } };
+      reveal: function (ok) { locked = true; ans.classList.add(ok ? "ok" : "bad"); } };
   };
 
   make.match = function (q, ctx) {
@@ -207,10 +207,10 @@
       var line = el("div");
       q.de.split(/\s+/).forEach(function (w) { line.appendChild(el("span", { class: hw.indexOf(u.norm(w)) >= 0 ? "w-ok" : "w-no", text: w + " " })); });
       heard.appendChild(line);
-      status.textContent = s >= 0.85 ? "Harika telaffuz! 🎉 (%" + Math.round(s * 100) + ")" : s >= 0.6 ? "İyi, anlaşılıyor 👍 (%" + Math.round(s * 100) + ") — istersen tekrar dene" : "Tam anlaşılmadı (%" + Math.round(s * 100) + "). Dinleyip tekrar dene 🔁";
+      status.textContent = s >= 0.85 ? "Harika telaffuz! (%" + Math.round(s * 100) + ")" : s >= 0.6 ? "İyi, anlaşılıyor (%" + Math.round(s * 100) + "). İstersen tekrar dene." : "Tam anlaşılmadı (%" + Math.round(s * 100) + "). Dinleyip tekrar dene.";
       ctx.changed();
     }, status);
-    var skip = el("button", { type: "button", class: "btn small ghost", text: "Mikrofonsuz: sesli tekrar ettim ✓", onclick: function () { self = true; this.disabled = true; ctx.changed(); } });
+    var skip = el("button", { type: "button", class: "btn small ghost", text: "Mikrofonsuz, sesli tekrar ettim", onclick: function () { self = true; this.disabled = true; ctx.changed(); } });
     var box = el("div", { class: "q" }, el("div", { class: "q-hint", text: "Dinle ve yüksek sesle tekrar et" }),
       el("div", { class: "ex" }, u.sayBtn(q.de), el("div", { class: "grow" }, el("div", { class: "q-text", text: q.de }), el("div", { class: "tr-t", text: q.tr }))),
       el("div", { class: "audio-box" }, Speech.ok ? mic : null, status, heard, skip));
@@ -228,7 +228,7 @@
       var heard = el("div", { class: "heard hide" });
       var mic = micBtn(function (alts) { spoken += (spoken ? " " : "") + alts[0]; heard.classList.remove("hide"); heard.textContent = "„" + spoken + "“"; status.textContent = "Devam etmek için tekrar dokunabilirsin."; said = true; ctx.changed(); }, status);
       box.appendChild(el("div", { class: "audio-box" }, Speech.ok ? mic : null, status, heard,
-        el("button", { type: "button", class: "btn small ghost", text: "Yüksek sesle söyledim ✓", onclick: function () { said = true; this.disabled = true; ctx.changed(); } })));
+        el("button", { type: "button", class: "btn small ghost", text: "Yüksek sesle söyledim", onclick: function () { said = true; this.disabled = true; ctx.changed(); } })));
     } else {
       inp = textInput(true); inp.placeholder = "Almanca yaz…";
       var cnt = el("span", { class: "small muted", text: "0 kelime" });
@@ -288,13 +288,13 @@
     });
     deficit = Math.max(0, deficit);
     var lis = autoListening(lessons, 3 + Math.ceil(deficit / 2), 2 + Math.floor(deficit / 2)), out = [], k = 0;
-    parts.forEach(function (p) { if (!p.qs.length) return; k++; p.qs.forEach(function (q) { q.sec = "Bölüm " + k + " · " + p.name; out.push(q); }); });
-    if (lis.length) { k++; lis.forEach(function (q) { q.sec = "Bölüm " + k + " · Dinleme"; out.push(q); }); }
+    parts.forEach(function (p) { if (!p.qs.length) return; k++; p.qs.forEach(function (q) { q.sec = "Bölüm " + k + ": " + p.name; out.push(q); }); });
+    if (lis.length) { k++; lis.forEach(function (q) { q.sec = "Bölüm " + k + ": Dinleme"; out.push(q); }); }
     return out;
   }
 
   /* ---------- çalıştırıcı ---------- */
-  var PRAISE = ["Doğru! ✓", "Richtig! ✓", "Super! ✓", "Genau! ✓", "Sehr gut! ✓", "Perfekt! ✓"];
+  var PRAISE = ["Doğru!", "Richtig!", "Super!", "Genau!", "Sehr gut!", "Perfekt!"];
   function mmss(s) { s = Math.floor(s); return Math.floor(s / 60) + ":" + ("0" + s % 60).slice(-2); }
   var stopPrev = null;
 
@@ -302,11 +302,12 @@
   function run(root, qs, opt) {
     opt = opt || {};
     var exam = opt.mode === "exam", i = 0, res = [], t0 = Date.now(), R, btn, state, iv = null, finished = false;
-    var fillBar = el("i"), counter = el("span", { class: "small muted" }), timer = exam ? el("span", { class: "chip", text: "0:00" }) : null;
+    var dog = DE.dog({ p: 0, goal: "brezel", label: "İlerleme" }), run1 = 0, counter = el("span", { class: "cnt" }), timer = exam ? el("span", { class: "chip", text: "0:00" }) : null;
     var sec = el("div", { class: "qz-sec" }), stage = el("div"), foot = el("div", { class: "qz-foot" });
     var wrap = el("div", { class: "qz" },
-      el("div", { class: "qz-top" }, el("button", { type: "button", class: "icon-btn", title: "Çık", text: "✕", onclick: quit }), el("div", { class: "bar" }, fillBar), counter, timer),
+      el("div", { class: "qz-top" }, el("button", { type: "button", class: "icon-btn", title: "Çık", "aria-label": "Çık", html: u.icon("close"), onclick: quit }), dog, counter, timer),
       sec, stage, foot);
+    dog.classList.add("main"); dog.addEventListener("click", function () { dog.bark(); u.woof(); });
     root.innerHTML = ""; root.appendChild(wrap);
     if (!qs.length) { stage.appendChild(el("div", { class: "empty", text: "Bu bölüm için henüz soru yok." })); return; }
     if (exam) iv = setInterval(function () { timer.textContent = mmss((Date.now() - t0) / 1000); }, 1000);
@@ -327,9 +328,10 @@
     }
     function show() {
       var q = qs[i]; TTS.stop(); Speech.stop();
-      fillBar.style.width = i / qs.length * 100 + "%"; counter.textContent = i + 1 + " / " + qs.length; sec.textContent = q.sec || "";
+      dog.set(i / qs.length); dog.mood(""); counter.textContent = i + 1 + " / " + qs.length; sec.textContent = q.sec || "";
       stage.innerHTML = ""; foot.innerHTML = ""; foot.classList.remove("static"); state = "answer";
-      btn = el("button", { type: "button", class: "btn block", text: exam ? (i === qs.length - 1 ? "Sınavı bitir" : "Sonraki →") : "Kontrol et", onclick: submit });
+      stage.classList.remove("stage-in"); if (i) { void stage.offsetWidth; stage.classList.add("stage-in"); }
+      btn = el("button", { type: "button", class: "btn block", text: exam ? (i === qs.length - 1 ? "Sınavı bitir" : "Sonraki") : "Kontrol et", onclick: submit });
       R = make[q.t](q, ctx); stage.appendChild(R.el); foot.appendChild(btn); ctx.changed();
       if (R.focus && window.matchMedia && matchMedia("(min-width: 900px)").matches) R.focus();
       window.scrollTo(0, 0);
@@ -344,18 +346,21 @@
       state = "fb"; if (R.reveal) R.reveal(ok);
       var free = q.t === "free"; u.sfx(ok);
       if (ok) DE.prog.addXP(free ? 3 : 2, true);
-      var title = el("b", { class: "t", text: free ? "Güzel! Örnek cevapla karşılaştır 👇" : ok ? PRAISE[Math.floor(Math.random() * PRAISE.length)] : "Yanlış ✗" });
+      /* Herr Lang tepki verir: doğruda uzar ve zıplar, yanlışta başını eğer, seride konuşur */
+      if (ok) { if (!free) run1++; dog.set((i + 1) / qs.length); dog.mood("happy", 1500); if (run1 && run1 % 3 === 0) dog.say(run1 + " doğru üst üste!"); }
+      else { run1 = 0; dog.mood("sad"); }
+      var title = el("b", { class: "t", text: free ? "Güzel! Örnek cevapla karşılaştır" : ok ? PRAISE[Math.floor(Math.random() * PRAISE.length)] : "Bu olmadı" });
       var fb = el("div", { class: "fb " + (ok ? "ok" : "bad") }, title);
       if (!ok && res[i].correct) fb.appendChild(el("div", { html: "Doğru cevap: <b>" + u.esc(res[i].correct) + "</b>" }));
       if ((q.t === "listen" || q.t === "speak") && q.tr) fb.appendChild(el("div", { class: "small", text: (ok && q.t === "listen" ? "„" + q.de + "“ = " : "Anlamı: ") + q.tr }));
       if (q.e) fb.appendChild(el("div", { class: "small", html: u.fmt(q.e) }));
       if (R.after) fb.appendChild(R.after());
       if (!ok && R.canOverride) fb.appendChild(el("button", { type: "button", class: "btn small ghost", text: "Benim cevabım da doğruydu", onclick: function () {
-        res[i].ok = true; fb.className = "fb ok"; title.textContent = "Doğru sayıldı ✓"; this.remove(); DE.prog.addXP(2, true);
+        res[i].ok = true; fb.className = "fb ok"; title.textContent = "Doğru sayıldı"; dog.set((i + 1) / qs.length); dog.mood("happy", 1500); this.remove(); DE.prog.addXP(2, true);
       } }));
       foot.insertBefore(fb, btn); foot.classList.add("static");
       setTimeout(function () { if (foot.scrollIntoView) foot.scrollIntoView({ block: "nearest", behavior: "smooth" }); }, 30);
-      btn.textContent = i === qs.length - 1 ? "Bitir" : "Devam →"; btn.disabled = false;
+      btn.textContent = i === qs.length - 1 ? "Bitir" : "Devam"; btn.disabled = false;
       if (q.sayAfter) TTS.speak(q.sayAfter);
     }
     function next() { i++; if (i >= qs.length) finish(); else show(); }
@@ -368,12 +373,13 @@
       if (exam) DE.prog.addXP(okN + (pass ? 20 : 0), true);
       var extra = opt.onDone ? opt.onDone(result) : null;
       if (pct >= 90) u.celebrate();
-      fillBar.style.width = "100%"; counter.textContent = ""; sec.textContent = ""; stage.innerHTML = ""; foot.innerHTML = ""; foot.classList.add("static");
-      var card = el("div", { class: "card result" },
-        el("div", { class: "emoji", text: pct >= 90 ? "🏆" : pct >= 70 ? "🎉" : pct >= 50 ? "💪" : "📚" }),
-        el("div", { class: "score", text: "%" + pct }),
-        el("div", { class: "muted", text: okN + " / " + scored.length + " doğru" + (exam ? "  ·  süre " + mmss(result.secs) : "") }),
-        exam ? el("span", { class: "chip", style: "color:#fff;border-color:transparent;background:" + (pass ? "var(--green)" : "var(--red)"), text: pass ? "GEÇTİN — Bestanden!" : "Geçme notu %" + (opt.pass || 70) + " — tekrar dene" }) : null,
+      wrap.firstChild.remove(); counter.textContent = ""; sec.textContent = ""; stage.innerHTML = ""; foot.innerHTML = ""; foot.classList.add("static");
+      var rd = DE.dog({ p: 0, goal: "brezel", label: "Sonuç: %" + pct }); rd.classList.add("main"); rd.addEventListener("click", function () { rd.bark(); rd.stretch(); u.woof(); });
+      setTimeout(function () { rd.set(pct / 100); rd.mood(pass ? "happy" : "sad"); rd.say(pct >= 90 ? "Wau! Wau!" : pass ? "Wuff!" : "Hmm…", 3200); }, 450);
+      var card = el("div", { class: "result" }, rd,
+        el("div", { class: "score", style: "margin-top:16px", text: "%" + pct }),
+        el("div", { class: "muted", text: okN + " / " + scored.length + " doğru" + (exam ? ", süre " + mmss(result.secs) : "") }),
+        exam ? el("div", { class: "verdict " + (pass ? "ok" : "bad"), text: pass ? "Bestanden! Sınavı geçtin." : "Geçme notu %" + (opt.pass || 70) + ". Bir daha dene." }) : null,
         el("p", { text: pct >= 90 ? "Ausgezeichnet! Mükemmel iş çıkardın." : pct >= 70 ? "Gut gemacht! Konu oturmuş görünüyor." : pct >= 50 ? "Fena değil. Yanlışlarına göz atıp tekrar dene." : "Bu konu biraz daha tekrar istiyor. Aller Anfang ist schwer!" }));
       stage.appendChild(card);
       if (exam) {
@@ -381,12 +387,12 @@
         res.forEach(function (r) { var s = r.q.sec || "Genel"; if (!secs[s]) { secs[s] = [0, 0]; names.push(s); } secs[s][1]++; if (r.ok) secs[s][0]++; else if (r.q.lid) weak[r.q.lid] = (weak[r.q.lid] || 0) + 1; });
         var tb = el("table", { class: "sec-tbl" });
         names.forEach(function (s) { tb.appendChild(el("tr", null, el("td", { text: s }), el("td", { text: secs[s][0] + " / " + secs[s][1] }))); });
-        stage.appendChild(el("div", { class: "card flat", style: "margin-top:12px" }, el("h3", { text: "Bölüm bölüm sonuç" }), tb));
+        stage.appendChild(el("div", { class: "card", style: "margin-top:12px" }, el("h3", { text: "Bölüm bölüm sonuç" }), tb));
         var wk = Object.keys(weak).sort(function (a, b) { return weak[b] - weak[a]; }).slice(0, 4);
         if (wk.length) {
           var wl = el("div", { class: "stack gap-s" });
-          wk.forEach(function (id) { var l = DE.lessons[id]; if (l) wl.appendChild(el("a", { class: "lesson-row", href: "#/ders/" + id }, el("span", { class: "num", text: weak[id] }), el("span", { class: "grow", text: l.title }), el("span", { class: "muted small", text: "tekrar et →" }))); });
-          stage.appendChild(el("div", { class: "card flat", style: "margin-top:12px" }, el("h3", { text: "Tekrar etmen gereken konular" }), el("p", { class: "small muted", text: "Soldaki sayı: o konudan yaptığın yanlış sayısı." }), wl));
+          wk.forEach(function (id) { var l = DE.lessons[id]; if (l) wl.appendChild(el("a", { class: "lesson-row", href: "#/ders/" + id }, el("span", { class: "num", text: weak[id] }), el("span", { class: "grow", text: l.title }), el("span", { class: "muted small", text: "tekrar et" }))); });
+          stage.appendChild(el("div", { class: "card", style: "margin-top:12px" }, el("h3", { text: "Tekrar etmen gereken konular" }), el("p", { class: "small muted", text: "Soldaki sayı: o konudan yaptığın yanlış sayısı." }), wl));
         }
       }
       var wrong = res.filter(function (r) { return !r.ok && r.q.t !== "free"; });
@@ -395,7 +401,7 @@
         if (exam || wrong.length <= 4) det.setAttribute("open", "");
         var lst = el("div", { class: "stack gap-s" });
         wrong.forEach(function (r) {
-          var q = r.q, qt = q.q || q.tr || (q.audio ? "🔊 " + q.audio : "") || (q.de ? "🔊 " + q.de : "") || (q.t === "match" ? "Eşleştirme" : "");
+          var q = r.q, qt = q.q || q.tr || (q.audio ? q.audio : "") || (q.de ? q.de : "") || (q.t === "match" ? "Eşleştirme" : "");
           lst.appendChild(el("div", { class: "rev bad" }, el("div", { html: u.fmtQ(qt) }),
             r.given ? el("div", { class: "small muted", text: "Senin cevabın: " + r.given }) : el("div", { class: "small muted", text: "Boş bırakıldı" }),
             el("div", { class: "small", html: "Doğru cevap: <b>" + u.esc(r.correct) + "</b>" }), q.e ? el("div", { class: "small muted", html: u.fmt(q.e) }) : null));

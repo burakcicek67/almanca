@@ -33,20 +33,19 @@
 
   /* ---------- liste ---------- */
   function viewList(root) {
-    root.appendChild(u.head("Kelimeler", "Her kelime bir resimle. Kartları çevir, oyun oyna; uygulama unutmak üzere olduklarını sana tekrar sorar."));
-    var d = due().length, all = allWords();
-    root.appendChild(el("div", { class: "grid wide" },
-      el("a", { class: "card tap tile", href: d ? "#/oyun/tekrar/all" : "#/kelimeler" }, el("span", { class: "emo", text: "🔁" }),
-        el("span", { class: "grow" }, el("b", { text: d ? "Bugünkü tekrar: " + d + " kelime" : "Tekrar edilecek kelime yok" }), el("div", { class: "small muted", text: d ? "Unutmadan pekiştir →" : "Yeni bir konu seç ve öğrenmeye başla." }))),
-      el("a", { class: "card tap tile", href: "#/oyun/artikel/all" }, el("span", { class: "emo", text: "🎨" }),
-        el("span", { class: "grow" }, el("b", { text: "der · die · das hız oyunu" }), el("div", { class: "small muted", text: "Tüm konulardan karışık →" })))));
-    root.appendChild(el("div", { class: "sect-title" }, el("h2", { text: "Konular" }), el("span", { class: "small muted", text: learned(all) + " / " + all.length + " kelime öğrenildi" })));
+    var d = due().length, all = allWords(), kn = learned(all);
+    root.appendChild(u.head("Kelimeler", "Her kelime bir resimle. Şimdiye kadar " + all.length + " kelimenin " + kn + " tanesini öğrendin.", null, null, { p: all.length ? kn / all.length : 0, goal: "📚", label: kn + " / " + all.length + " kelime" }));
+    root.appendChild(el("div", { class: "grid wide fit" },
+      d ? el("a", { class: "tile", href: "#/oyun/tekrar/all" }, el("span", { class: "emo", html: u.icon("again") }), el("span", { class: "grow" }, el("b", { text: d + " kelimeyi tekrar et" }), el("span", { class: "small muted", text: "Tam unutmak üzereyken sormanın zamanı" })))
+        : el("div", { class: "tile" }, el("span", { class: "emo", html: u.icon("check") }), el("span", { class: "grow" }, el("b", { text: "Tekrar edilecek kelime yok" }), el("span", { class: "small muted", text: "Aşağıdan yeni bir konu seç." }))),
+      el("a", { class: "tile", href: "#/oyun/artikel/all" }, el("span", { class: "emo", html: u.icon("star") }),
+        el("span", { class: "grow" }, el("b", { text: "der, die, das hız oyunu" }), el("span", { class: "small muted", text: "Tüm konulardan karışık" })))));
+    root.appendChild(el("div", { class: "sect-title" }, el("h2", { text: "Konular" }), el("span", { class: "muted", text: "Öğrendikçe kutular dolar" })));
     var grid = el("div", { class: "grid" });
     DE.vocab.forEach(function (t) {
       var ws = words(t), n = learned(ws), lv = DE.prog.levelOf(t.level);
-      grid.appendChild(el("a", { class: "card tap topic", href: "#/kelime/" + t.id }, el("span", { class: "emo", text: t.icon }), el("b", { text: t.title }),
-        el("div", { class: "row", style: "width:100%" }, el("span", { class: "chip lvl", style: "background:" + lv.color, text: t.level || "A1" }), el("span", { class: "small muted", text: n + " / " + ws.length })),
-        el("div", { class: "bar", style: "width:100%" }, el("i", { style: "width:" + (ws.length ? n / ws.length * 100 : 0) + "%" }))));
+      grid.appendChild(el("a", { class: "topic", href: "#/kelime/" + t.id, style: "--fill:" + (ws.length ? Math.round(n / ws.length * 100) : 0) + "%" }, el("span", { class: "emo", text: t.icon }), u.lvl(lv),
+        el("b", { text: t.title }), el("span", { class: "small", text: n + " / " + ws.length + " kelime" })));
     });
     if (!DE.vocab.length) grid.appendChild(el("div", { class: "empty", text: "İçerik yüklenemedi." }));
     root.appendChild(grid);
@@ -54,31 +53,30 @@
 
   /* ---------- konu ---------- */
   var GAMES = [
-    ["kartlar", "🃏", "Kartlar", "Çevir ve öğren"], ["resim", "🖼️", "Resim Testi", "Resme bak, kelimeyi seç"], ["artikel", "🎨", "der · die · das", "Artikel hız oyunu"],
-    ["hafiza", "🧠", "Hafıza", "Eşleri bul"], ["dinle", "🎧", "Dinle ve Seç", "Duyduğun resmi bul"], ["yaz", "⌨️", "Yaz", "Kelimeyi klavyeyle yaz"]
+    ["kartlar", "🃏", "Kartlar", "Çevir ve öğren"], ["resim", "🖼️", "Resim testi", "Resme bak, kelimeyi seç"], ["artikel", "🎨", "der, die, das", "Artikel hız oyunu"],
+    ["hafiza", "🧠", "Hafıza", "Eşleri bul"], ["dinle", "🎧", "Dinle ve seç", "Duyduğun resmi bul"], ["yaz", "⌨️", "Yaz", "Kelimeyi klavyeyle yaz"]
   ];
   function viewTopic(root, id) {
     var t = topic(id);
     if (!t) { root.appendChild(u.head("Bulunamadı", "", "/kelimeler", "Kelimeler")); return; }
     var ws = words(t), noun = (t.kind || "noun") === "noun";
-    root.appendChild(u.head(t.icon + "  " + t.title, ws.length + " kelime · " + learned(ws) + " öğrenildi", "/kelimeler", "Kelimeler"));
+    root.appendChild(u.head(t.title, ws.length + " kelimenin " + learned(ws) + " tanesi öğrenildi.", "/kelimeler", "Kelimeler", { p: learned(ws) / ws.length, goal: t.icon, compact: true, label: learned(ws) + " / " + ws.length + " kelime" }));
     var games = el("div", { class: "games" });
     GAMES.forEach(function (g) {
       if (g[0] === "artikel" && !noun) return;
-      games.appendChild(el("a", { class: "game", href: "#/oyun/" + g[0] + "/" + id }, el("span", { class: "e", text: g[1] }), el("span", { text: g[2] }), el("small", { text: g[3] })));
+      games.appendChild(el("a", { class: "tile", href: "#/oyun/" + g[0] + "/" + id }, el("span", { class: "emo", text: g[1] }), el("span", { class: "grow" }, el("b", { text: g[2] }), el("span", { class: "small muted", text: g[3] }))));
     });
     root.appendChild(games);
     root.appendChild(el("div", { class: "sect-title" }, el("h2", { text: "Tüm kelimeler" }),
-      noun ? el("span", { class: "small", html: '<b class="art-der">der</b> · <b class="art-die">die</b> · <b class="art-das">das</b>' }) : el("span", { class: "small muted", text: "dokun → dinle" })));
-    var peek = el("div", { class: "card flat hide", style: "margin-bottom:12px" }), grid = el("div", { class: "wgrid" });
+      noun ? el("span", { class: "small", html: '<b class="art-der">der</b> &nbsp;<b class="art-die">die</b> &nbsp;<b class="art-das">das</b>' }) : el("span", { class: "muted", text: "Dokun ve dinle" })));
+    var peek = el("div", { class: "card peek hide" }), grid = el("div", { class: "wgrid" });
     ws.forEach(function (w) {
       var x = extraLabel(w);
       grid.appendChild(el("button", { type: "button", class: "word " + w.art, onclick: function () {
         TTS.speak(full(w)); peek.innerHTML = ""; peek.classList.remove("hide");
         peek.appendChild(el("div", { class: "row" }, el("span", { style: "font-size:2.4rem", text: w.emoji }),
-          el("div", { class: "grow" }, el("b", { html: wordHtml(w) }), el("span", { class: "muted", text: "  —  " + w.tr }), u.en(w.en), x ? el("div", { class: "small muted", text: x }) : null), u.sayBtn(full(w), "small")));
+          el("div", { class: "grow" }, el("b", { html: wordHtml(w) }), el("span", { text: "  " + w.tr }), u.en(w.en), x ? el("div", { class: "small muted", text: x }) : null), u.sayBtn(full(w), "small")));
         if (w.ex) peek.appendChild(el("div", { class: "ex", style: "margin-top:10px" }, u.sayBtn(w.ex, "small"), el("div", { class: "grow" }, el("div", { class: "de-t", text: w.ex }), el("div", { class: "tr-t", text: w.exTr }))));
-        if (peek.getBoundingClientRect().top < 60) peek.scrollIntoView({ block: "center", behavior: "smooth" });
       } }, el("span", { class: "emo", text: w.emoji }), el("span", { class: "w", html: wordHtml(w) }), el("span", { class: "tr-t", text: w.tr }), u.en(w.en, "span"), x ? el("span", { class: "x", text: x }) : null));
     });
     root.appendChild(peek); root.appendChild(grid);
@@ -87,7 +85,7 @@
   /* ---------- oyunlar ---------- */
   function qPic(w, pool) {
     var ds = u.sample(pool.filter(function (x) { return x.w !== w.w && x.tr !== w.tr; }), 3);
-    return { t: "mc", hint: "Bu ne?", big: w.emoji, q: "„" + w.tr + "“", o: [full(w)].concat(ds.map(full)), a: 0, sayAfter: full(w), e: w.ex ? w.ex + " — " + w.exTr : "", onAnswer: function (ok) { grade(w, ok); } };
+    return { t: "mc", hint: "Bu ne?", big: w.emoji, q: "„" + w.tr + "“", o: [full(w)].concat(ds.map(full)), a: 0, sayAfter: full(w), e: w.ex ? w.ex + " (" + w.exTr + ")" : "", onAnswer: function (ok) { grade(w, ok); } };
   }
   function qHear(w, pool) {
     var ds = u.sample(pool.filter(function (x) { return x.emoji !== w.emoji && x.w !== w.w; }), 3);
@@ -95,7 +93,7 @@
   }
   function qType(w) {
     var acc = [w.w]; if (w.art) acc.push(w.art + " " + w.w);
-    return { t: "fill", hint: w.art ? "Almancasını yaz (artikel şart değil)" : "Almancasını yaz", big: w.emoji, q: "„" + w.tr + "“", a: acc, sayAfter: full(w), e: full(w) + (w.ex ? " — " + w.ex : ""), onAnswer: function (ok) { grade(w, ok); } };
+    return { t: "fill", hint: w.art ? "Almancasını yaz (artikel şart değil)" : "Almancasını yaz", big: w.emoji, q: "„" + w.tr + "“", a: acc, sayAfter: full(w), e: full(w) + (w.ex ? ". " + w.ex : ""), onAnswer: function (ok) { grade(w, ok); } };
   }
 
   function viewGame(root, game, id) {
@@ -120,13 +118,17 @@
   }
 
   function gameTop(root, back, total) {
-    var fillBar = el("i"), cnt = el("span", { class: "small muted" });
-    var wrap = el("div", { class: "qz" }, el("div", { class: "qz-top" }, el("a", { class: "icon-btn", href: "#" + back, title: "Çık", text: "✕" }), el("div", { class: "bar" }, fillBar), cnt));
+    var dog = DE.dog({ p: 0, goal: "brezel", label: "İlerleme" }), cnt = el("span", { class: "cnt" });
+    dog.classList.add("main"); dog.addEventListener("click", function () { dog.bark(); u.woof(); });
+    var wrap = el("div", { class: "qz" }, el("div", { class: "qz-top" }, el("a", { class: "icon-btn", href: "#" + back, title: "Çık", "aria-label": "Çık", html: u.icon("close") }), dog, cnt));
     root.innerHTML = ""; root.appendChild(wrap);
-    return { wrap: wrap, set: function (i) { fillBar.style.width = i / total * 100 + "%"; cnt.textContent = Math.min(i + 1, total) + " / " + total; } };
+    return { wrap: wrap, dog: dog, set: function (i) { dog.set(i / total); cnt.textContent = Math.min(i + 1, total) + " / " + total; } };
   }
-  function gameEnd(wrap, emoji, title, sub, back, again) {
-    wrap.appendChild(el("div", { class: "card result" }, el("div", { class: "emoji", text: emoji }), el("div", { class: "score", text: title }), el("div", { class: "muted", text: sub })));
+  function gameEnd(wrap, good, title, sub, back, again) {
+    var top = document.querySelector(".qz-top"); if (top) top.remove();
+    var d = DE.dog({ p: 0, goal: "brezel", label: "Sonuç" }); d.classList.add("main"); d.addEventListener("click", function () { d.bark(); d.stretch(); u.woof(); });
+    setTimeout(function () { d.set(good); d.mood("happy", 5000); d.say(good >= 1 ? "Wau! Hepsi tamam!" : "Wuff!", 3200); }, 400);
+    wrap.appendChild(el("div", { class: "result" }, d, el("div", { class: "score txt", style: "margin-top:16px", text: title }), el("div", { class: "muted", text: sub })));
     wrap.appendChild(el("div", { class: "stack gap-s" }, el("button", { type: "button", class: "btn block", text: "Bir tur daha", onclick: again }), el("a", { class: "btn ghost block", href: "#" + back, text: "Geri dön" })));
   }
 
@@ -135,17 +137,17 @@
     top.wrap.appendChild(stage);
     function show() {
       stage.innerHTML = "";
-      if (i >= deck.length) { top.set(total); DE.prog.addXP(known + 3); if (known === total) u.celebrate(); gameEnd(stage, known === total ? "🏆" : "🃏", known + " / " + total, "kelimeyi biliyordun. Bilmediklerin yakında tekrar karşına çıkacak.", back, again); return; }
+      if (i >= deck.length) { top.set(total); DE.prog.addXP(known + 3); if (known === total) u.celebrate(); gameEnd(stage, known / total, known + " / " + total, "kelimeyi biliyordun. Bilmediklerin yakında tekrar karşına çıkacak.", back, again); return; }
       var w = deck[i], x = extraLabel(w); top.set(Math.min(i, total - 1));
       var card = el("div", { class: "flash", onclick: function () { if (card.classList.toggle("flip")) { TTS.speak(full(w)); btns.classList.remove("hide"); hint.classList.add("hide"); } } },
         el("div", { class: "flash-in" },
           el("div", { class: "flash-f" }, el("div", { class: "emo", text: w.emoji }), el("div", { class: "w", text: w.tr }), el("div", { class: "small muted", text: "Almancası ne? Çevirmek için dokun" })),
-          el("div", { class: "flash-f back", style: w.art ? "border-bottom-color:var(--" + w.art + ")" : "" }, el("div", { style: "font-size:3rem;line-height:1", text: w.emoji }), el("div", { class: "w", html: wordHtml(w) }), u.en(w.en),
+          el("div", { class: "flash-f bk " + w.art }, el("div", { style: "font-size:3rem;line-height:1", text: w.emoji }), el("div", { class: "w", html: wordHtml(w) }), u.en(w.en),
             x ? el("div", { class: "small muted", text: x }) : null, w.ex ? el("div", { style: "font-weight:600", text: w.ex }) : null, w.exTr ? el("div", { class: "small muted", text: w.exTr }) : null)));
       var hint = el("div", { class: "center small muted", text: "Önce kendin söylemeyi dene, sonra kartı çevir." });
       var btns = el("div", { class: "row hide" },
-        el("button", { type: "button", class: "btn ghost grow", text: "🤔 Bilmiyordum", onclick: function () { grade(w, false); if (deck.length < total + 6) deck.push(w); i++; show(); } }),
-        el("button", { type: "button", class: "btn grow", text: "😎 Biliyordum", onclick: function () { grade(w, true); known++; u.sfx(true); i++; show(); } }));
+        el("button", { type: "button", class: "btn ghost grow", text: "Bilmiyordum", onclick: function () { grade(w, false); if (deck.length < total + 6) deck.push(w); i++; show(); } }),
+        el("button", { type: "button", class: "btn grow", text: "Biliyordum", onclick: function () { grade(w, true); known++; u.sfx(true); top.dog.mood("happy", 900); i++; show(); } }));
       stage.appendChild(card); stage.appendChild(hint); stage.appendChild(btns);
       if (w.ex) stage.appendChild(el("div", { class: "center" }, u.sayBtn(function () { return card.classList.contains("flip") ? w.ex : full(w); }, "small")));
     }
@@ -158,20 +160,20 @@
     top.wrap.appendChild(stage);
     function show() {
       stage.innerHTML = ""; lock = false;
-      if (i >= total) { top.set(total); DE.prog.addXP(ok + (bestCombo >= 5 ? 5 : 0)); if (ok === total) u.celebrate(); gameEnd(stage, ok >= total * .8 ? "🎯" : "🎨", ok + " / " + total, "doğru · en uzun seri: " + bestCombo, back, again); return; }
+      if (i >= total) { top.set(total); DE.prog.addXP(ok + (bestCombo >= 5 ? 5 : 0)); if (ok === total) u.celebrate(); gameEnd(stage, ok / total, ok + " / " + total, "doğru. En uzun serin: " + bestCombo, back, again); return; }
       var w = deck[i]; top.set(i);
       var word = el("div", { class: "w", text: w.w });
       var card = el("div", { class: "flash-f", style: "position:relative;min-height:250px" }, el("div", { class: "emo", text: w.emoji }), word, el("div", { class: "muted", text: w.tr }), u.en(w.en));
-      var cb = el("div", { class: "combo center", text: combo >= 2 ? "🔥 " + combo + " seri!" : "" });
+      var cb = el("div", { class: "combo center", text: combo >= 2 ? combo + " tane üst üste!" : "" });
       var btns = el("div", { class: "art-btns" });
       ["der", "die", "das"].forEach(function (a) {
         btns.appendChild(el("button", { type: "button", class: a, text: a, onclick: function () {
           if (lock) return; lock = true;
           var good = a === w.art; grade(w, good); u.sfx(good);
           if (good) { ok++; combo++; if (combo > bestCombo) bestCombo = combo; card.classList.add("pop"); } else { combo = 0; card.classList.add("shake"); }
-          word.innerHTML = wordHtml(w); card.style.borderBottomColor = "var(--" + w.art + ")";
+          word.innerHTML = wordHtml(w); card.classList.add(w.art); top.dog.mood(good ? "happy" : "sad", good ? 900 : 1700); if (good && combo % 5 === 0) top.dog.say(combo + " tane üst üste!");
           [].forEach.call(btns.children, function (b) { if (b.textContent !== w.art) b.classList.add("dim"); });
-          cb.textContent = good ? (combo >= 2 ? "🔥 " + combo + " seri!" : "✓ Richtig!") : "✗ Doğrusu: " + w.art + " " + w.w;
+          cb.textContent = good ? (combo >= 2 ? combo + " tane üst üste!" : "Richtig!") : "Doğrusu: " + w.art + " " + w.w;
           TTS.speak(full(w)); setTimeout(function () { i++; if (document.body.contains(stage)) show(); }, good ? 1000 : 1900);
         } }));
       });
@@ -194,8 +196,8 @@
         moves++; lock = true;
         var a = open[0], b = open[1];
         if (a.w === b.w) {
-          setTimeout(function () { a.done = b.done = true; a.b.className = b.b.className = "got"; open = []; lock = false; got++; top.set(got); u.sfx(true); grade(a.w, true); TTS.speak(full(a.w));
-            if (got === ws.length) { DE.prog.addXP(10); if (moves <= ws.length + 3) u.celebrate(); info.remove(); gameEnd(stage, "🧠", moves + " hamle", "ile tüm eşleri buldun!", back, again); } }, 350);
+          setTimeout(function () { a.done = b.done = true; a.b.className = b.b.className = "got"; open = []; lock = false; got++; top.set(got); top.dog.mood("happy", 900); u.sfx(true); grade(a.w, true); TTS.speak(full(a.w));
+            if (got === ws.length) { DE.prog.addXP(10); if (moves <= ws.length + 3) u.celebrate(); info.remove(); gameEnd(stage, 1, moves + " hamle", "ile tüm eşleri buldun!", back, again); } }, 350);
         } else setTimeout(function () { a.b.classList.remove("open"); b.b.classList.remove("open"); open = []; lock = false; }, 1000);
       } }, c.pic ? el("span", { class: "big", text: c.w.emoji }) : el("span", { html: wordHtml(c.w) }));
       grid.appendChild(c.b);

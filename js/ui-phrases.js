@@ -10,7 +10,7 @@
   function favCount() { var n = 0; for (var k in S.favs) n++; return n; }
 
   function phraseEl(it) {
-    var star = el("button", { type: "button", class: "star" + (S.favs[it.de] ? " on" : ""), title: "Favorilere ekle", text: "★", onclick: function () {
+    var star = el("button", { type: "button", class: "star" + (S.favs[it.de] ? " on" : ""), title: "Favorilere ekle", "aria-label": "Favorilere ekle", html: u.icon("star"), onclick: function () {
       if (S.favs[it.de]) delete S.favs[it.de]; else S.favs[it.de] = 1;
       DE.save(); star.classList.toggle("on", !!S.favs[it.de]);
     } });
@@ -22,14 +22,14 @@
   }
   function abkEl(it) {
     return el("div", { class: "abk" }, el("div", { class: "a", text: it.a }),
-      el("div", null, el("div", { html: u.fmt("[[" + it.full + "]]") + " — " + u.esc(it.tr) }), u.en(it.en),
+      el("div", null, el("div", { html: u.fmt("[[" + it.full + "]]") + ": " + u.esc(it.tr) }), u.en(it.en),
         it.ex ? el("div", { class: "small", style: "margin-top:4px", html: u.fmt("[[" + it.ex + "]]") }) : null,
         it.exTr ? el("div", { class: "small muted", text: it.exTr }) : null,
-        it.n ? el("div", { class: "small muted", style: "margin-top:2px", text: "ℹ️ " + it.n }) : null));
+        it.n ? el("div", { class: "small muted", style: "margin-top:2px", text: it.n }) : null));
   }
 
   function viewList(root) {
-    root.appendChild(u.head("Kalıp Cümleler", "Anadili Almanca olanların gerçekten kullandığı cümleler, tepkiler ve kısaltmalar — ilk günden lazım olanlar."));
+    root.appendChild(u.head("Kalıp cümleler", "Anadili Almanca olanların gerçekten kullandığı cümleler, tepkiler ve kısaltmalar. İlk günden lazım olanlar.", null, null, { compact: true, p: .5, goal: "💬", label: "Herr Lang" }));
     var search = el("input", { class: "search", type: "search", placeholder: "Ara: Almanca, Türkçe ya da İngilizce (ör. fatura, Termin, thanks)…" });
     var results = el("div", { class: "stack gap-s hide", style: "margin-top:14px" }), cats = el("div");
     root.appendChild(search); root.appendChild(results); root.appendChild(cats);
@@ -44,25 +44,25 @@
       results.classList.remove("hide"); cats.classList.add("hide");
     });
     var fc = favCount();
-    if (fc) cats.appendChild(el("a", { class: "card tap tile", style: "margin-top:16px", href: "#/kalip/favoriler" }, el("span", { class: "emo", text: "⭐" }),
-      el("span", { class: "grow" }, el("b", { text: "Favorilerim" }), el("div", { class: "small muted", text: fc + " kalıp" }))));
+    if (fc) cats.appendChild(el("a", { class: "tile", style: "margin-top:16px", href: "#/kalip/favoriler" }, el("span", { class: "emo", html: u.icon("star") }),
+      el("span", { class: "grow" }, el("b", { text: "Favorilerim" }), el("span", { class: "small muted", text: fc + " kalıp" }))));
     GROUPS.forEach(function (g) {
       var list = DE.phrases.filter(function (c) { return c.group === g; });
       if (!list.length) return;
       cats.appendChild(el("div", { class: "sect-title" }, el("h2", { text: g }), el("span", { class: "small muted", text: list.length + " konu" })));
       var grid = el("div", { class: "grid wide" });
       list.forEach(function (c) {
-        grid.appendChild(el("a", { class: "card tap tile", href: "#/kalip/" + c.id }, el("span", { class: "emo", text: c.icon }),
-          el("span", { class: "grow" }, el("b", { text: c.title }), el("div", { class: "small muted", text: (c.items || []).length + " kalıp" }))));
+        grid.appendChild(el("a", { class: "tile", href: "#/kalip/" + c.id }, el("span", { class: "emo", text: c.icon }),
+          el("span", { class: "grow" }, el("b", { text: c.title }), el("span", { class: "small muted", text: (c.items || []).length + " kalıp" }))));
       });
       cats.appendChild(grid);
     });
     if (DE.abbr.length) {
-      cats.appendChild(el("div", { class: "sect-title" }, el("h2", { text: "Kısaltmalar" }), el("span", { class: "small muted", text: "z. B., MfG, KM, vllt…" })));
+      cats.appendChild(el("div", { class: "sect-title" }, el("h2", { text: "Kısaltmalar" }), el("span", { class: "muted", text: "z. B., MfG, KM, vllt…" })));
       var g2 = el("div", { class: "grid wide" });
       DE.abbr.forEach(function (c) {
-        g2.appendChild(el("a", { class: "card tap tile", href: "#/kisaltma/" + c.id }, el("span", { class: "emo", text: c.icon }),
-          el("span", { class: "grow" }, el("b", { text: c.title }), el("div", { class: "small muted", text: (c.items || []).length + " kısaltma" }))));
+        g2.appendChild(el("a", { class: "tile", href: "#/kisaltma/" + c.id }, el("span", { class: "emo", text: c.icon }),
+          el("span", { class: "grow" }, el("b", { text: c.title }), el("span", { class: "small muted", text: (c.items || []).length + " kısaltma" }))));
       });
       cats.appendChild(g2);
     }
@@ -70,12 +70,12 @@
   }
 
   function viewCat(root, id) {
-    var fav = id === "favoriler", c = fav ? { icon: "⭐", title: "Favorilerim", desc: "Yıldızladığın kalıplar.", items: [] } : cat(id);
+    var fav = id === "favoriler", c = fav ? { icon: "💙", title: "Favorilerim", desc: "Yıldızladığın kalıplar.", items: [] } : cat(id);
     if (fav) DE.phrases.forEach(function (x) { (x.items || []).forEach(function (it) { if (S.favs[it.de]) c.items.push(it); }); });
-    if (!c) { root.appendChild(u.head("Bulunamadı", "", "/kaliplar", "Kalıp Cümleler")); return; }
-    root.appendChild(u.head(c.icon + "  " + c.title, c.desc, "/kaliplar", "Kalıp Cümleler"));
-    if (!c.items.length) { root.appendChild(el("div", { class: "empty", text: "Henüz favori yok. Bir kalıbın yanındaki ★ işaretine dokun." })); return; }
-    if (c.items.length >= 4) root.appendChild(el("a", { class: "btn gold block", href: "#/kalip-alistirma/" + id, text: "🎯 Bu kalıplarla alıştırma yap" }));
+    if (!c) { root.appendChild(u.head("Bulunamadı", "", "/kaliplar", "Kalıp cümleler")); return; }
+    root.appendChild(u.head(c.title, c.desc, "/kaliplar", "Kalıp cümleler", { compact: true, p: .5, goal: c.icon, label: "Herr Lang" }));
+    if (!c.items.length) { root.appendChild(el("div", { class: "empty", text: "Henüz favori yok. Bir kalıbın yanındaki yıldıza dokun." })); return; }
+    if (c.items.length >= 4) root.appendChild(el("a", { class: "btn gold block", href: "#/kalip-alistirma/" + id, text: "Bu kalıplarla alıştırma yap" }));
     if (c.tips && c.tips.length) {
       var tips = el("div", { class: "tips", style: "margin-top:16px" });
       c.tips.forEach(function (t) { tips.appendChild(el("div", { class: "note tip", text: t })); });
@@ -111,7 +111,7 @@
     function others(it, f) { return u.sample(items.filter(function (x) { return x !== it && x.tr !== it.tr && x.de !== it.de; }), 3).map(f); }
     pick.forEach(function (it, i) {
       var m = i % 3;
-      if (m === 0) qs.push({ t: "mc", hint: "Dinle ve anlamını seç", audio: it.de, o: [it.tr].concat(others(it, function (x) { return x.tr; })), a: 0, e: "„" + it.de + "“" + (it.n ? " — " + it.n : "") });
+      if (m === 0) qs.push({ t: "mc", hint: "Dinle ve anlamını seç", audio: it.de, o: [it.tr].concat(others(it, function (x) { return x.tr; })), a: 0, e: "„" + it.de + "“" + (it.n ? " " + it.n : "") });
       else if (m === 1) qs.push({ t: "mc", hint: "Bunu Almanca nasıl söylersin?", q: "„" + it.tr + "“", o: [it.de].concat(others(it, function (x) { return x.de; })), a: 0, e: it.n || "", sayAfter: it.de });
       else qs.push({ t: "speak", de: it.de, tr: it.tr, e: it.n || "" });
     });
@@ -120,9 +120,9 @@
 
   function viewAbk(root, id) {
     var c = abk(id);
-    if (!c) { root.appendChild(u.head("Bulunamadı", "", "/kaliplar", "Kalıp Cümleler")); return; }
-    root.appendChild(u.head(c.icon + "  " + c.title, c.desc, "/kaliplar", "Kalıp Cümleler"));
-    if ((c.items || []).length >= 4) root.appendChild(el("a", { class: "btn gold block", href: "#/kisaltma-test/" + id, text: "🎯 Kısaltma testi" }));
+    if (!c) { root.appendChild(u.head("Bulunamadı", "", "/kaliplar", "Kalıp cümleler")); return; }
+    root.appendChild(u.head(c.title, c.desc, "/kaliplar", "Kalıp cümleler", { compact: true, p: .5, goal: c.icon, label: "Herr Lang" }));
+    if ((c.items || []).length >= 4) root.appendChild(el("a", { class: "btn gold block", href: "#/kisaltma-test/" + id, text: "Kısaltma testi" }));
     var list = el("div", { class: "stack gap-s", style: "margin-top:16px" });
     (c.items || []).forEach(function (it) { list.appendChild(abkEl(it)); });
     root.appendChild(list);

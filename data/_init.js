@@ -12,12 +12,12 @@
 
   /* Müfredat: seviye -> ünite -> ders kimlikleri. Her ünitenin sonunda 50 soruluk birleşik sınav var. */
   DE.levels = [
-    { id: "A0", name: "A0 · Sıfırdan Başlangıç", color: "#22a06b", desc: "Alfabe, selamlaşma, sayılar — ilk temas." },
-    { id: "A1", name: "A1 · Temel", color: "#2f80ed", desc: "Basit cümleler kur, kendini anlat, günlük ihtiyaçlarını karşıla." },
-    { id: "A2", name: "A2 · Temel Üstü", color: "#8b5cf6", desc: "Geçmişi anlat, cümleleri bağla, nazikçe rica et." },
-    { id: "B1", name: "B1 · Orta", color: "#e08a00", desc: "Bağımsız konuş: fikir bildir, anlat, tarif et." },
-    { id: "B2", name: "B2 · Orta Üstü", color: "#e5484d", desc: "Akıcı ve doğal: iş hayatı, karmaşık yapılar." },
-    { id: "C1", name: "C1 · İleri", color: "#0f172a", desc: "Akademik ve profesyonel düzeyde ustalık." }
+    { id: "A0", name: "A0 · Sıfırdan Başlangıç", color: "#83D7EA", fg: "#1c2c5c", desc: "Alfabe, selamlaşma, sayılar: ilk temas." },
+    { id: "A1", name: "A1 · Temel", color: "#66B2D5", fg: "#1c2c5c", desc: "Basit cümleler kur, kendini anlat, günlük ihtiyaçlarını karşıla." },
+    { id: "A2", name: "A2 · Temel Üstü", color: "#4688BD", fg: "#fff", desc: "Geçmişi anlat, cümleleri bağla, nazikçe rica et." },
+    { id: "B1", name: "B1 · Orta", color: "#3B6AA6", desc: "Bağımsız konuş: fikir bildir, anlat, tarif et." },
+    { id: "B2", name: "B2 · Orta Üstü", color: "#304B8E", desc: "Akıcı ve doğal: iş hayatı, karmaşık yapılar." },
+    { id: "C1", name: "C1 · İleri", color: "#1F3268", desc: "Akademik ve profesyonel düzeyde ustalık." }
   ];
 
   DE.units = [

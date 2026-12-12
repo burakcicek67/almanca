@@ -1,11 +1,12 @@
 /* Çevrimdışı destek: önce önbellekten göster, arka planda güncelle (stale-while-revalidate). */
 var CACHE = "almanca-v2";   /* v2: ses kayıtlarının bir bölümü yenilendi; eski önbellek (eski kayıtlarla birlikte) silinir */
 var SHELL = ["./", "index.html", "css/app.css", "manifest.webmanifest", "data/_init.js",
-  "js/core.js", "js/quiz.js", "js/ui-grammar.js", "js/ui-phrases.js", "js/ui-vocab.js", "js/ui-app.js", "js/sync.js", "js/boot.js",
+  "fonts/anybody-latin.woff2", "fonts/anybody-latin-ext.woff2", "fonts/atk-latin.woff2", "fonts/atk-latin-ext.woff2",
+  "js/core.js", "js/herr.js", "js/quiz.js", "js/ui-grammar.js", "js/ui-phrases.js", "js/ui-vocab.js", "js/ui-app.js", "js/sync.js", "js/boot.js",
   "icons/icon-192.png", "icons/icon-512.png"];
 
 self.addEventListener("install", function (e) {
-  e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(SHELL); }).then(function () { return self.skipWaiting(); }));
+  e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(SHELL.map(function (u) { return new Request(u, { cache: "reload" }); })); }).then(function () { return self.skipWaiting(); }));
 });
 self.addEventListener("activate", function (e) {
   e.waitUntil(caches.keys().then(function (ks) {

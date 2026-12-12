@@ -48,7 +48,16 @@
     slow: '<path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9.5a3.5 3.5 0 0 1 0 5"/>',
     mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0"/><path d="M12 17.5V21"/>',
     back: '<path d="M15 5l-7 7 7 7"/>',
-    next: '<path d="M9 5l7 7-7 7"/>'
+    next: '<path d="M9 5l7 7-7 7"/>',
+    close: '<path d="M6 6l12 12M18 6L6 18"/>',
+    flame: '<path d="M12 3c1 4 6 6 6 11a6 6 0 0 1-12 0c0-2 1-3.500 2-4.500 0 2 1 3 2 3 0-4 0-6 2-9.500z"/>',
+    star: '<path d="M12 3.500l2.600 5.500 6 .8-4.400 4.200 1.100 6L12 17.100 6.700 20l1.100-6-4.400-4.200 6-.8z"/>',
+    ear: '<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="13" width="4.500" height="7" rx="2"/><rect x="16.500" y="13" width="4.500" height="7" rx="2"/>',
+    pen: '<path d="M4 20l1-4.500L16 4.500a2 2 0 0 1 3 0l.5.5a2 2 0 0 1 0 3L8.500 19z"/><path d="M14 6.500l3.500 3.500"/>',
+    flag: '<path d="M6 21V4"/><path d="M6 5c4-2.500 7 2 12 0v8c-5 2-8-2.500-12 0"/>',
+    again: '<path d="M4 12a8 8 0 0 1 14-5.300L20 9"/><path d="M20 4v5h-5"/><path d="M20 12a8 8 0 0 1-14 5.300L4 15"/><path d="M4 20v-5h5"/>',
+    lock: '<rect x="5" y="11" width="14" height="9" rx="2.500"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+    check: '<path d="M5 12.500l4.500 4.500L19 7"/>'
   };
   function icon(name, cls) { return '<svg class="ic ' + (cls || "") + '" viewBox="0 0 24 24" aria-hidden="true">' + ICONS[name] + "</svg>"; }
 
@@ -82,7 +91,7 @@
       if (S.streak.count > S.streak.best) S.streak.best = S.streak.count;
     }
     save(); refreshStats();
-    if (before < S.goal && S.daily.xp >= S.goal) { toast("🎯 Günlük hedef tamam! Toll!"); celebrate(); }
+    if (before < S.goal && S.daily.xp >= S.goal) { toast("Günlük hedef tamam. Herr Lang brezeli kaptı!"); celebrate(); }
     else if (!quiet) toast("+" + n + " XP");
   }
   function streakNow() {
@@ -104,7 +113,7 @@
     var t = S.settings.theme;
     if (t === "auto") t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
     document.documentElement.setAttribute("data-theme", t);
-    var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute("content", t === "dark" ? "#0f1115" : "#f5f3ee");
+    var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute("content", t === "dark" ? "#1c2c5c" : "#F0EFE0");
   }
 
   /* ---------- geri bildirim: bildirim, konfeti, ses ---------- */
@@ -113,12 +122,14 @@
     var t = el("div", { class: "toast", text: msg }); document.body.appendChild(t);
     setTimeout(function () { t.remove(); }, 2300);
   }
+  /* Kutlama: paletin renklerinde sosisler ve toplar; emoji yok */
   function celebrate() {
-    var em = ["🎉", "⭐", "🥨", "🇩🇪", "✨", "🎊"];
-    for (var i = 0; i < 22; i++) (function (i) {
-      var c = el("div", { class: "confetti", text: em[i % em.length] });
-      c.style.left = Math.random() * 100 + "vw"; c.style.animationDuration = 1.6 + Math.random() * 1.6 + "s"; c.style.animationDelay = Math.random() * .5 + "s";
-      document.body.appendChild(c); setTimeout(function () { c.remove(); }, 3800);
+    var tone = ["#83D7EA", "#4688BD", "#304B8E", "#F0EFE0"], i;
+    for (i = 0; i < 34; i++) (function (i) {
+      var c = el("div", { class: "confetti " + (i % 3 ? "long" : "dot") });
+      c.style.cssText = "left:" + Math.random() * 100 + "vw;background:" + tone[i % 4] + ";--r:" + Math.round(Math.random() * 900 - 450) + "deg;--s:" + (.7 + Math.random() * .9).toFixed(2) +
+        ";animation-duration:" + (1.5 + Math.random() * 1.5).toFixed(2) + "s;animation-delay:" + (Math.random() * .35).toFixed(2) + "s";
+      document.body.appendChild(c); setTimeout(function () { c.remove(); }, 3600);
     })(i);
   }
   var actx = null;
@@ -132,6 +143,20 @@
         o.type = ok ? "sine" : "triangle"; o.frequency.value = f; o.connect(g); g.connect(actx.destination);
         var t = actx.currentTime + i * .11; g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.12, t + .02); g.gain.exponentialRampToValueAtTime(.0001, t + .16);
         o.start(t); o.stop(t + .18);
+      });
+    } catch (e) { /* ses yok */ }
+  }
+
+  /* Herr Lang'ın havlaması */
+  function woof() {
+    if (!S.settings.sfx) return;
+    try {
+      actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+      [0, .17].forEach(function (d) {
+        var t = actx.currentTime + d, o = actx.createOscillator(), f = actx.createBiquadFilter(), g = actx.createGain();
+        o.type = "sawtooth"; o.frequency.setValueAtTime(340, t); o.frequency.exponentialRampToValueAtTime(120, t + .1);
+        f.type = "lowpass"; f.frequency.value = 900; g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.16, t + .015); g.gain.exponentialRampToValueAtTime(.0001, t + .12);
+        o.connect(f); f.connect(g); g.connect(actx.destination); o.start(t); o.stop(t + .13);
       });
     } catch (e) { /* ses yok */ }
   }
@@ -193,7 +218,7 @@
       o = o || {};
       if (!TTS.recOn()) return TTS.device(text, o);
       var g = TTS.gen;
-      return TTS.rec(text, o).then(function (played) { if (!played && g === TTS.gen) return TTS.device(text, o); });
+      return TTS.rec(text, o).then(function (played) { if (!played && !o.recOnly && g === TTS.gen) return TTS.device(text, o); });
     },
     device: function (text, o) {
       return new Promise(function (res) {
@@ -292,7 +317,7 @@
   function unitOf(lid) { for (var i = 0; i < DE.units.length; i++) if (DE.units[i].lessons.indexOf(lid) >= 0) return DE.units[i]; return null; }
   function levelOf(id) { for (var i = 0; i < DE.levels.length; i++) if (DE.levels[i].id === id) return DE.levels[i]; return DE.levels[0]; }
   function allLessonIds() { var a = []; DE.units.forEach(function (u) { a = a.concat(u.lessons); }); return a; }
-  var STEPS = [["learn", "Öğren", "📖"], ["listen", "Dinle", "🎧"], ["speak", "Konuş", "🗣️"], ["write", "Yaz", "✍️"], ["quiz", "Test", "✅"]];
+  var STEPS = [["learn", "Öğren", "book"], ["listen", "Dinle", "ear"], ["speak", "Konuş", "mic"], ["write", "Yaz", "pen"], ["quiz", "Test", "flag"]];
   function lp(id) { return S.lessons[id] || {}; }
   function lessonDone(id) { return (lp(id).quiz || 0) >= 70; }
   function stepsDone(id) { var p = lp(id), n = 0; STEPS.forEach(function (s) { if (s[0] === "quiz" ? (p.quiz || 0) >= 70 : p[s[0]]) n++; }); return n; }
@@ -326,38 +351,79 @@
   function route(re, fn, nav) { routes.push({ re: re, fn: fn, nav: nav }); }
   function onLeave(fn) { leaveFns.push(fn); }
   function go(h) { if (location.hash === "#" + h) render(); else location.hash = h; }
+  var NAV = ["home", "gramer", "kaliplar", "kelimeler", "sinavlar", "ayarlar"], prev = null;
+  var calm = window.matchMedia ? matchMedia("(prefers-reduced-motion: reduce)") : { matches: false };
+  function path() { return decodeURIComponent(location.hash.replace(/^#/, "")) || "/"; }
+  function find(h) { for (var i = 0; i < routes.length; i++) { var m = h.match(routes[i].re); if (m) return { r: routes[i], m: m }; } return null; }
+  /* Sayfalar vagon gibi geçer: ileri giderken soldan çıkar, geri dönerken sağdan. Herr Lang iki sayfada da varsa yürüyerek taşınır. */
   function render() {
+    var h = path(), hit = find(h), cur;
+    if (!hit) { location.hash = "/"; return; }
+    cur = { n: NAV.indexOf(hit.r.nav), d: h.split("/").length + (h === "/" ? -1 : 0), h: h };
+    var back = prev && (cur.n < prev.n || (cur.n === prev.n && cur.d < prev.d));
+    var move = prev && prev.h !== h && document.startViewTransition && !calm.matches && document.visibilityState === "visible";
+    prev = cur;
+    if (!move) { draw(h, hit); return; }
+    document.documentElement.setAttribute("data-go", back ? "back" : "fwd");
+    var done = false, once = function () { if (done) return; done = true; if (path() === h) draw(h, hit); };
+    var vt = document.startViewTransition(once);
+    if (vt.ready) vt.ready.catch(function () { /* hızlı geçişte iptal edilebilir */ });
+    setTimeout(function () { if (!done) { try { vt.skipTransition(); } catch (e) { /* yok say */ } once(); } }, 300);   /* tarayıcı takılırsa sayfa animasyonsuz açılsın */
+  }
+  function draw(h, hit) {
     TTS.stop(); Speech.stop();
     leaveFns.forEach(function (f) { try { f(); } catch (e) { /* yok say */ } }); leaveFns = [];
-    var h = decodeURIComponent(location.hash.replace(/^#/, "")) || "/", root = document.getElementById("view"), i, m;
-    for (i = 0; i < routes.length; i++) {
-      m = h.match(routes[i].re);
-      if (m) {
-        root.innerHTML = "";
-        var links = document.querySelectorAll("[data-nav]");
-        for (var j = 0; j < links.length; j++) links[j].classList.toggle("on", links[j].getAttribute("data-nav") === routes[i].nav);
-        try { routes[i].fn(root, m[1], m[2]); }
-        catch (e) { console.error(e); root.appendChild(el("div", { class: "empty" }, "Bir şeyler ters gitti: " + e.message)); }
-        window.scrollTo(0, 0); refreshStats();
-        return;
-      }
+    var root = document.getElementById("view"), links = document.querySelectorAll("[data-nav]"), j;
+    root.innerHTML = ""; root.setAttribute("data-at", hit.r.nav);
+    for (j = 0; j < links.length; j++) {
+      var on = links[j].getAttribute("data-nav") === hit.r.nav;
+      links[j].classList.toggle("on", on); if (on) links[j].setAttribute("aria-current", "page"); else links[j].removeAttribute("aria-current");
     }
-    location.hash = "/";
+    try { hit.r.fn(root, hit.m[1], hit.m[2]); }
+    catch (e) { console.error(e); root.appendChild(el("div", { class: "empty" }, "Bir şeyler ters gitti: " + e.message)); }
+    window.scrollTo(0, 0); refreshStats(); pill();
   }
-  function head(title, sub, backHref, backText) {
-    return el("div", { class: "page-head" },
+  /* Menüdeki işaret, seçilen başlığa doğru esneyerek gider */
+  function pill() {
+    [].forEach.call(document.querySelectorAll(".nav-pill"), function (p) {
+      var a = p.parentNode.querySelector("a.on");
+      if (!a || !a.offsetWidth) { p.style.opacity = 0; return; }
+      var x = a.offsetLeft, w = a.offsetWidth, ox = parseFloat(p.style.left);
+      p.style.opacity = 1;
+      if (isNaN(ox) || ox === x || calm.matches) { p.style.left = x + "px"; p.style.width = w + "px"; return; }
+      var ow = parseFloat(p.style.width) || w, l = Math.min(x, ox), r = Math.max(x + w, ox + ow);
+      p.style.left = l + "px"; p.style.width = r - l + "px"; clearTimeout(p._t);
+      p._t = setTimeout(function () { p.style.left = x + "px"; p.style.width = w + "px"; }, 190);
+    });
+  }
+  window.addEventListener("resize", pill);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(pill);
+
+  /* Başlık harfleri kelimenin uzunluğuna göre genişler: kısa başlık upuzun, uzun başlık dar */
+  function title(text, tag) {
+    var n = text.length, w = n <= 8 ? 150 : n <= 13 ? 132 : n <= 20 ? 114 : n <= 32 ? 98 : 80;
+    return el(tag || "h1", { class: "big-t" + (n > 32 ? " long" : ""), style: "--w:" + w + "%", text: text });
+  }
+  /* Sayfa başlığı. dog: { p, goal, label } verilirse Herr Lang başlığın zemininde durur; gövdesi o bölümün ilerlemesidir. */
+  function head(text, sub, backHref, backText, dog) {
+    var d = dog && DE.dog ? DE.dog(dog) : null;
+    if (d) { d.classList.add("main"); d.addEventListener("click", function () { d.bark(); d.stretch(); woof(); }); }
+    return el("div", { class: "band" + (d ? " has-dog" : "") }, el("div", { class: "band-in" },
       backHref ? el("a", { class: "back", href: "#" + backHref, html: icon("back") + esc(backText || "Geri") }) : null,
-      el("h1", { text: title }), sub ? el("p", { class: "muted", text: sub }) : null);
+      title(text), sub ? el("p", { text: sub }) : null, d));
   }
+  /* Seviye rozeti: renk A0'dan C1'e doğru derinleşir */
+  function lvl(lv, cls) { return el("span", { class: "lvl " + (cls || ""), style: "background:" + lv.color + ";color:" + (lv.fg || "#F0EFE0"), text: lv.id }); }
+  function lvName(lv) { return lv.name.split("· ")[1] || lv.name; }
 
   DE.S = S; DE.save = save; DE.saveQuiet = saveQuiet;
   DE.u = { el: el, esc: esc, fmt: fmt, fmtQ: fmtQ, shuffle: shuffle, sample: sample, dayStr: dayStr, icon: icon, norm: norm, sim: sim, same: same,
-    toast: toast, celebrate: celebrate, sfx: sfx, sayBtn: sayBtn, head: head, en: enEl };
+    toast: toast, celebrate: celebrate, sfx: sfx, sayBtn: sayBtn, head: head, title: title, lvl: lvl, lvName: lvName, woof: woof, en: enEl };
   DE.TTS = TTS; DE.Speech = Speech;
   DE.prog = { addXP: addXP, streakNow: streakNow, todayXP: todayXP, refreshStats: refreshStats, applyTheme: applyTheme, STEPS: STEPS, lp: lp,
     lessonDone: lessonDone, stepsDone: stepsDone, setStep: setStep, nextLesson: nextLesson, levelProgress: levelProgress,
     lessonsOf: lessonsOf, unitOf: unitOf, levelOf: levelOf, allLessonIds: allLessonIds, lessonPairs: lessonPairs };
-  DE.router = { route: route, go: go, render: render, onLeave: onLeave };
+  DE.router = { route: route, go: go, render: render, onLeave: onLeave, pill: pill };
   DE.replaceState = function (o) { for (var k in S) delete S[k]; var d = defaults(); for (k in d) S[k] = d[k]; for (k in o) S[k] = o[k]; saveQuiet(); if (DE.onReplace) DE.onReplace(); };
   DE.resetState = function () { DE.replaceState({}); };
 })();
