@@ -56,6 +56,7 @@
       if (!x || !y) { o.exams[id] = clone(x || y); return; }
       var late = (x.t || 0) >= (y.t || 0) ? x : y;
       o.exams[id] = { best: Math.max(x.best || 0, y.best || 0), last: late.last, tries: Math.max(1, (y.tries || 0) + (x.tries || 0) - (z.tries || 0)), t: late.t };
+      if (late.wrong && late.wrong.length) o.exams[id].wrong = clone(late.wrong);   /* son denemenin yanlış listesi */
     });
     keys(L.vocab, R.vocab).forEach(function (k) {
       var x = L.vocab[k], y = R.vocab[k];

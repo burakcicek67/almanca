@@ -298,10 +298,25 @@
   function mmss(s) { s = Math.floor(s); return Math.floor(s / 60) + ":" + ("0" + s % 60).slice(-2); }
   var stopPrev = null;
 
+  /* Yanlış cevabı saklanabilir sade bir kayda çevirir (sınav sayfasında sonradan da gösterilir) */
+  function wrongItem(r) {
+    var q = r.q, qt = q.q || q.tr || q.audio || q.de || (q.t === "match" ? "Eşleştirme" : "");
+    return { q: String(qt), g: r.given ? String(r.given) : "", c: String(r.correct || ""), e: q.e ? String(q.e) : "" };
+  }
+  function revList(items) {
+    var lst = el("div", { class: "stack gap-s" });
+    items.forEach(function (w, k) {
+      lst.appendChild(el("div", { class: "rev bad" }, el("div", { html: "<b>" + (k + 1) + ".</b> " + u.fmtQ(w.q) }),
+        el("div", { class: "small muted", text: w.g ? "Senin cevabın: " + w.g : "Boş bırakıldı" }),
+        el("div", { class: "small", html: "Doğru cevap: <b>" + u.esc(w.c) + "</b>" }), w.e ? el("div", { class: "small muted", html: u.fmt(w.e) }) : null));
+    });
+    return lst;
+  }
+
   /* opt: { mode:"practice"|"exam", exit:"/hash", onDone(result) -> [extra buttons], pass:70, title } */
   function run(root, qs, opt) {
     opt = opt || {};
-    var exam = opt.mode === "exam", i = 0, res = [], t0 = Date.now(), R, btn, state, iv = null, finished = false;
+    var exam = opt.mode === "exam", i = 0, res = [], made = [], t0 = Date.now(), R, btn, state, iv = null, finished = false;
     var dog = DE.dog({ p: 0, goal: "brezel", label: "İlerleme" }), run1 = 0, counter = el("span", { class: "cnt" }), timer = exam ? el("span", { class: "chip", text: "0:00" }) : null;
     var sec = el("div", { class: "qz-sec" }), stage = el("div"), foot = el("div", { class: "qz-foot" });
     var wrap = el("div", { class: "qz" },
@@ -326,13 +341,17 @@
       if (exam && !finished && !confirm("Sınavdan çıkmak istiyor musun? Bu denemenin sonucu kaydedilmez.")) return;
       DE.router.go(opt.exit || "/");
     }
-    function show() {
+    /* back: sınavda önceki soruya dönüş; sorular saklandığı için verilen cevaplar yerinde durur */
+    function show(back) {
       var q = qs[i]; TTS.stop(); Speech.stop();
       dog.set(i / qs.length); dog.mood(""); counter.textContent = i + 1 + " / " + qs.length; sec.textContent = q.sec || "";
       stage.innerHTML = ""; foot.innerHTML = ""; foot.classList.remove("static"); state = "answer";
-      stage.classList.remove("stage-in"); if (i) { void stage.offsetWidth; stage.classList.add("stage-in"); }
+      stage.classList.remove("stage-in", "stage-back"); if (i || back) { void stage.offsetWidth; stage.classList.add(back ? "stage-back" : "stage-in"); }
       btn = el("button", { type: "button", class: "btn block", text: exam ? (i === qs.length - 1 ? "Sınavı bitir" : "Sonraki") : "Kontrol et", onclick: submit });
-      R = make[q.t](q, ctx); stage.appendChild(R.el); foot.appendChild(btn); ctx.changed();
+      R = made[i] || make[q.t](q, ctx); if (exam) made[i] = R;
+      stage.appendChild(R.el);
+      foot.appendChild(exam && i ? el("div", { class: "qz-nav" }, el("button", { type: "button", class: "btn ghost", text: "Önceki", "aria-label": "Önceki soru", onclick: function () { i--; show(true); } }), btn) : btn);
+      ctx.changed();
       if (R.focus && window.matchMedia && matchMedia("(min-width: 900px)").matches) R.focus();
       window.scrollTo(0, 0);
     }
@@ -369,7 +388,8 @@
       finished = true; if (iv) clearInterval(iv); TTS.stop();
       var scored = res.filter(function (r) { return r.q.t !== "free"; }), okN = scored.filter(function (r) { return r.ok; }).length;
       var pct = scored.length ? Math.round(okN / scored.length * 100) : 100, pass = pct >= (opt.pass || 70);
-      var result = { pct: pct, ok: okN, n: scored.length, res: res, secs: (Date.now() - t0) / 1000, pass: pass };
+      var wrong = res.filter(function (r) { return !r.ok && r.q.t !== "free"; }), wItems = wrong.map(wrongItem);
+      var result = { pct: pct, ok: okN, n: scored.length, res: res, secs: (Date.now() - t0) / 1000, pass: pass, wrong: wItems };
       if (exam) DE.prog.addXP(okN + (pass ? 20 : 0), true);
       var extra = opt.onDone ? opt.onDone(result) : null;
       if (pct >= 90) u.celebrate();
@@ -380,6 +400,7 @@
         el("div", { class: "score", style: "margin-top:16px", text: "%" + pct }),
         el("div", { class: "muted", text: okN + " / " + scored.length + " doğru" + (exam ? ", süre " + mmss(result.secs) : "") }),
         exam ? el("div", { class: "verdict " + (pass ? "ok" : "bad"), text: pass ? "Bestanden! Sınavı geçtin." : "Geçme notu %" + (opt.pass || 70) + ". Bir daha dene." }) : null,
+        wItems.length ? el("button", { type: "button", class: "btn ghost", style: "margin-top:12px", text: "Yanlışlarını gör (" + wItems.length + ")", onclick: function () { var d = document.getElementById("yanlislar"); if (d) { d.open = true; d.scrollIntoView({ behavior: "smooth", block: "start" }); } } }) : null,
         el("p", { text: pct >= 90 ? "Ausgezeichnet! Mükemmel iş çıkardın." : pct >= 70 ? "Gut gemacht! Konu oturmuş görünüyor." : pct >= 50 ? "Fena değil. Yanlışlarına göz atıp tekrar dene." : "Bu konu biraz daha tekrar istiyor. Aller Anfang ist schwer!" }));
       stage.appendChild(card);
       if (exam) {
@@ -395,18 +416,11 @@
           stage.appendChild(el("div", { class: "card", style: "margin-top:12px" }, el("h3", { text: "Tekrar etmen gereken konular" }), el("p", { class: "small muted", text: "Soldaki sayı: o konudan yaptığın yanlış sayısı." }), wl));
         }
       }
-      var wrong = res.filter(function (r) { return !r.ok && r.q.t !== "free"; });
-      if (wrong.length) {
-        var det = el("details", { class: "acc", style: "margin-top:12px" }, el("summary", { text: "Yanlışlarını incele (" + wrong.length + ")" }));
-        if (exam || wrong.length <= 4) det.setAttribute("open", "");
-        var lst = el("div", { class: "stack gap-s" });
-        wrong.forEach(function (r) {
-          var q = r.q, qt = q.q || q.tr || (q.audio ? q.audio : "") || (q.de ? q.de : "") || (q.t === "match" ? "Eşleştirme" : "");
-          lst.appendChild(el("div", { class: "rev bad" }, el("div", { html: u.fmtQ(qt) }),
-            r.given ? el("div", { class: "small muted", text: "Senin cevabın: " + r.given }) : el("div", { class: "small muted", text: "Boş bırakıldı" }),
-            el("div", { class: "small", html: "Doğru cevap: <b>" + u.esc(r.correct) + "</b>" }), q.e ? el("div", { class: "small muted", html: u.fmt(q.e) }) : null));
-        });
-        det.appendChild(lst); stage.appendChild(det);
+      if (wItems.length) {
+        var det = el("details", { class: "acc", id: "yanlislar", style: "margin-top:12px;scroll-margin-top:80px" }, el("summary", { text: "Yanlışlarını incele (" + wItems.length + ")" }));
+        if (exam || wItems.length <= 4) det.setAttribute("open", "");
+        det.appendChild(revList(wItems)); stage.appendChild(det);
+        if (exam) stage.appendChild(el("p", { class: "small muted", text: "Bu liste sınav sayfasında da kalır; sonra oradan tekrar bakabilirsin." }));
       }
       var acts = el("div", { class: "stack gap-s" });
       (extra || []).forEach(function (b) { acts.appendChild(b); });
@@ -417,5 +431,5 @@
     show();
   }
 
-  DE.Quiz = { run: run, buildExam: buildExam, autoListening: autoListening, dialogEl: dialogEl };
+  DE.Quiz = { revList: revList, run: run, buildExam: buildExam, autoListening: autoListening, dialogEl: dialogEl };
 })();

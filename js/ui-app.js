@@ -141,7 +141,16 @@
       parts.appendChild(el("tr", null, el("td", { text: "Bölüm " + (i + 1) + ": " + p[0] }), el("td", { text: p[1] + " soru" })));
     });
     root.appendChild(el("div", { class: "card stack", style: "margin-top:12px" }, el("h3", { text: "Sınavın yapısı" }), parts,
-      el("p", { class: "small muted", text: "Sınav sırasında doğru/yanlış gösterilmez. Sonunda bölüm bölüm sonucunu, yanlışlarının açıklamalarını ve tekrar etmen gereken konuları görürsün. Sorular her denemede yeniden karılır." })));
+      el("p", { class: "small muted", text: "Sınav sırasında doğru/yanlış gösterilmez; bitirmeden önce „Önceki“ tuşuyla dönüp cevabını değiştirebilirsin. Sonunda bölüm bölüm sonucunu, yanlışlarının açıklamalarını ve tekrar etmen gereken konuları görürsün. Sorular her denemede yeniden karılır." })));
+    if (e && (e.wrong || e.last === 100)) {
+      var wr = e.wrong || [];
+      var when = e.t ? new Date(e.t).toLocaleDateString("tr-TR", { day: "numeric", month: "long" }) : "";
+      var wd = el("details", { class: "acc", open: "", style: "margin-top:12px" },
+        el("summary", { text: wr.length ? "Son denemedeki yanlışların (" + wr.length + ")" : "Son denemede yanlışın yok" }),
+        el("p", { class: "small muted", text: "Son deneme" + (when ? ", " + when : "") + ": %" + e.last + "." }));
+      if (wr.length) wd.appendChild(Quiz.revList(wr));
+      root.appendChild(wd);
+    }
     var ls = el("div", { class: "stack gap-s" });
     d.lessons.forEach(function (l) { ls.appendChild(el("a", { class: "lesson-row", href: "#/ders/" + l.id }, el("span", { class: "num" + (P.lessonDone(l.id) ? " done" : ""), html: P.lessonDone(l.id) ? u.icon("check") : "" }), el("span", { class: "grow", text: l.title }), u.lvl(P.levelOf(l.level)))); });
     var det = el("details", { class: "acc", style: "margin-top:12px" }, el("summary", { text: "Kapsanan konular (" + d.lessons.length + ")" }), ls);
@@ -151,7 +160,7 @@
       Quiz.run(root, Quiz.buildExam(d.lessons, 50), { mode: "exam", exit: "/sinav/" + id, retry: start, pass: 70,
         onDone: function (r) {
           var x = S.exams[id] || { best: 0, tries: 0 };
-          x.best = Math.max(x.best, r.pct); x.last = r.pct; x.tries++; x.t = Date.now(); S.exams[id] = x; DE.save();
+          x.best = Math.max(x.best, r.pct); x.last = r.pct; x.tries++; x.t = Date.now(); if (r.wrong.length) x.wrong = r.wrong; else delete x.wrong; S.exams[id] = x; DE.save();
           if (r.pass) u.celebrate();
           return [];
         } });
